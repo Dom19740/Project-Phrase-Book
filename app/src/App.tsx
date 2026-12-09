@@ -136,6 +136,11 @@ function Shell() {
   const [shareLinkError, setShareLinkError] = useState<string | null>(null)
   const [pendingQuickAddLanguageCode, setPendingQuickAddLanguageCode] = useState<string | null>(null)
   const [showFlashCards, setShowFlashCards] = useState(false)
+  const [showAddLanguage, setShowAddLanguage] = useState(false)
+  // Prompt to add a language whenever there are none - first launch, or after removing the last one.
+  useEffect(() => {
+    if (languages.length === 0) setShowAddLanguage(true)
+  }, [languages.length])
   const [menuOpen, setMenuOpen] = useState(false)
   const [editingPhrase, setEditingPhrase] = useState<PhraseListItem | null>(null)
   const [selectionModeActive, setSelectionModeActive] = useState(false)
@@ -347,6 +352,9 @@ function Shell() {
         onToggleShowPhonetics={() => setShowPhonetics((value) => !value)}
         needsRetranslate={needsRetranslate}
         onRetranslate={() => activeLanguageId != null && retranslateLanguage(activeLanguageId)}
+        showAddLanguage={showAddLanguage}
+        onOpenAddLanguage={() => setShowAddLanguage(true)}
+        onCloseAddLanguage={() => setShowAddLanguage(false)}
         menu={
           <div className="relative shrink-0">
             <button
@@ -542,7 +550,10 @@ function Shell() {
           <div className="flex flex-col items-center gap-2 py-12 text-center">
             <p className="font-brand text-xl font-bold tracking-[-0.035em] text-ink">Start your phrasebook.</p>
             <p className="max-w-xs text-sm leading-relaxed text-muted">
-              Tap <span className="text-fabpink">Add a language</span> to add your first one.
+              <button type="button" onClick={() => setShowAddLanguage(true)} className="text-fabpink hover:underline">
+                Add a language
+              </button>{' '}
+              to get started.
             </p>
           </div>
         ) : backgroundTranslation?.languageId === activeLanguageId && phrases.length === 0 ? (

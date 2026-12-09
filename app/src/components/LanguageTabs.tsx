@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, Languages, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import type { Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
@@ -29,6 +29,9 @@ interface Props {
   needsRetranslate: boolean
   onRetranslate: () => void
   menu: ReactNode
+  showAddLanguage: boolean
+  onOpenAddLanguage: () => void
+  onCloseAddLanguage: () => void
 }
 
 export function LanguageTabs({
@@ -47,18 +50,15 @@ export function LanguageTabs({
   needsRetranslate,
   onRetranslate,
   menu,
+  showAddLanguage,
+  onOpenAddLanguage,
+  onCloseAddLanguage,
 }: Props) {
   const [open, setOpen] = useState(false)
-  const [showAddLanguage, setShowAddLanguage] = useState(false)
   const [confirmingRemoveId, setConfirmingRemoveId] = useState<number | null>(null)
   const [searchFocused, setSearchFocused] = useState(false)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const searchExpanded = searchFocused || search.length > 0
-
-  // Prompt to add a language whenever there are none - first launch, or after removing the last one.
-  useEffect(() => {
-    if (languages.length === 0) setShowAddLanguage(true)
-  }, [languages.length])
 
   const activeLanguage = languages.find((l) => l.id === activeLanguageId)
 
@@ -68,7 +68,7 @@ export function LanguageTabs({
       <div className="relative flex w-full flex-1 items-center gap-2 sm:w-auto">
         <div className="relative flex-1">
           <button
-            onClick={() => (languages.length === 0 ? setShowAddLanguage(true) : setOpen((v) => !v))}
+            onClick={() => (languages.length === 0 ? onOpenAddLanguage() : setOpen((v) => !v))}
             aria-expanded={open}
             aria-controls="language-selection-panel"
             className="h-8 w-full flex items-center justify-between gap-2 rounded-full border-2 border-fabpink px-4 text-sm font-semibold shadow-lg shadow-fabpink/10 active:scale-[0.98] transition-all"
@@ -244,7 +244,7 @@ export function LanguageTabs({
             <button
               onClick={() => {
                 setOpen(false)
-                setShowAddLanguage(true)
+                onOpenAddLanguage()
               }}
               className="mt-1 flex w-full items-center gap-1.5 rounded-lg border-t border-hairline px-2 pt-2 pb-1 text-sm font-semibold text-fabpink hover:bg-surfacehover transition-colors"
             >
@@ -260,7 +260,7 @@ export function LanguageTabs({
           languages={languages}
           activeLanguageId={activeLanguageId}
           getLanguagePhrases={getLanguagePhrases}
-          onClose={() => setShowAddLanguage(false)}
+          onClose={onCloseAddLanguage}
           onSubmit={onAddLanguage}
         />
       )}
