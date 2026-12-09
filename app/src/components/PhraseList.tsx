@@ -148,10 +148,10 @@ function sortKey(item: PhraseListItem, mode: SortMode, showPhonetics: boolean): 
   return mode.startsWith('translation') ? (showPhonetics ? item.phonetic || item.text : item.text) : item.english
 }
 
-function sortItems(items: PhraseListItem[], mode: SortMode, showPhonetics: boolean): PhraseListItem[] {
+function sortItems(items: PhraseListItem[], mode: SortMode, showPhonetics: boolean, favoritesOnTop: boolean): PhraseListItem[] {
   const dir = mode.endsWith('asc') ? 1 : -1
   return [...items].sort((a, b) => {
-    if (a.favorite !== b.favorite) return a.favorite ? -1 : 1
+    if (favoritesOnTop && a.favorite !== b.favorite) return a.favorite ? -1 : 1
     if (mode === 'custom') return a.sortOrder - b.sortOrder
     // Phrase concept ids are assigned in insertion order, so they double as a "date added" sort
     // without needing a dedicated timestamp column.
@@ -164,6 +164,13 @@ type LearnedFilter = 'unlearned' | 'learned' | 'all' | 'favorites'
 
 const VIEW_FILTER_ORDER: LearnedFilter[] = ['all', 'favorites', 'unlearned', 'learned']
 const LEARNED_FILTER_LABEL: Record<LearnedFilter, string> = { unlearned: 'Not Learnt', learned: 'Learnt', all: 'All', favorites: 'Favorites' }
+
+const EMPTY_FILTER_MESSAGE: Record<LearnedFilter, { title: string; subtitle: string }> = {
+  unlearned: { title: 'All caught up.', subtitle: "Nothing left to learn here." },
+  learned: { title: 'Nothing learnt yet.', subtitle: 'Get learning!' },
+  all: { title: 'Nothing here yet.', subtitle: 'Add some phrases to get started.' },
+  favorites: { title: 'Nothing favorited yet.', subtitle: 'Pick some phrases to favorite them.' },
+}
 
 function LearnedFilterIcon({ filter }: { filter: LearnedFilter }) {
   switch (filter) {
@@ -178,7 +185,13 @@ function LearnedFilterIcon({ filter }: { filter: LearnedFilter }) {
   }
 }
 
-function groupByCategory(items: PhraseListItem[], mode: SortMode, categoryOrderIndex: Map<string, number>, showPhonetics: boolean): Group[] {
+function groupByCategory(
+  items: PhraseListItem[],
+  mode: SortMode,
+  categoryOrderIndex: Map<string, number>,
+  showPhonetics: boolean,
+  favoritesOnTop: boolean,
+): Group[] {
   const map = new Map<string, PhraseListItem[]>()
   for (const item of items) {
     const key = item.categoryName ?? 'Uncategorized'
@@ -191,7 +204,7 @@ function groupByCategory(items: PhraseListItem[], mode: SortMode, categoryOrderI
       const ib = categoryOrderIndex.get(b) ?? Infinity
       return ia !== ib ? ia - ib : a.localeCompare(b)
     })
-    .map(([categoryName, groupItems]) => ({ categoryName, items: sortItems(groupItems, mode, showPhonetics) }))
+    .map(([categoryName, groupItems]) => ({ categoryName, items: sortItems(groupItems, mode, showPhonetics, favoritesOnTop) }))
 }
 
 export function PhraseList({
@@ -228,6 +241,7 @@ export function PhraseList({
 }: Props) {
   const [sortMode, setSortMode] = usePersistedState<SortMode>('phrasebook-sort-mode', 'english-asc')
   const [groupByCategoryOn, setGroupByCategoryOn] = usePersistedState('phrasebook-group-by-category', true)
+  const [favoritesOnTopOn, setFavoritesOnTopOn] = usePersistedState('phrasebook-favorites-on-top', false)
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const [secondaryCollapsed, setSecondaryCollapsed] = useState<Record<string, boolean>>({})
   const [learnedFilter, setLearnedFilter] = usePersistedState<LearnedFilter>('phrasebook-learned-filter', 'unlearned')
@@ -349,17 +363,17 @@ export function PhraseList({
   const groups = useMemo<Group[]>(
     () =>
       groupByCategoryOn
-        ? groupByCategory(primaryItems, sortMode, categoryOrderIndex, displayPhonetics)
-        : [{ categoryName: '', items: sortItems(primaryItems, sortMode, displayPhonetics) }],
-    [primaryItems, groupByCategoryOn, sortMode, categoryOrderIndex, displayPhonetics],
+        ? groupByCategory(primaryItems, sortMode, categoryOrderIndex, displayPhonetics, favoritesOnTopOn)
+        : [{ categoryName: '', items: sortItems(primaryItems, sortMode, displayPhonetics, favoritesOnTopOn) }],
+    [primaryItems, groupByCategoryOn, sortMode, categoryOrderIndex, displayPhonetics, favoritesOnTopOn],
   )
 
   const secondaryGroups = useMemo<Group[]>(
     () =>
       groupByCategoryOn
-        ? groupByCategory(secondaryItems, sortMode, categoryOrderIndex, displayPhonetics)
-        : [{ categoryName: '', items: sortItems(secondaryItems, sortMode, displayPhonetics) }],
-    [secondaryItems, groupByCategoryOn, sortMode, categoryOrderIndex, displayPhonetics],
+        ? groupByCategory(secondaryItems, sortMode, categoryOrderIndex, displayPhonetics, favoritesOnTopOn)
+        : [{ categoryName: '', items: sortItems(secondaryItems, sortMode, displayPhonetics, favoritesOnTopOn) }],
+    [secondaryItems, groupByCategoryOn, sortMode, categoryOrderIndex, displayPhonetics, favoritesOnTopOn],
   )
 
   function toggleCategoryVisible(categoryName: string, visible: boolean) {
@@ -655,6 +669,8 @@ export function PhraseList({
                       onManageCategories={() => setShowManageCategories(true)}
                       groupByCategoryOn={groupByCategoryOn}
                       onToggleGroupByCategory={setGroupByCategoryOn}
+                      favoritesOnTopOn={favoritesOnTopOn}
+                      onToggleFavoritesOnTop={setFavoritesOnTopOn}
                     />
                   </div>
                 ))}
@@ -719,26 +735,32 @@ export function PhraseList({
             </div>
           )}
 
-          {!(primaryItems.length === 0 && secondaryItems.length === 0) && (
-            <div>
-              <button
-                onClick={() => setPrimaryExpanded((v) => !v)}
-                className="flex w-full items-center justify-between py-1 text-left text-[11px] font-extrabold uppercase tracking-wider text-fabpink"
-              >
-                <span>
-                  {primaryLabel} ({primaryItems.length})
-                </span>
-                {primaryExpanded ? (
-                  <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
-                ) : (
-                  <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
-                )}
-              </button>
-              <div className="menu-panel-reveal" data-open={primaryExpanded} aria-hidden={!primaryExpanded}>
-                <div className="min-h-0 overflow-hidden">{renderGroups(groups, collapsed, setCollapsed)}</div>
+          {!(primaryItems.length === 0 && secondaryItems.length === 0) &&
+            (primaryItems.length === 0 ? (
+              <div className="flex flex-col items-center gap-1 py-3 text-center">
+                <p className="text-sm font-bold text-ink">{EMPTY_FILTER_MESSAGE[learnedFilter].title}</p>
+                <p className="max-w-xs text-xs leading-relaxed text-muted">{EMPTY_FILTER_MESSAGE[learnedFilter].subtitle}</p>
               </div>
-            </div>
-          )}
+            ) : (
+              <div>
+                <button
+                  onClick={() => setPrimaryExpanded((v) => !v)}
+                  className="flex w-full items-center justify-between py-1 text-left text-[11px] font-extrabold uppercase tracking-wider text-fabpink"
+                >
+                  <span>
+                    {primaryLabel} ({primaryItems.length})
+                  </span>
+                  {primaryExpanded ? (
+                    <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
+                  ) : (
+                    <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
+                  )}
+                </button>
+                <div className="menu-panel-reveal" data-open={primaryExpanded} aria-hidden={!primaryExpanded}>
+                  <div className="min-h-0 overflow-hidden">{renderGroups(groups, collapsed, setCollapsed)}</div>
+                </div>
+              </div>
+            ))}
 
           {secondaryItems.length > 0 && (
             <div className="pt-3">
