@@ -33,4 +33,16 @@ public class WidgetRefreshPlugin extends Plugin {
         PhraseWidgetProvider.syncShowPhonetics(getContext(), call.getBoolean("showPhonetics", false));
         call.resolve();
     }
+
+    @PluginMethod
+    public void syncGroupByCategory(PluginCall call) {
+        PhraseWidgetProvider.syncGroupByCategory(getContext(), call.getBoolean("groupByCategory", true));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void syncFavoritesOnTop(PluginCall call) {
+        PhraseWidgetProvider.syncFavoritesOnTop(getContext(), call.getBoolean("favoritesOnTop", false));
+        call.resolve();
+    }
 }

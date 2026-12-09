@@ -9,6 +9,10 @@ export interface WidgetRefreshPlugin {
   syncSortMode(options: { sortMode: string }): Promise<void>
   /** Pushes the app's "show phonetics" toggle so the widget's translations match what's on screen in the app. */
   syncShowPhonetics(options: { showPhonetics: boolean }): Promise<void>
+  /** Pushes the app's "group by category" toggle so the widget groups its phrase list the same way. */
+  syncGroupByCategory(options: { groupByCategory: boolean }): Promise<void>
+  /** Pushes the app's "favorites at top" toggle so the widget only pins favorites to the top when the app is too. */
+  syncFavoritesOnTop(options: { favoritesOnTop: boolean }): Promise<void>
 }
 
 const WidgetRefresh = registerPlugin<WidgetRefreshPlugin>('WidgetRefresh')
@@ -38,4 +42,18 @@ export function syncWidgetSortMode(sortMode: string): void {
 export function syncWidgetShowPhonetics(showPhonetics: boolean): void {
   if (Capacitor.getPlatform() !== 'android') return
   WidgetRefresh.syncShowPhonetics({ showPhonetics }).catch(() => {})
+}
+
+/** Called whenever the app's "group by category" toggle changes, so the widget's phrase list is
+ * grouped under the same category headers as the app - or flat, when the app is showing it flat. */
+export function syncWidgetGroupByCategory(groupByCategory: boolean): void {
+  if (Capacitor.getPlatform() !== 'android') return
+  WidgetRefresh.syncGroupByCategory({ groupByCategory }).catch(() => {})
+}
+
+/** Called whenever the app's "favorites at top" toggle changes, so the widget only pins favorites
+ * to the top of each list/group when the app is actually doing that too. */
+export function syncWidgetFavoritesOnTop(favoritesOnTop: boolean): void {
+  if (Capacitor.getPlatform() !== 'android') return
+  WidgetRefresh.syncFavoritesOnTop({ favoritesOnTop }).catch(() => {})
 }

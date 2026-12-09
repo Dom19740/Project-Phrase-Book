@@ -5,27 +5,42 @@
     android:layout_height="wrap_content"
     android:layoutDirection="ltr"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
+    android:paddingStart="4dp"
     android:paddingEnd="12dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
     android:gravity="center_vertical">
 
+    <!-- Only this button is a tap target (speaks the phrase and lights up while playing) - the
+         body below is static, not clickable. -->
+    <ImageView
+        android:id="@+id/speaker_button"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:padding="7dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_widget_speaking"
+        android:contentDescription="@string/widget_speak_phrase" />
+
     <LinearLayout
+        android:id="@+id/item_body"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:paddingStart="4dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
         android:orientation="vertical">
 
         <!-- Forced ltr/left regardless of script (e.g. Arabic) so phrase text always reads like the
-             app does, instead of the RTL paragraph direction Android auto-detects from the content. -->
+             app does, instead of the RTL paragraph direction Android auto-detects from the content.
+             No maxLines/ellipsize - wraps instead of truncating, so the whole phrase stays readable
+             no matter how narrow the widget is resized. -->
         <TextView
             android:id="@+id/english_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="11sp"
-            android:maxLines="1"
-            android:ellipsize="end"
             android:textDirection="ltr"
             android:gravity="left" />
 
@@ -35,26 +50,15 @@
             android:layout_height="wrap_content"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end"
             android:textDirection="ltr"
             android:gravity="left" />
     </LinearLayout>
 
     <ImageView
-        android:id="@+id/speaking_icon"
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:layout_marginStart="8dp"
-        android:src="@drawable/ic_widget_speaking"
-        android:visibility="gone"
-        android:contentDescription="@null" />
-
-    <ImageView
         android:id="@+id/status_icon"
         android:layout_width="16dp"
         android:layout_height="16dp"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="4dp"
         android:visibility="gone"
         android:contentDescription="@null" />
 </LinearLayout>

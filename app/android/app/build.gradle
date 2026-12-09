@@ -68,6 +68,17 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // DocumentFile - used by SafFilePlugin to write/list/read inside a user-picked SAF folder for backups.
     implementation "androidx.documentfile:documentfile:1.0.1"
+    // The sqlite plugin (capacitor.build.gradle, generated - can't add to it directly) opens the
+    // shared database through SQLCipher, not android.database.sqlite, even though it's unencrypted
+    // here (see Database.java#open) - net.zetetic's native library handles WAL/locking differently
+    // from Android's bundled sqlite3, so PhraseWidgetDb has to open the same file through this same
+    // library too, or its writes silently race the app's connection instead of properly serializing
+    // with it. Versions pinned to match what the plugin itself pulls in (both declared there only as
+    // "implementation", which hides them from our own compile classpath unless repeated here -
+    // androidx.sqlite is needed too since net.zetetic's SQLiteDatabase implements its
+    // SupportSQLiteDatabase interface).
+    implementation "net.zetetic:sqlcipher-android:4.10.0@aar"
+    implementation "androidx.sqlite:sqlite:2.4.0"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import type { Category, Language, PhraseListItem } from '../db/types'
 import { usePersistedState } from '../lib/usePersistedState'
-import { syncWidgetSortMode } from '../lib/widgetRefresh'
+import { syncWidgetFavoritesOnTop, syncWidgetGroupByCategory, syncWidgetSortMode } from '../lib/widgetRefresh'
 import { BulkActionBar } from './BulkActionBar'
 import { CategoryFilterPopout } from './CategoryFilterPopout'
 import { DragReorderList } from './DragReorderList'
@@ -276,6 +276,14 @@ export function PhraseList({
   useEffect(() => {
     syncWidgetSortMode(sortMode)
   }, [sortMode])
+
+  useEffect(() => {
+    syncWidgetGroupByCategory(groupByCategoryOn)
+  }, [groupByCategoryOn])
+
+  useEffect(() => {
+    syncWidgetFavoritesOnTop(favoritesOnTopOn)
+  }, [favoritesOnTopOn])
 
   // Whenever the categories panel closes (by any route - toggling it shut, switching to another
   // pill, or clicking outside), fall back to the main category list so reopening it always lands

@@ -110,8 +110,7 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
             views.setOnClickPendingIntent(R.id.quick_add_button, quickAddPendingIntent(context, appWidgetId, activeLanguage.code));
 
             String filter = PhraseWidgetPrefs.getFilter(context, appWidgetId);
-            boolean favoritesActive = PhraseWidgetPrefs.FILTER_FAVORITES.equals(filter);
-            views.setTextViewText(R.id.filter_pill, context.getString(favoritesActive ? R.string.widget_filter_favorites : R.string.widget_filter_unlearned));
+            views.setTextViewText(R.id.filter_pill, context.getString(filterLabelRes(filter)));
             views.setOnClickPendingIntent(R.id.filter_pill, togglePendingIntent(context, appWidgetId));
 
             Intent listIntent = new Intent(context, PhraseWidgetService.class);
@@ -143,6 +142,14 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
         views.setTextColor(R.id.empty_view, theme.muted);
         views.setInt(R.id.quick_add_button, "setBackgroundResource", theme.fabRes);
         views.setInt(R.id.quick_add_button, "setColorFilter", theme.onAccent);
+    }
+
+    /** Mirrors PhraseList.tsx#LEARNED_FILTER_LABEL's four labels. */
+    private static int filterLabelRes(String filter) {
+        if (PhraseWidgetPrefs.FILTER_FAVORITES.equals(filter)) return R.string.widget_filter_favorites;
+        if (PhraseWidgetPrefs.FILTER_LEARNED.equals(filter)) return R.string.widget_filter_learned;
+        if (PhraseWidgetPrefs.FILTER_ALL.equals(filter)) return R.string.widget_filter_all;
+        return R.string.widget_filter_unlearned;
     }
 
     private static PhraseWidgetDb.LanguageRow resolveActiveLanguage(Context context, int appWidgetId, List<PhraseWidgetDb.LanguageRow> languages) {
@@ -217,6 +224,18 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
     /** Bridges WidgetRefreshPlugin#syncShowPhonetics (JS can't see PhraseWidgetPhoneticsPrefs directly since it's package-private). */
     public static void syncShowPhonetics(Context context, boolean showPhonetics) {
         PhraseWidgetPhoneticsPrefs.set(context, showPhonetics);
+        updateAllWidgets(context);
+    }
+
+    /** Bridges WidgetRefreshPlugin#syncGroupByCategory (JS can't see PhraseWidgetGroupByCategoryPrefs directly since it's package-private). */
+    public static void syncGroupByCategory(Context context, boolean groupByCategory) {
+        PhraseWidgetGroupByCategoryPrefs.set(context, groupByCategory);
+        updateAllWidgets(context);
+    }
+
+    /** Bridges WidgetRefreshPlugin#syncFavoritesOnTop (JS can't see PhraseWidgetFavoritesOnTopPrefs directly since it's package-private). */
+    public static void syncFavoritesOnTop(Context context, boolean favoritesOnTop) {
+        PhraseWidgetFavoritesOnTopPrefs.set(context, favoritesOnTop);
         updateAllWidgets(context);
     }
 }

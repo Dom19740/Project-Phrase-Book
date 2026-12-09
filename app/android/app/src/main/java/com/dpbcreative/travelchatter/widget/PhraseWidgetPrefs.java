@@ -9,6 +9,11 @@ final class PhraseWidgetPrefs {
     private static final String PREFS_NAME = "phrase_widget_prefs";
     static final String FILTER_FAVORITES = "favorites";
     static final String FILTER_UNLEARNED = "unlearned";
+    static final String FILTER_LEARNED = "learned";
+    static final String FILTER_ALL = "all";
+
+    /** Same cycle order as the app's View pill (PhraseList.tsx#VIEW_FILTER_ORDER). */
+    private static final String[] FILTER_ORDER = { FILTER_ALL, FILTER_FAVORITES, FILTER_UNLEARNED, FILTER_LEARNED };
 
     private PhraseWidgetPrefs() {}
 
@@ -24,17 +29,26 @@ final class PhraseWidgetPrefs {
         prefs(context).edit().putInt("lang_" + appWidgetId, languageId).apply();
     }
 
+    /** A freshly-placed widget (nothing saved for this appWidgetId yet) starts on "All", same as a first-time user would otherwise expect to see everything. */
     static String getFilter(Context context, int appWidgetId) {
-        return prefs(context).getString("filter_" + appWidgetId, FILTER_FAVORITES);
+        return prefs(context).getString("filter_" + appWidgetId, FILTER_ALL);
     }
 
     static void setFilter(Context context, int appWidgetId, String filter) {
         prefs(context).edit().putString("filter_" + appWidgetId, filter).apply();
     }
 
-    /** Flips the single filter pill between its two states and returns the new value. */
+    /** Cycles the filter pill through all four states, in the same order as the app's View pill, and returns the new value. */
     static String toggleFilter(Context context, int appWidgetId) {
-        String next = FILTER_FAVORITES.equals(getFilter(context, appWidgetId)) ? FILTER_UNLEARNED : FILTER_FAVORITES;
+        int currentIndex = 0;
+        String current = getFilter(context, appWidgetId);
+        for (int i = 0; i < FILTER_ORDER.length; i++) {
+            if (FILTER_ORDER[i].equals(current)) {
+                currentIndex = i;
+                break;
+            }
+        }
+        String next = FILTER_ORDER[(currentIndex + 1) % FILTER_ORDER.length];
         setFilter(context, appWidgetId, next);
         return next;
     }
