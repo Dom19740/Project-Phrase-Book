@@ -24,7 +24,7 @@ export function Header({ chromeVisible, onToggleChrome }: Props) {
         <ChevronDown
           size={20}
           strokeWidth={2.5}
-          className={`transition-transform duration-200 ${chromeVisible ? '' : 'rotate-180'}`}
+          className={`transition-transform duration-200 ${chromeVisible ? '' : '-rotate-90'}`}
         />
       </button>
     </div>
