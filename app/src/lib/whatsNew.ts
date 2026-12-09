@@ -9,9 +9,11 @@ export interface WhatsNewEntry {
  * bullet points into the per-locale android/fastlane/metadata/android changelogs for the Play Store listing.
  */
 export const WHATS_NEW: WhatsNewEntry = {
-  version: '1.3.0',
+  version: '1.3.1',
   items: [
     'New Phonetics guide text to help you pronounce your phrases. Add it in the language drop down or when adding a new language.',
+    'Android widget has a new look',
+    'Share your phrases easier with code shares',
     'New cleaner interface',
     'General polish and bug fixes',
   ],
