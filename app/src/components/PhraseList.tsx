@@ -303,7 +303,8 @@ export function PhraseList({
         activePanel &&
         !toolbarRef.current?.contains(target) &&
         !sortPanelRef.current?.contains(target) &&
-        !categoriesPanelRef.current?.contains(target)
+        !categoriesPanelRef.current?.contains(target) &&
+        !phraseRowsRef.current?.contains(target)
       ) {
         setActivePanel(null)
       }
