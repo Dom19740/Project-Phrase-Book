@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, Languages, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import type { Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
+import type { CsvPhraseRow } from '../lib/csvImport'
 import { AddLanguageModal } from './AddLanguageModal'
 
 interface Props {
@@ -16,6 +17,8 @@ interface Props {
     phoneticsEnabled?: boolean,
     starterPhraseKeys?: string[] | null,
   ) => Promise<void>
+  onCreateLanguage: (name: string, code: string, includeConceptIds?: number[] | null) => Promise<Language>
+  onImportCsv: (rows: CsvPhraseRow[], language: Language) => Promise<{ created: number; updated: number }>
   onSetLanguagePhonetics: (languageId: number, enabled: boolean) => Promise<void>
   onRemoveLanguage: (id: number) => void
   getLanguagePhrases: (languageId: number) => Promise<PhraseListItem[]>
@@ -39,6 +42,8 @@ export function LanguageTabs({
   activeLanguageId,
   onSelect,
   onAddLanguage,
+  onCreateLanguage,
+  onImportCsv,
   onSetLanguagePhonetics,
   onRemoveLanguage,
   getLanguagePhrases,
@@ -262,6 +267,8 @@ export function LanguageTabs({
           getLanguagePhrases={getLanguagePhrases}
           onClose={onCloseAddLanguage}
           onSubmit={onAddLanguage}
+          onCreateLanguage={onCreateLanguage}
+          onImportCsv={onImportCsv}
         />
       )}
     </div>

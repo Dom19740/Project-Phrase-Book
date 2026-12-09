@@ -12,6 +12,7 @@
     "aso:check": "node scripts/aso-check.mjs"
   },
   "dependencies": {
+    "@capacitor-community/screen-brightness": "^8.0.0",
     "@capacitor-community/sqlite": "^8.1.0",
     "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^8.4.2",
@@ -25,12 +26,14 @@
     "jeep-sqlite": "^2.8.0",
     "lucide-react": "^1.27.0",
     "motion": "^14.14.0",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sql.js": "1.11.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.4.2",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

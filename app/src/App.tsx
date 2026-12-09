@@ -339,6 +339,8 @@ function Shell() {
         activeLanguageId={activeLanguageId}
         onSelect={setActiveLanguageId}
         onAddLanguage={handleAddLanguage}
+        onCreateLanguage={createLanguage}
+        onImportCsv={importLanguageCsv}
         onSetLanguagePhonetics={async (languageId, enabled) => {
           await setLanguagePhoneticsEnabled(languageId, enabled)
           if (enabled) setShowPhonetics(true)

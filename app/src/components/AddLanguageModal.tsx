@@ -4,6 +4,8 @@ import { startupPhrases } from '../data/startupPhrases'
 import type { Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
 import type { LanguageOption } from '../lib/languageOptions'
+import { extractShareCode, fetchSharedCollection } from '../lib/shareImport'
+import type { CsvPhraseRow } from '../lib/csvImport'
 import { LanguageSearchList } from './LanguageSearchList'
 import { PopoutSelect } from './PopoutSelect'
 import { Button } from './ui/Button'
@@ -28,12 +30,18 @@ interface Props {
     phoneticsEnabled?: boolean,
     starterPhraseKeys?: string[] | null,
   ) => Promise<void>
+  onCreateLanguage: (name: string, code: string, includeConceptIds?: number[] | null) => Promise<Language>
+  onImportCsv: (rows: CsvPhraseRow[], language: Language) => Promise<{ created: number; updated: number }>
 }
 
-export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhrases, onClose, onSubmit }: Props) {
+export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhrases, onClose, onSubmit, onCreateLanguage, onImportCsv }: Props) {
   const [selected, setSelected] = useState<LanguageOption | null>(null)
   const [saving, setSaving] = useState(false)
   const [phoneticsEnabled, setPhoneticsEnabled] = useState(false)
+  const [showShareCodeInput, setShowShareCodeInput] = useState(false)
+  const [shareCodeInput, setShareCodeInput] = useState('')
+  const [importingShareCode, setImportingShareCode] = useState(false)
+  const [shareCodeError, setShareCodeError] = useState<string | null>(null)
 
   const [sourceLanguageId, setSourceLanguageId] = useState<number | null>(
     activeLanguageId ?? languages[0]?.id ?? (languages.length === 0 ? STARTER_PHRASES_SOURCE : null),
@@ -152,6 +160,32 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
   async function chooseLanguage(lang: LanguageOption) {
     setPhoneticsEnabled(false)
     setSelected(lang)
+  }
+
+  // Paste-a-code shortcut for the first-run empty state - fetches the shared collection and adds
+  // it straight away as a new language rather than routing through the above "copy phrases from an
+  // existing language" picker, since there's always exactly one language this can mean here.
+  async function handleImportShareCode() {
+    const code = extractShareCode(shareCodeInput)
+    if (!code) {
+      setShareCodeError("Couldn't find a share code in that.")
+      return
+    }
+    setImportingShareCode(true)
+    setShareCodeError(null)
+    try {
+      const fetched = await fetchSharedCollection(code)
+      if (!fetched.languageCode) throw new Error("That share code doesn't say what language it's in.")
+      if (existingCodes.has(fetched.languageCode.toLowerCase())) {
+        throw new Error(`You already have ${fetched.languageName ?? fetched.languageCode}.`)
+      }
+      const language = await onCreateLanguage(fetched.languageName ?? fetched.languageCode, fetched.languageCode, [])
+      await onImportCsv(fetched.rows, language)
+      onClose()
+    } catch (err) {
+      setShareCodeError(err instanceof Error ? err.message : 'Could not import that share code.')
+    }
+    setImportingShareCode(false)
   }
 
   return (
@@ -302,6 +336,36 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
             <div className="mb-3">
               <LanguageSearchList disabledCodes={existingCodes} disabled={saving} onChoose={chooseLanguage} />
             </div>
+
+            {!showShareCodeInput ? (
+              <button
+                type="button"
+                onClick={() => setShowShareCodeInput(true)}
+                className="mb-3 text-xs text-muted hover:text-ink underline transition-colors"
+              >
+                Or paste a share code
+              </button>
+            ) : (
+              <div className="mb-3 flex gap-2">
+                <input
+                  autoFocus
+                  value={shareCodeInput}
+                  onChange={(e) => setShareCodeInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
+                  placeholder="Paste a share code"
+                  className="flex-1 min-w-0 rounded-xl border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                />
+                <button
+                  onClick={handleImportShareCode}
+                  disabled={importingShareCode || !shareCodeInput.trim()}
+                  className="shrink-0 rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                >
+                  {importingShareCode ? 'Importing...' : 'Import'}
+                </button>
+              </div>
+            )}
+
+            {shareCodeError && <p className="mb-3 text-xs text-fabpink">{shareCodeError}</p>}
 
             <div className="flex items-center justify-end gap-2">
               <Button variant="outline" onClick={onClose} className="px-4 py-2 text-sm">

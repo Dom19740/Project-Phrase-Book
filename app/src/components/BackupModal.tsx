@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link2, Plus, Share2 } from 'lucide-react'
+import { Plus, Share2 } from 'lucide-react'
 import { getLastBackupAt } from '../lib/autoBackup'
 import { getBackupFolderLabel, isNativeBackupSupported, type BackupFileInfo } from '../lib/backupTarget'
 import { exportFile } from '../lib/exportFile'
@@ -14,6 +14,7 @@ import type { BackupSnapshot } from '../db/backup'
 import type { Language } from '../db/types'
 import { LanguageSearchList } from './LanguageSearchList'
 import { PopoutSelect } from './PopoutSelect'
+import { ShareQrOverlay } from './ShareQrOverlay'
 import { Dialog } from './ui/Dialog'
 
 const APP_LINK = 'https://travelchatter.dpbcreative.com'
@@ -77,6 +78,7 @@ export function BackupModal({
   const [manualName, setManualName] = useState('')
   const [manualCode, setManualCode] = useState('')
   const [shareCodeInput, setShareCodeInput] = useState('')
+  const [qrUrl, setQrUrl] = useState<string | null>(null)
 
   // React's `busy` state only re-renders (and disables the button) on the next frame, which a fast
   // double-tap can beat - this ref blocks re-entry synchronously so two restores never run at once.
@@ -136,6 +138,19 @@ export function BackupModal({
       const { url } = await onCreateShareLink(csvLanguageId)
       const outcome = await shareUrl(url, `My ${language?.name ?? ''} phrases from Travel Chatter`, 'Share phrases')
       if (outcome === 'copied') setStatus('Link copied to clipboard.')
+    } catch (err) {
+      setStatus(err instanceof Error ? err.message : 'Could not create a share link.')
+    }
+    setBusy(false)
+  }
+
+  async function handleShareQr() {
+    if (csvLanguageId === '') return
+    setBusy(true)
+    setStatus(null)
+    try {
+      const { url } = await onCreateShareLink(csvLanguageId)
+      setQrUrl(url)
     } catch (err) {
       setStatus(err instanceof Error ? err.message : 'Could not create a share link.')
     }
@@ -320,6 +335,7 @@ export function BackupModal({
   const blankCount = pendingImport ? pendingImport.rows.filter((r) => !r.text.trim()).length : 0
 
   return (
+    <>
     <Dialog onClose={onClose} maxWidthClassName="sm:max-w-md">
       <>
         <h2 className="text-lg font-bold tracking-tight mb-1 text-ink">Backup & Share</h2>
@@ -588,16 +604,23 @@ export function BackupModal({
                     title="Share as a link - works over WhatsApp, opens the app directly if the recipient has it"
                     className="shrink-0 flex items-center gap-1.5 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
                   >
-                    <Link2 size={14} strokeWidth={2.5} />
-                    Link
+                    <Share2 size={14} strokeWidth={2.5} />
+                    Share
+                  </button>
+                  <button
+                    onClick={handleShareQr}
+                    disabled={busy}
+                    title="Show a full-screen QR code for the share link"
+                    className="shrink-0 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                  >
+                    QR
                   </button>
                   <button
                     onClick={handleExportCsv}
                     disabled={busy}
                     title="Share as a CSV file"
-                    className="shrink-0 flex items-center gap-1.5 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                    className="shrink-0 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
                   >
-                    <Share2 size={14} strokeWidth={2.5} />
                     File
                   </button>
                 </div>
@@ -606,16 +629,8 @@ export function BackupModal({
 
             <div className="mt-2 border-t border-hairline pt-3">
               <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Import phrases</label>
-              <button
-                onClick={handleChooseCsv}
-                disabled={busy}
-                className="w-full rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
-              >
-                Choose file
-              </button>
-              <p className="mt-1 text-xs text-muted">A CSV (English, Translation, optional Phonetic, Category) or a plain list of phrases, one per line.</p>
 
-              <div className="mt-3 flex gap-2">
+              <div className="flex gap-2">
                 <input
                   value={shareCodeInput}
                   onChange={(e) => setShareCodeInput(e.target.value)}
@@ -631,6 +646,15 @@ export function BackupModal({
                   Import
                 </button>
               </div>
+
+              <button
+                onClick={handleChooseCsv}
+                disabled={busy}
+                className="mt-3 w-full rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
+              >
+                Choose file
+              </button>
+              <p className="mt-1 text-xs text-muted">A CSV (English, Translation, optional Phonetic, Category) or a plain list of phrases, one per line.</p>
             </div>
           </div>
         )}
@@ -646,5 +670,7 @@ export function BackupModal({
         )}
       </>
     </Dialog>
+    {qrUrl && <ShareQrOverlay url={qrUrl} onClose={() => setQrUrl(null)} />}
+    </>
   )
 }
