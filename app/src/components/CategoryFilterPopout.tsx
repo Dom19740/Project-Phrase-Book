@@ -8,8 +8,6 @@ interface Props {
   onManageCategories: () => void
   groupByCategoryOn: boolean
   onToggleGroupByCategory: (on: boolean) => void
-  favoritesOnTopOn: boolean
-  onToggleFavoritesOnTop: (on: boolean) => void
 }
 
 export function CategoryFilterPopout({
@@ -19,8 +17,6 @@ export function CategoryFilterPopout({
   onManageCategories,
   groupByCategoryOn,
   onToggleGroupByCategory,
-  favoritesOnTopOn,
-  onToggleFavoritesOnTop,
 }: Props) {
   return (
     <div className="flex flex-col gap-0.5">
@@ -65,19 +61,6 @@ export function CategoryFilterPopout({
             className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${groupByCategoryOn ? 'bg-fabpink' : ''}`}
           />
           <span>Group by category</span>
-        </button>
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={favoritesOnTopOn}
-          onClick={() => onToggleFavoritesOnTop(!favoritesOnTopOn)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg py-1.5 text-left text-sm text-ink transition-colors hover:bg-surfacehover"
-        >
-          <span
-            aria-hidden="true"
-            className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${favoritesOnTopOn ? 'bg-fabpink' : ''}`}
-          />
-          <span>Favorites at top</span>
         </button>
       </div>
     </div>

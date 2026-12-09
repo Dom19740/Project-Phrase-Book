@@ -634,6 +634,19 @@ export function PhraseList({
                           />
                           <span>Remove Learnt from Favorites</span>
                         </button>
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={favoritesOnTopOn}
+                          onClick={() => setFavoritesOnTopOn(!favoritesOnTopOn)}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg py-1.5 text-left text-sm text-ink transition-colors hover:bg-surfacehover"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${favoritesOnTopOn ? 'bg-fabpink' : ''}`}
+                          />
+                          <span>Favorites at top</span>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -669,8 +682,6 @@ export function PhraseList({
                       onManageCategories={() => setShowManageCategories(true)}
                       groupByCategoryOn={groupByCategoryOn}
                       onToggleGroupByCategory={setGroupByCategoryOn}
-                      favoritesOnTopOn={favoritesOnTopOn}
-                      onToggleFavoritesOnTop={setFavoritesOnTopOn}
                     />
                   </div>
                 ))}
