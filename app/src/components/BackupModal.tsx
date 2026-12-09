@@ -67,6 +67,7 @@ export function BackupModal({
   const [csvLanguageId, setCsvLanguageId] = useState<number | ''>(languages[0]?.id ?? '')
 
   const [pendingImport, setPendingImport] = useState<{ name: string; rows: CsvPhraseRow[] } | null>(null)
+  const [includedRowIdx, setIncludedRowIdx] = useState<Set<number>>(new Set())
   const [importTarget, setImportTarget] = useState<ImportTarget | null>(null)
   const [detectedCode, setDetectedCode] = useState<string | null>(null)
   // Set when the file itself already carries translations and we're confident which language
@@ -159,6 +160,7 @@ export function BackupModal({
 
   function resetImportState() {
     setPendingImport(null)
+    setIncludedRowIdx(new Set())
     setImportTarget(null)
     setDetectedCode(null)
     setAutoConfirm(false)
@@ -168,6 +170,15 @@ export function BackupModal({
     setManualCode('')
   }
 
+  function toggleIncludedRow(index: number) {
+    setIncludedRowIdx((prev) => {
+      const next = new Set(prev)
+      if (next.has(index)) next.delete(index)
+      else next.add(index)
+      return next
+    })
+  }
+
   // Shared by a picked CSV file and an incoming share link - populates the import preview from
   // a set of rows plus a best-effort (or, for a share link, authoritative) language guess.
   function beginImport(name: string, rows: CsvPhraseRow[], guess: LanguageOption | null) {
@@ -175,6 +186,7 @@ export function BackupModal({
     const matched = guess ? languages.find((l) => l.code.toLowerCase() === guess.code.toLowerCase()) : undefined
 
     setPendingImport({ name, rows })
+    setIncludedRowIdx(new Set(rows.map((_, i) => i)))
     setDetectedCode(guess?.code ?? null)
     setShowLanguagePicker(false)
     setManualEntry(false)
@@ -264,7 +276,8 @@ export function BackupModal({
       // rows being imported).
       const language =
         importTarget.kind === 'existing' ? importTarget.language : await onCreateLanguage(importTarget.option.name, importTarget.option.code, [])
-      await onImportCsv(pendingImport.rows, language)
+      const rowsToImport = pendingImport.rows.filter((_, i) => includedRowIdx.has(i))
+      await onImportCsv(rowsToImport, language)
       resetImportState()
       succeeded = true
     } catch (err) {
@@ -332,7 +345,51 @@ export function BackupModal({
   }
 
   const lastBackupAt = getLastBackupAt()
-  const blankCount = pendingImport ? pendingImport.rows.filter((r) => !r.text.trim()).length : 0
+  const selectedRows = pendingImport ? pendingImport.rows.filter((_, i) => includedRowIdx.has(i)) : []
+  const blankCount = selectedRows.filter((r) => !r.text.trim()).length
+
+  function renderPhraseChecklist(rows: CsvPhraseRow[]) {
+    return (
+      <div>
+        <div className="flex items-center justify-between mb-1">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-fabpink">Phrases to include</span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setIncludedRowIdx(new Set(rows.map((_, i) => i)))}
+              className="text-xs font-semibold text-fabpink hover:underline"
+            >
+              All
+            </button>
+            <button type="button" onClick={() => setIncludedRowIdx(new Set())} className="text-xs font-semibold text-fabpink hover:underline">
+              None
+            </button>
+          </div>
+        </div>
+        <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto rounded-xl border border-hairline p-1.5">
+          {rows.map((row, i) => {
+            const checked = includedRowIdx.has(i)
+            return (
+              <button
+                key={i}
+                type="button"
+                role="checkbox"
+                aria-checked={checked}
+                onClick={() => toggleIncludedRow(i)}
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                />
+                <span className="min-w-0 flex-1 truncate text-ink">{row.english}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
@@ -418,7 +475,8 @@ export function BackupModal({
         ) : pendingImport && autoConfirm && importTarget ? (
           <div className="flex flex-col gap-3">
             <p className="text-sm text-ink">
-              Import <strong>{pendingImport.rows.length}</strong> phrase{pendingImport.rows.length === 1 ? '' : 's'} from <strong>{pendingImport.name}</strong> to{' '}
+              Import <strong>{selectedRows.length}</strong> of {pendingImport.rows.length} phrase{pendingImport.rows.length === 1 ? '' : 's'} from{' '}
+              <strong>{pendingImport.name}</strong> to{' '}
               <strong>
                 <span aria-hidden="true">{getLanguageFlag(importTarget.kind === 'existing' ? importTarget.language.code : importTarget.option.code)}</span>{' '}
                 {importTarget.kind === 'existing' ? importTarget.language.name : importTarget.option.name}
@@ -426,9 +484,11 @@ export function BackupModal({
               ?
             </p>
 
+            {renderPhraseChecklist(pendingImport.rows)}
+
             {blankCount > 0 && (
               <p className="text-xs text-muted">
-                {blankCount} of {pendingImport.rows.length} phrase{blankCount === 1 ? '' : 's'} {blankCount === 1 ? "doesn't" : "don't"} have a translation yet -{' '}
+                {blankCount} of {selectedRows.length} selected phrase{blankCount === 1 ? '' : 's'} {blankCount === 1 ? "doesn't" : "don't"} have a translation yet -{' '}
                 {blankCount === 1 ? 'it' : 'they'} will be auto-translated after import.
               </p>
             )}
@@ -446,7 +506,7 @@ export function BackupModal({
               </button>
               <button
                 onClick={confirmImportCsv}
-                disabled={busy}
+                disabled={busy || selectedRows.length === 0}
                 className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
               >
                 Import
@@ -456,12 +516,15 @@ export function BackupModal({
         ) : pendingImport ? (
           <div className="flex flex-col gap-3">
             <p className="text-sm text-ink">
-              Import <strong>{pendingImport.rows.length}</strong> phrase{pendingImport.rows.length === 1 ? '' : 's'} from <strong>{pendingImport.name}</strong>
+              Import <strong>{selectedRows.length}</strong> of {pendingImport.rows.length} phrase{pendingImport.rows.length === 1 ? '' : 's'} from{' '}
+              <strong>{pendingImport.name}</strong>
             </p>
+
+            {renderPhraseChecklist(pendingImport.rows)}
 
             {blankCount > 0 && (
               <p className="text-xs text-muted">
-                {blankCount} of {pendingImport.rows.length} phrase{blankCount === 1 ? '' : 's'} {blankCount === 1 ? "doesn't" : "don't"} have a translation yet -{' '}
+                {blankCount} of {selectedRows.length} selected phrase{blankCount === 1 ? '' : 's'} {blankCount === 1 ? "doesn't" : "don't"} have a translation yet -{' '}
                 {blankCount === 1 ? 'it' : 'they'} will be auto-translated after import.
               </p>
             )}
@@ -563,7 +626,7 @@ export function BackupModal({
               </button>
               <button
                 onClick={confirmImportCsv}
-                disabled={busy || !importTarget}
+                disabled={busy || !importTarget || selectedRows.length === 0}
                 className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
               >
                 Import
