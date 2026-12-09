@@ -158,6 +158,11 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
             autoFocus
             value={english}
             onChange={(e) => setEnglish(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' || saving || anyLoadingAlternatives || !canSubmit) return
+              if (allTranslated) void handleSubmit()
+              else void handleAutoTranslate()
+            }}
             className={`w-full rounded-xl px-3 py-2 ${fieldClass} ${english && speech.supported ? 'pr-16' : english || speech.supported ? 'pr-10' : ''}`}
             placeholder={speech.activeId === 'english' ? 'Listening…' : 'e.g. Nice to meet you?'}
           />
@@ -188,56 +193,60 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
           </div>
         </div>
 
-        <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Translate into</label>
-        <div className="relative mb-4">
-          <button
-            type="button"
-            onClick={() => setLanguagesOpen((v) => !v)}
-            title={languagesLabel}
-            className={`flex w-full items-center gap-1.5 rounded-full border-2 bg-surface px-3 py-2 text-sm text-ink transition-all ${
-              languagesOpen ? 'border-fabpink' : 'border-hairline hover:border-fabpink/40'
-            }`}
-          >
-            <span className="flex-1 min-w-0 text-left truncate">{languagesLabel}</span>
-            <ChevronDown size={14} strokeWidth={2} className="shrink-0 text-muted" />
-          </button>
+        {languages.length > 1 && (
+          <>
+            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Translate into</label>
+            <div className="relative mb-4">
+              <button
+                type="button"
+                onClick={() => setLanguagesOpen((v) => !v)}
+                title={languagesLabel}
+                className={`flex w-full items-center gap-1.5 rounded-full border-2 bg-surface px-3 py-2 text-sm text-ink transition-all ${
+                  languagesOpen ? 'border-fabpink' : 'border-hairline hover:border-fabpink/40'
+                }`}
+              >
+                <span className="flex-1 min-w-0 text-left truncate">{languagesLabel}</span>
+                <ChevronDown size={14} strokeWidth={2} className="shrink-0 text-muted" />
+              </button>
 
-          {languagesOpen && (
-            <>
-              <button className="fixed inset-0 z-40 cursor-default" onClick={() => setLanguagesOpen(false)} aria-label="Close language selector" />
-              <div className="animate-menu-open absolute left-0 top-full z-50 mt-2 w-full rounded-2xl border-[1.5px] border-hairline bg-surface p-3 pr-9 shadow-2xl">
-                <button
-                  type="button"
-                  onClick={() => setLanguagesOpen(false)}
-                  aria-label="Close language selector"
-                  className="absolute right-2 top-2 rounded-full p-1 text-muted hover:bg-surfacehover active:scale-90 transition-all"
-                >
-                  <X size={14} strokeWidth={2.5} />
-                </button>
-                <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedLanguageIds(allSelected ? new Set() : new Set(languages.map((l) => l.id)))}
-                    className={pillClass(allSelected)}
-                  >
-                    All languages
-                  </button>
-                  {languages.map((lang) => (
+              {languagesOpen && (
+                <>
+                  <button className="fixed inset-0 z-40 cursor-default" onClick={() => setLanguagesOpen(false)} aria-label="Close language selector" />
+                  <div className="animate-menu-open absolute left-0 top-full z-50 mt-2 w-full rounded-2xl border-[1.5px] border-hairline bg-surface p-3 pr-9 shadow-2xl">
                     <button
-                      key={lang.id}
                       type="button"
-                      onClick={() => toggleLanguage(lang.id)}
-                      className={`flex items-center gap-1.5 ${pillClass(selectedLanguageIds.has(lang.id))}`}
+                      onClick={() => setLanguagesOpen(false)}
+                      aria-label="Close language selector"
+                      className="absolute right-2 top-2 rounded-full p-1 text-muted hover:bg-surfacehover active:scale-90 transition-all"
                     >
-                      <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>
-                      {lang.name}
+                      <X size={14} strokeWidth={2.5} />
                     </button>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-        </div>
+                    <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedLanguageIds(allSelected ? new Set() : new Set(languages.map((l) => l.id)))}
+                        className={pillClass(allSelected)}
+                      >
+                        All languages
+                      </button>
+                      {languages.map((lang) => (
+                        <button
+                          key={lang.id}
+                          type="button"
+                          onClick={() => toggleLanguage(lang.id)}
+                          className={`flex items-center gap-1.5 ${pillClass(selectedLanguageIds.has(lang.id))}`}
+                        >
+                          <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>
+                          {lang.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </>
+        )}
 
         <div className="flex flex-col gap-4 mb-4">
           {languages
