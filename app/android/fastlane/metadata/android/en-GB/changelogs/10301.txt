@@ -1,0 +1,7 @@
+What's new in 1.3.1:
+
+- New Phonetics guide to help you pronounce your phrases - add it in the language drop down or when adding a new language
+- Android widget has a new look
+- Share your phrases easier with code shares
+- New, cleaner interface
+- General polish and bug fixes

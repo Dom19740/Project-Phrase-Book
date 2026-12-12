@@ -62,6 +62,11 @@ footer .foot-row {
   border-bottom: 1px solid #2A2A30;
 }
 footer .brand span { color: #fff; }
+.foot-guides { display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px 24px; padding: 24px 0; border-bottom: 1px solid #2A2A30; }
+.foot-guides-label { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6B6B74; flex: none; }
+footer nav.links { display: flex; gap: 20px; flex-wrap: wrap; }
+footer nav.links a { text-decoration: none; font-weight: 600; font-size: 14px; color: #C9C9D1; }
+footer nav.links a:hover { color: var(--pink); }
 .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; font-size: 13px; }
 .foot-bottom a { text-decoration: none; color: #9A9AA4; }
 .foot-bottom a:hover { color: #fff; }

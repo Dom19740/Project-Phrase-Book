@@ -6,6 +6,26 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://travelchatter.dpbcreative.com/learn-travel-phrases-before-a-trip/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://travelchatter.dpbcreative.com/duolingo-alternative-travel-phrases/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://travelchatter.dpbcreative.com/google-translate-vs-travel-phrasebook/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://travelchatter.dpbcreative.com/make-your-own-travel-phrasebook/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://travelchatter.dpbcreative.com/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

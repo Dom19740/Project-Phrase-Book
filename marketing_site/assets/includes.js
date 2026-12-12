@@ -1,6 +1,6 @@
 document.querySelectorAll('[data-include]').forEach(function (slot) {
   var name = slot.dataset.include;
-  fetch('partials/' + name + '.html')
+  fetch('/partials/' + name + '.html')
     .then(function (response) {
       if (!response.ok) throw new Error('Could not load ' + name);
       return response.text();

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Your Own Travel Phrasebook | Travel Chatter</title>
+<meta name="description" content="A step-by-step look at how to build your own travel phrasebook: add a phrase, hear it, organize it, and carry it into your next language.">
+<link rel="canonical" href="https://travelchatter.dpbcreative.com/make-your-own-travel-phrasebook/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#EC1D8B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Travel Chatter">
+<meta property="og:url" content="https://travelchatter.dpbcreative.com/make-your-own-travel-phrasebook/">
+<meta property="og:title" content="Make Your Own Travel Phrasebook | Travel Chatter">
+<meta property="og:description" content="A step-by-step look at how to build your own travel phrasebook: add a phrase, hear it, organize it, and carry it into your next language.">
+<meta property="og:image" content="https://travelchatter.dpbcreative.com/assets/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Travel Chatter - every phrase you actually need">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Make Your Own Travel Phrasebook | Travel Chatter">
+<meta name="twitter:description" content="A step-by-step look at how to build your own travel phrasebook: add a phrase, hear it, organize it, and carry it into your next language.">
+<meta name="twitter:image" content="https://travelchatter.dpbcreative.com/assets/og-image.jpg?v=3">
+
+<!-- Icons -->
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/shared.css">
+<script src="/assets/analytics.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to know the language already to add a phrase?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Type the phrase in English and Travel Chatter translates it for you. You can edit the translation afterward if you'd rather phrase it differently." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I organize my phrasebook my own way?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Create your own categories, mark favorites, and drag phrases into whatever order makes sense to you." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my phrasebook when I visit a new country?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add the new language, and your existing list - the same phrases and categories - comes with you, freshly translated. Nothing is lost." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I back up or export what I've built?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Back up your whole phrasebook to a file, restore it on a new device, or export any language as a CSV." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --pink: #EC1D8B;
+    --pink-dark: #C4126F;
+    --pink-tint: #FFF0F8;
+    --black: #121212;
+    --ink: #1C1C22;
+    --muted: #5B5B66;
+    --border: #EDE3EB;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin: 0 0 14px;
+  }
+  p { color: var(--muted); line-height: 1.65; font-size: 17px; }
+
+  /* Header and footer styles are shared through assets/shared.css. */
+
+  /* Page intro */
+  .page-hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+  .page-hero .wrap { max-width: 760px; }
+  .page-hero h1 { font-size: clamp(30px, 4.2vw, 44px); margin-bottom: 18px; }
+  .page-hero p.lead { font-size: 19px; margin: 0 0 28px; }
+  .cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .cta-row img.badge { height: 48px; width: auto; }
+
+  /* Step rows - same pattern as the homepage's feature rows */
+  .feature { padding: 56px 0; border-top: 1px solid var(--border); }
+  .feature.tint { background: var(--pink); }
+  .feature.tint .eyebrow { color: rgba(255,255,255,0.85); }
+  .feature.tint h2 { color: #fff; }
+  .feature.tint p { color: rgba(255,255,255,0.85); }
+  .feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .feature .wrap > * { min-width: 0; }
+  .feature.reverse .wrap { direction: rtl; }
+  .feature.reverse .wrap > * { direction: ltr; }
+  .feature h2 { font-size: clamp(24px, 2.8vw, 30px); margin-bottom: 14px; }
+  .feature .shot { max-width: 260px; margin: 0 auto; }
+  .feature .shot img { border-radius: 20px; box-shadow: 0 24px 48px -20px rgba(0,0,0,0.25); }
+  .feature.tint .shot img { box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 24px 48px -16px rgba(0,0,0,0.35); }
+  @media (max-width: 860px) {
+    .feature .wrap, .feature.reverse .wrap { grid-template-columns: 1fr; direction: ltr; text-align: center; }
+    .feature p { max-width: 480px; margin-left: auto; margin-right: auto; }
+  }
+
+  /* Content (text-only step, no screenshot) */
+  .content { padding: 56px 0; border-top: 1px solid var(--border); }
+  .content .wrap { max-width: 640px; text-align: center; }
+
+  /* FAQ */
+  .faq { padding: 48px 0 72px; }
+  .faq h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 8px; }
+  .faq > .wrap > p.lead { max-width: 600px; margin-bottom: 36px; }
+  .faq-list { max-width: 760px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+  }
+  .faq-icon {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--pink);
+    flex: none;
+    transition: transform 0.3s ease;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; }
+  .faq-a-inner { overflow: hidden; }
+  .faq-a p { margin: 0 0 22px; }
+
+  /* Final CTA */
+  .final-cta {
+    background: var(--pink);
+    border-top: 1px solid var(--pink);
+    padding: 72px 0;
+    text-align: center;
+  }
+  .final-cta h2 { color: #fff; font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 14px; }
+  .final-cta p { color: rgba(255,255,255,0.85); font-size: 18px; max-width: 520px; margin: 0 auto 34px; }
+  .final-cta .cta-row { justify-content: center; }
+
+  @media (max-width: 860px) {
+    p { font-size: 15px; }
+    .final-cta p { font-size: 16px; }
+    .page-hero { padding: 40px 0 36px; text-align: center; }
+    .page-hero .cta-row { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .cta-row { flex-wrap: nowrap; gap: 12px; }
+    .cta-row a { flex: 1 1 0; min-width: 0; }
+    .cta-row img.badge { width: 100%; height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<main id="top">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Step by step</p>
+      <h1>How to Make Your Own Travel Phrasebook</h1>
+      <p class="lead">A phrasebook app only works if it holds the phrases you actually need, not a stranger's idea of what you'll say. Here's how to build yours in Travel Chatter, step by step.</p>
+      <div class="cta-row">
+        <a href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">
+          <img class="badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="160" height="47">
+        </a>
+        <a href="https://app.travelchatter.dpbcreative.com">
+          <img class="badge" src="/assets/web-app-badge.svg" alt="Use Web App" width="161" height="48">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" style="border-top: 0; padding-bottom: 0;">
+    <div class="wrap">
+      <p>Most phrasebook apps come preloaded with someone else's phrases - word lists for restaurants, directions, small talk you might never actually say. Making your own just means writing what you need instead, and it only takes a minute or two per phrase. Here's the process, screenshot by screenshot.</p>
+    </div>
+  </section>
+
+  <section class="feature reverse">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Step 1</p>
+        <h2>Add a phrase in English</h2>
+        <p>Type a phrase in English - anything from "Where's the nearest pharmacy?" to "Can I get this without cheese?" - and Travel Chatter translates it into the language you're tracking. Edit the translation if you'd rather phrase it differently, give it a category, and save it. There's no limit on how many you add, and no "right" phrase to start with.</p>
+      </div>
+      <div class="shot"><img src="/assets/shots/shot-2.jpg" alt="Adding a phrase in Travel Chatter, with translation suggestions" width="380" height="675" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="feature tint">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Step 2</p>
+        <h2>Hear it spoken</h2>
+        <p>Tap a phrase to hear it read aloud with text-to-speech. Tap it again within a few seconds and it repeats more slowly, so you can actually catch the pronunciation before you try it out loud yourself. It's a small step, but it's the difference between a phrase you can read and one you can actually say with some confidence.</p>
+      </div>
+      <div class="shot"><img src="/assets/shots/shot-4.jpg" alt="Text-to-speech playback of a phrase in Travel Chatter" width="380" height="675" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="feature reverse">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Step 3</p>
+        <h2>Organize it into categories</h2>
+        <p>Group phrases into your own categories - food, directions, emergencies, whatever makes sense for your trip - mark the ones you use most as favorites, and drag them into the order you want. Switch to flash card mode whenever you want to test yourself, filtered by category or by what you haven't learned yet. The order and the categories are entirely up to you - there's no default structure to work around.</p>
+      </div>
+      <div class="shot"><img src="/assets/shots/shot-6.jpg" alt="Custom categories and filters in Travel Chatter" width="380" height="675" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="feature tint">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Step 4</p>
+        <h2>Add a new language when you change country</h2>
+        <p>Heading somewhere new? Add the new language and your whole phrasebook comes with you - same phrases, same categories, freshly translated. You don't start from scratch each time you cross a border, and you don't lose any of the work you've already put into the list.</p>
+      </div>
+      <div class="shot"><img src="/assets/shots/shot-3.jpg" alt="Adding a new language to an existing Travel Chatter phrasebook" width="380" height="675" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="wrap">
+      <p class="eyebrow">Step 5</p>
+      <h2>Back it up or share it</h2>
+      <p>Back up your whole phrasebook to a file whenever you like, restore it on a new device, or export any language as a CSV if you want to share your list with someone else traveling with you.</p>
+      <p>That's the whole process - no lessons, no setup beyond typing the phrase you need. It's free, there's no account, and it works on Android or as a web app, so you can start building your list before you've even picked a destination. Keep adding to it on the trip itself, and it's ready for the next one too.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered</h2>
+      <p class="lead">A few things people ask before building their own phrasebook.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-1">
+            <span>Do I need to know the language already to add a phrase?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-1">
+            <div class="faq-a-inner">
+              <p>No. Type the phrase in English and Travel Chatter translates it for you. You can edit the translation afterward if you'd rather phrase it differently.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">
+            <span>Can I organize my phrasebook my own way?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-2">
+            <div class="faq-a-inner">
+              <p>Yes. Create your own categories, mark favorites, and drag phrases into whatever order makes sense to you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">
+            <span>What happens to my phrasebook when I visit a new country?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-3">
+            <div class="faq-a-inner">
+              <p>Add the new language, and your existing list - the same phrases and categories - comes with you, freshly translated. Nothing is lost.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">
+            <span>Can I back up or export what I've built?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-4">
+            <div class="faq-a-inner">
+              <p>Yes. Back up your whole phrasebook to a file, restore it on a new device, or export any language as a CSV.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Start writing your phrasebook today.</h2>
+      <p>Free, with no account required, on Android or as a web app.</p>
+      <div class="cta-row">
+        <a href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">
+          <img class="badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="53">
+        </a>
+        <a href="https://app.travelchatter.dpbcreative.com">
+          <img class="badge" src="/assets/web-app-badge.svg" alt="Use Web App" width="181" height="54">
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div data-include="footer"></div>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+<script src="/assets/includes.js"></script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="dpbcreative" data-description="Support me on Buy me a coffee!" data-message="" data-color="#26B0A1" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+
+</body>
+</html>

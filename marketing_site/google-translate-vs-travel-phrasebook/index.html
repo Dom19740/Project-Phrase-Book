@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Translate vs. a Travel Phrasebook App</title>
+<meta name="description" content="Google Translate and a personal phrasebook solve different problems. Here's how they work together, and why offline access still matters.">
+<link rel="canonical" href="https://travelchatter.dpbcreative.com/google-translate-vs-travel-phrasebook/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#EC1D8B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Travel Chatter">
+<meta property="og:url" content="https://travelchatter.dpbcreative.com/google-translate-vs-travel-phrasebook/">
+<meta property="og:title" content="Google Translate vs. a Travel Phrasebook App">
+<meta property="og:description" content="Google Translate and a personal phrasebook solve different problems. Here's how they work together, and why offline access still matters.">
+<meta property="og:image" content="https://travelchatter.dpbcreative.com/assets/og-image.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Travel Chatter - every phrase you actually need">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Translate vs. a Travel Phrasebook App">
+<meta name="twitter:description" content="Google Translate and a personal phrasebook solve different problems. Here's how they work together, and why offline access still matters.">
+<meta name="twitter:image" content="https://travelchatter.dpbcreative.com/assets/og-image.jpg?v=3">
+
+<!-- Icons -->
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/shared.css">
+<script src="/assets/analytics.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Travel Chatter a replacement for Google Translate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, and it's not trying to be. Google Translate is better for signs, menus, and conversations you couldn't predict. Travel Chatter is for the phrases you already know you'll need, saved in one place." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Travel Chatter work offline?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Phrases you've already saved and translated are stored on your phone and work without a signal. Translating or adding a new phrase needs a connection, the same as any translation service." }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the best way to use both apps on a trip?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Keep your everyday phrases - greetings, ordering, directions, dietary needs - in Travel Chatter, and use Google Translate for anything you can't plan for in advance, like signs or conversations with strangers." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Travel Chatter free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's free to use, with no account required, on Android or as a web app." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --pink: #EC1D8B;
+    --pink-dark: #C4126F;
+    --pink-tint: #FFF0F8;
+    --black: #121212;
+    --ink: #1C1C22;
+    --muted: #5B5B66;
+    --border: #EDE3EB;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin: 0 0 14px;
+  }
+  p { color: var(--muted); line-height: 1.65; font-size: 17px; }
+
+  /* Header and footer styles are shared through assets/shared.css. */
+
+  /* Page intro */
+  .page-hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+  .page-hero .wrap { max-width: 760px; }
+  .page-hero h1 { font-size: clamp(30px, 4.2vw, 44px); margin-bottom: 18px; }
+  .page-hero p.lead { font-size: 19px; margin: 0 0 28px; }
+  .cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .cta-row img.badge { height: 48px; width: auto; }
+
+  /* Content */
+  .content { padding: 48px 0 56px; }
+  .content .wrap { max-width: 760px; }
+  .content h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 44px 0 16px; }
+  .content h2:first-child { margin-top: 0; }
+  .content ul, .content ol { margin: 0 0 20px; padding-left: 22px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+  .content li { margin-bottom: 8px; }
+  .content strong { color: var(--ink); }
+
+  /* FAQ */
+  .faq { padding: 48px 0 72px; }
+  .faq h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 8px; }
+  .faq > .wrap > p.lead { max-width: 600px; margin-bottom: 36px; }
+  .faq-list { max-width: 760px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+  }
+  .faq-icon {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--pink);
+    flex: none;
+    transition: transform 0.3s ease;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; }
+  .faq-a-inner { overflow: hidden; }
+  .faq-a p { margin: 0 0 22px; }
+
+  /* Final CTA */
+  .final-cta {
+    background: var(--pink);
+    border-top: 1px solid var(--pink);
+    padding: 72px 0;
+    text-align: center;
+  }
+  .final-cta h2 { color: #fff; font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 14px; }
+  .final-cta p { color: rgba(255,255,255,0.85); font-size: 18px; max-width: 520px; margin: 0 auto 34px; }
+  .final-cta .cta-row { justify-content: center; }
+
+  @media (max-width: 860px) {
+    p { font-size: 15px; }
+    .content ul, .content ol { font-size: 15px; }
+    .final-cta p { font-size: 16px; }
+    .page-hero { padding: 40px 0 36px; text-align: center; }
+    .page-hero .cta-row { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .cta-row { flex-wrap: nowrap; gap: 12px; }
+    .cta-row a { flex: 1 1 0; min-width: 0; }
+    .cta-row img.badge { width: 100%; height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<main id="top">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Translate vs. phrasebook</p>
+      <h1>Google Translate vs. a Travel Phrasebook: Which Do You Need?</h1>
+      <p class="lead">Google Translate is great for understanding a stranger's sentence or a sign in front of you. A personal phrasebook is for the handful of phrases you use every single day of a trip. Most travelers end up wanting both, not one instead of the other.</p>
+      <div class="cta-row">
+        <a href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">
+          <img class="badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="160" height="47">
+        </a>
+        <a href="https://app.travelchatter.dpbcreative.com">
+          <img class="badge" src="/assets/web-app-badge.svg" alt="Use Web App" width="161" height="48">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="wrap">
+      <h2>What Google Translate is built for</h2>
+      <p>Google Translate shines at the unpredictable stuff: a menu you've never seen, a text from someone you just met, a sign at a train station. Point the camera, type a sentence, or have a live conversation through it - it covers an enormous range of languages and situations you can't plan for in advance.</p>
+
+      <h2>What it's less suited to</h2>
+      <p>The phrases you use constantly on a trip - "the bill, please," "no ice," "where's the bathroom," "I'm allergic to shellfish" - don't need re-translating every single time you say them. Retyping or re-speaking the same sentence into Translate, day after day, is slower than just knowing where you keep it. Translate also isn't built to store favorites, track what you've learned, or follow you from one country to the next the way a personal list is.</p>
+
+      <h2>Why offline access matters for a phrasebook</h2>
+      <p>Here's the part worth being precise about. In Travel Chatter, phrases you've already saved and translated are stored on your phone - you can open the app, search your list, and hear a phrase read aloud with no signal at all: on a plane, in the mountains, with a dead SIM. Translating or adding a brand-new phrase still needs an internet connection, the same as any translation does. Saved phrases don't ask for one.</p>
+
+      <h2>Using them together</h2>
+      <p>A sensible setup for most trips: build a personal phrasebook of the things you'll say every day - greetings, ordering, directions, your own dietary needs - and keep Google Translate on your phone for everything you can't predict, like reading a sign or understanding what a stranger just said back to you. One handles the routine, the other handles the unexpected. Neither app is trying to replace the other, and you'll likely reach for both on the same day without thinking about it.</p>
+
+      <h2>Where Travel Chatter fits</h2>
+      <p>Travel Chatter is that personal half of the setup: a phrasebook you write yourself, phrase by phrase, translated as you add them. Hear any phrase spoken aloud, organize phrases into your own categories, mark favorites, and move to a new language when you cross into a new country - your list comes with you. It's free, with no account required, and works on Android and as a web app.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered</h2>
+      <p class="lead">A few things people ask when comparing Google Translate to a phrasebook.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-1">
+            <span>Is Travel Chatter a replacement for Google Translate?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-1">
+            <div class="faq-a-inner">
+              <p>No, and it's not trying to be. Google Translate is better for signs, menus, and conversations you couldn't predict. Travel Chatter is for the phrases you already know you'll need, saved in one place.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">
+            <span>Does Travel Chatter work offline?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-2">
+            <div class="faq-a-inner">
+              <p>Phrases you've already saved and translated are stored on your phone and work without a signal. Translating or adding a new phrase needs a connection, the same as any translation service.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">
+            <span>What's the best way to use both apps on a trip?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-3">
+            <div class="faq-a-inner">
+              <p>Keep your everyday phrases - greetings, ordering, directions, dietary needs - in Travel Chatter, and use Google Translate for anything you can't plan for in advance, like signs or conversations with strangers.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">
+            <span>Is Travel Chatter free?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" id="faq-a-4">
+            <div class="faq-a-inner">
+              <p>Yes. It's free to use, with no account required, on Android or as a web app.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Keep your everyday phrases in one place.</h2>
+      <p>Start your phrasebook in Travel Chatter today - free, with no account required.</p>
+      <div class="cta-row">
+        <a href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">
+          <img class="badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="53">
+        </a>
+        <a href="https://app.travelchatter.dpbcreative.com">
+          <img class="badge" src="/assets/web-app-badge.svg" alt="Use Web App" width="181" height="54">
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div data-include="footer"></div>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+<script src="/assets/includes.js"></script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="dpbcreative" data-description="Support me on Buy me a coffee!" data-message="" data-color="#26B0A1" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+
+</body>
+</html>
