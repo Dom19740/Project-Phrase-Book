@@ -51,7 +51,8 @@ header.floating.visible {
 }
 .btn.outline:hover { background: var(--pink-tint); transform: translateY(-1px); }
 .header-ctas, .foot-ctas { display: flex; align-items: center; gap: 16px; }
-footer { background: var(--black); color: #9A9AA4; padding: 48px 0 32px; }
+footer { background: var(--black); color: #9A9AA4; padding: 0 0 32px; }
+.wrap.foot-main { padding-top: 40px; }
 footer .foot-row {
   display: flex;
   justify-content: space-between;
@@ -62,11 +63,12 @@ footer .foot-row {
   border-bottom: 1px solid #2A2A30;
 }
 footer .brand span { color: #fff; }
-.foot-guides { display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px 24px; padding: 24px 0; border-bottom: 1px solid #2A2A30; }
-.foot-guides-label { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6B6B74; flex: none; }
+.foot-guides-bar { background: var(--pink); padding: 24px 0; }
+.foot-guides-bar .wrap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; }
+.foot-guides-label { font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; flex: none; }
 footer nav.links { display: flex; gap: 20px; flex-wrap: wrap; }
-footer nav.links a { text-decoration: none; font-weight: 600; font-size: 14px; color: #C9C9D1; }
-footer nav.links a:hover { color: var(--pink); }
+.foot-guides-bar nav.links a { text-decoration: none; font-weight: 700; font-size: 14px; color: rgba(255,255,255,0.92); }
+.foot-guides-bar nav.links a:hover { color: #fff; text-decoration: underline; }
 .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; font-size: 13px; }
 .foot-bottom a { text-decoration: none; color: #9A9AA4; }
 .foot-bottom a:hover { color: #fff; }
@@ -78,4 +80,7 @@ footer nav.links a:hover { color: var(--pink); }
   .header-ctas { display: none; }
   .foot-ctas { flex-direction: column; align-items: stretch; width: 100%; }
   .foot-ctas .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .foot-guides-bar .wrap { flex-direction: column; align-items: flex-start; gap: 28px; }
 }
