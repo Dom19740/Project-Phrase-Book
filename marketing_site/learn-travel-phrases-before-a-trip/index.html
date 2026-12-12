@@ -132,6 +132,7 @@
   .phrase-sample { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .phrase-sample li { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 14px; font-size: 15px; }
   .phrase-sample .en { color: var(--muted); min-width: 150px; flex: none; }
+  .phrase-sample .sep { color: var(--border); flex: none; }
   .phrase-sample .tr { color: var(--ink); font-weight: 700; }
 
   /* FAQ */
@@ -196,6 +197,7 @@
     .cta-row img.badge { width: 100%; height: auto; }
     .phrase-sample li { flex-direction: column; align-items: flex-start; gap: 2px; }
     .phrase-sample .en { min-width: 0; }
+    .phrase-sample .sep { display: none; }
   }
 </style>
 </head>
@@ -245,14 +247,14 @@
       <h3>A short survival list to start with</h3>
       <!-- NEEDS NATIVE-SPEAKER CHECK: the Vietnamese translations below are illustrative examples for this guide and should be verified by a native speaker before this page goes live. -->
       <ul class="phrase-sample">
-        <li><span class="en">Hello</span><span class="tr">Xin chào</span></li>
-        <li><span class="en">Nice to meet you</span><span class="tr">Rất vui được gặp bạn</span></li>
-        <li><span class="en">Where are you from?</span><span class="tr">Bạn từ đâu đến?</span></li>
-        <li><span class="en">I can speak a little</span><span class="tr">Tôi nói được một chút</span></li>
-        <li><span class="en">This is cool!</span><span class="tr">Hay quá!</span></li>
-        <li><span class="en">Thank you</span><span class="tr">Cảm ơn</span></li>
-        <li><span class="en">How much is this?</span><span class="tr">Cái này giá bao nhiêu?</span></li>
-        <li><span class="en">No ice, please</span><span class="tr">Không cho đá, làm ơn</span></li>
+        <li><span class="en">Hello</span><span class="sep"> - </span><span class="tr">Xin chào</span></li>
+        <li><span class="en">Nice to meet you</span><span class="sep"> - </span><span class="tr">Rất vui được gặp bạn</span></li>
+        <li><span class="en">Where are you from?</span><span class="sep"> - </span><span class="tr">Bạn từ đâu đến?</span></li>
+        <li><span class="en">I can speak a little</span><span class="sep"> - </span><span class="tr">Tôi nói được một chút</span></li>
+        <li><span class="en">This is cool!</span><span class="sep"> - </span><span class="tr">Hay quá!</span></li>
+        <li><span class="en">Thank you</span><span class="sep"> - </span><span class="tr">Cảm ơn</span></li>
+        <li><span class="en">How much is this?</span><span class="sep"> - </span><span class="tr">Cái này giá bao nhiêu?</span></li>
+        <li><span class="en">No ice, please</span><span class="sep"> - </span><span class="tr">Không cho đá, làm ơn</span></li>
       </ul>
 
       <h2>Learn the rest on the trip</h2>
@@ -260,6 +262,21 @@
 
       <h2>Where Travel Chatter fits in</h2>
       <p>Travel Chatter is built around exactly this: a phrasebook you write as you go. Any app or guidebook can hand you "how much is this." The point of Travel Chatter is having a place for the phrases that let you actually talk to someone - an introduction, a question about where they're from, a way to say something's cool - right alongside whatever practical stuff you also need. Type a phrase in English, get it translated into whatever language you're traveling to, and it's saved with the rest of your list - hear it read aloud, mark it as a favorite, and organize it into categories that make sense to you. Add a few phrases before you land, add another twenty after you've been there a week, and bring the same list with you when you travel somewhere new next year, in a new language. It's free, there's no account to set up, and your saved phrases stay on your phone and work without a signal - you just need a connection the moment you're adding or translating something new.</p>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Every phrase you actually need. One book, many languages.</h2>
+      <p>Start your survival list in Travel Chatter today - free, with no account required.</p>
+      <div class="cta-row">
+        <a href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">
+          <img class="badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="53">
+        </a>
+        <a href="https://app.travelchatter.dpbcreative.com">
+          <img class="badge" src="/assets/web-app-badge.svg" alt="Use Web App" width="181" height="54">
+        </a>
+      </div>
     </div>
   </section>
 
@@ -317,24 +334,40 @@
     </div>
   </section>
 
-  <section class="final-cta">
-    <div class="wrap">
-      <h2>Every phrase you actually need. One book, many languages.</h2>
-      <p>Start your survival list in Travel Chatter today - free, with no account required.</p>
-      <div class="cta-row">
-        <a href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">
-          <img class="badge" src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="53">
-        </a>
-        <a href="https://app.travelchatter.dpbcreative.com">
-          <img class="badge" src="/assets/web-app-badge.svg" alt="Use Web App" width="181" height="54">
-        </a>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<div data-include="footer"></div>
+<footer>
+  <div class="foot-guides-bar">
+    <div class="wrap">
+      <span class="foot-guides-label">Guides</span>
+      <nav class="links">
+        <a href="/learn-travel-phrases-before-a-trip/">Learn travel phrases before a trip</a>
+        <a href="/duolingo-alternative-travel-phrases/">Duolingo alternative for travel phrases</a>
+        <a href="/google-translate-vs-travel-phrasebook/">Google Translate vs. a phrasebook</a>
+        <a href="/make-your-own-travel-phrasebook/">Make your own phrasebook</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap foot-main">
+    <div class="foot-row">
+      <a class="brand" href="/">
+        <img src="/assets/icon-192.png" alt="Travel Chatter logo" width="36" height="36">
+        <span>TRAVEL CHATTER</span>
+      </a>
+      <div class="foot-ctas">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.dpbcreative.travelchatter">Get it on Google Play</a>
+        <a class="btn outline" href="https://app.travelchatter.dpbcreative.com">Use Web App</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DPB Creative. All rights reserved.</span>
+      <div class="foot-legal">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms & Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <script>
   document.querySelectorAll('.faq-item').forEach(function (item) {
