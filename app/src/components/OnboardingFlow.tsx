@@ -20,7 +20,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
     body: 'Adding your first language offers an optional set of phrases to get you started.',
     illustration: (
       <div className="flex w-full flex-col items-center gap-2">
-        <div className="w-full max-w-xs rounded-2xl border-2 border-fabpink bg-surface p-3 text-left shadow-lg shadow-fabpink/10">
+        <div className="w-full max-w-xs rounded-2xl border-2 border-fabpink bg-surface p-3 text-left">
           <p className="mb-2 text-sm font-bold text-ink">Add language</p>
           <div className="mb-2 flex items-center gap-2 rounded-full border-2 border-hairline px-3 py-1.5">
             <Search size={14} strokeWidth={2} className="shrink-0 text-muted" />
@@ -42,7 +42,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
           </div>
         </div>
         <ArrowDown size={14} strokeWidth={2.5} className="text-muted" />
-        <div className="w-full max-w-xs rounded-2xl border-2 border-fabpink bg-surface p-3 text-left shadow-lg shadow-fabpink/10">
+        <div className="w-full max-w-xs rounded-2xl border-2 border-fabpink bg-surface p-3 text-left">
           <p className="mb-2 text-sm font-bold text-ink">Add starter phrases?</p>
           <div className="flex flex-col gap-0.5">
             {['My name is...', 'Nice to meet you.', 'Thank you everyone.'].map((phrase) => (
@@ -61,23 +61,23 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
     body: "For languages written in a different script, eg. Thai or Japanese, add phonetics to get a learner-friendly pronunciation guide alongside the native translation. Enable it when adding a language, or at any time from the language selector.",
     illustration: (
       <div className="flex w-full flex-col items-center gap-3">
-        <div className="flex w-full max-w-xs items-center justify-between gap-2 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5 shadow-lg shadow-fabpink/20">
+        <div className="flex w-full max-w-xs items-center justify-between gap-2 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5">
           <span className="flex-1 text-lg leading-tight">
             <span className="text-muted">Hello </span>
             <span className="font-bold text-ink">สวัสดี</span>
           </span>
-          <span className="flex items-center gap-1.5 shrink-0 rounded-full border-2 border-fabpink bg-fabpink px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-onaccent">
+          <span className="flex items-center gap-1.5 shrink-0 rounded-full border-2 border-fabpink bg-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-onaccent">
             <Languages size={13} strokeWidth={2} />
             Native
           </span>
         </div>
         <ArrowDown size={18} strokeWidth={2.5} className="text-muted" />
-        <div className="flex w-full max-w-xs items-center justify-between gap-2 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5 shadow-lg shadow-fabpink/20">
+        <div className="flex w-full max-w-xs items-center justify-between gap-2 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5">
           <span className="flex-1 text-lg leading-tight">
             <span className="text-muted">Hello </span>
             <span className="font-bold text-ink">sà-wàt-dii</span>
           </span>
-          <span className="flex items-center gap-1.5 shrink-0 rounded-full border-2 border-fabpink bg-fabpink px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-onaccent">
+          <span className="flex items-center gap-1.5 shrink-0 rounded-full border-2 border-fabpink bg-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-onaccent">
             <Languages size={13} strokeWidth={2} />
             PHONETIC
           </span>
@@ -92,11 +92,11 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
     ],
     illustration: (
       <div className="flex w-full flex-col items-center gap-4">
-        <div className="w-full max-w-xs rounded-3xl border-2 border-fabpink bg-surface p-4 text-left shadow-xl shadow-fabpink/10">
+        <div className="w-full max-w-xs rounded-3xl border-2 border-fabpink bg-surface p-4 text-left">
           <p className="mb-3 text-base font-bold text-ink">Add phrase</p>
-          <p className="mb-1 text-[10px] font-extrabold uppercase tracking-wider text-fabpink">English</p>
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-accink">English</p>
           <div className="mb-3 rounded-xl border-2 border-hairline px-3 py-2 text-sm text-ink">Nice to meet you.</div>
-          <p className="mb-1 text-[10px] font-extrabold uppercase tracking-wider text-fabpink">Translate into</p>
+          <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-accink">Translate into</p>
           <div className="mb-3 flex items-center gap-1.5 rounded-full border-2 border-hairline px-3 py-2 text-sm text-ink">
             <span aria-hidden="true">🇫🇷</span>
             French
@@ -107,7 +107,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
             <Mic size={16} strokeWidth={2} className="shrink-0 text-muted" />
           </div>
           <div className="flex justify-end">
-            <span className="rounded-full bg-fabpink px-4 py-2 text-sm font-bold text-onaccent shadow-lg shadow-fabpink/20">
+            <span className="rounded-full bg-fabpink px-4 py-2 text-sm font-bold text-onaccent">
               Auto translate
             </span>
           </div>
@@ -117,22 +117,22 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
   },
   {
     title: 'Filter, sort, and bulk actions',
-    body: 'Cycle through All, Favorites, Not Learnt, or Learnt phrases. Sort your phrases by English, Translation, Date, or Custom. Manage categories, and Bulk edit several phrases at once.',
+    body: 'Cycle through All, Favorites, Not learned, or Learned phrases. Sort your phrases by English, Translation, Date, or Custom. Manage categories, and Bulk edit several phrases at once.',
     illustration: (
       <div className="mx-auto grid w-full max-w-xs grid-cols-2 gap-2">
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink">
+        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
           <GraduationCap size={13} strokeWidth={2.5} />
-          Not Learnt
+          Not learned
         </span>
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink">
+        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
           <ListFilter size={13} strokeWidth={2.5} />
           Sort
         </span>
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink">
+        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
           <Tag size={13} strokeWidth={2.5} />
           Category
         </span>
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink">
+        <span className="flex h-8 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
           <ListChecks size={13} strokeWidth={2.5} />
           Bulk
         </span>
@@ -140,12 +140,12 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
     ),
   },
   {
-    title: 'Learnt, favorite, or edit',
-    body: ['Tap a phrase to mark it learnt, a favorite, or edit it.',
+    title: 'Learned, favorite, or edit',
+    body: ['Press and hold a phrase to mark it learned, favorite it, or edit it.',
           "Tap the speaker icon to hear a phrase read aloud. Tap it again right after to hear it again, slower.",],
     illustration: (
       <div className="flex w-full flex-col items-center gap-3">
-        <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5 shadow-lg shadow-fabpink/20">
+        <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surfacehover text-fabpink">
             <Volume2 size={20} strokeWidth={2} />
           </span>
@@ -158,7 +158,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
         <div className="flex w-44 flex-col gap-1 rounded-2xl border-2 border-hairline bg-surface p-1.5 shadow-md">
           <div className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-ink">
             <Check size={16} strokeWidth={2.5} className="text-fabpink" />
-            Learnt
+            Learned
           </div>
           <div className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-ink">
             <Star size={16} strokeWidth={2.5} className="text-fabpink" />
@@ -187,7 +187,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fabpink/15 text-fabpink">
           <ArrowRight size={18} strokeWidth={2.5} />
         </span>
-        <div className="flex max-w-[9.5rem] flex-1 items-center justify-center gap-2 rounded-full border-2 border-fabpink bg-surface px-4 py-3 shadow-lg shadow-fabpink/20">
+        <div className="flex max-w-[9.5rem] flex-1 items-center justify-center gap-2 rounded-full border-2 border-fabpink bg-surface px-4 py-3">
           <span className="text-2xl leading-none" aria-hidden="true">
             🇪🇸
           </span>
@@ -201,7 +201,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
     body: 'Open the menu and tap Flash Cards to start a session - pick a language and filter, then tap a card to flip between English and the translation. Long-press a card to edit it.',
     illustration: (
       <div className="flex w-full flex-col items-center gap-3">
-        <div className="flex w-full max-w-xs items-center gap-2.5 rounded-xl border-2 border-fabpink bg-surface px-3 py-2.5 shadow-lg shadow-fabpink/20">
+        <div className="flex w-full max-w-xs items-center gap-2.5 rounded-xl border-2 border-fabpink bg-surface px-3 py-2.5">
           <Layers size={18} strokeWidth={2} className="text-fabpink" />
           <span className="text-sm font-semibold text-ink">Flash Cards</span>
         </div>
@@ -216,7 +216,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
   {
     title: 'Add the home screen widget',
     nativeOnly: true,
-    body: 'Long-press your home screen, tap Widgets, and add Travel Chatter to see your favorites or not-learnt phrases at a glance. Tap the language to cycle it, the filter pill to switch lists, and a phrase to hear it spoken aloud.',
+    body: 'Long-press your home screen, tap Widgets, and add Travel Chatter to see your favorites or not-learned phrases at a glance. Tap the language to cycle it, the filter pill to switch lists, and a phrase to hear it spoken aloud.',
     illustration: (
       <div className="flex w-full flex-col items-center gap-3">
         <div className="w-full max-w-xs rounded-2xl border-2 border-hairline bg-surface p-2.5 shadow-md">
@@ -224,7 +224,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
             <span className="flex items-center gap-1 rounded-full border-2 border-fabpink bg-surface px-2.5 py-1 text-xs font-bold text-ink">
               <span aria-hidden="true">🇫🇷</span> French
             </span>
-            <span className="rounded-full bg-fabpink px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-onaccent">
+            <span className="rounded-full bg-fabpink px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-onaccent">
               Favorites
             </span>
             <span className="ml-auto flex size-6 shrink-0 items-center justify-center">
@@ -377,7 +377,7 @@ export function OnboardingFlow({ onFinish }: Props) {
               </button>
               <button
                 onClick={() => goTo(1)}
-                className="h-11 shrink-0 rounded-full bg-fabpink px-6 text-sm font-bold text-onaccent shadow-lg shadow-fabpink/20 active:scale-[0.98] transition-all"
+                className="h-11 shrink-0 rounded-full bg-fabpink px-6 text-sm font-bold text-onaccent active:scale-[0.98] transition-all"
               >
                 How to Use
               </button>
@@ -392,7 +392,7 @@ export function OnboardingFlow({ onFinish }: Props) {
               </button>
               <button
                 onClick={() => (isLast ? onFinish() : goTo(page + 1))}
-                className="h-11 shrink-0 rounded-full bg-fabpink px-10 text-sm font-bold text-onaccent shadow-lg shadow-fabpink/20 active:scale-[0.98] transition-all"
+                className="h-11 shrink-0 rounded-full bg-fabpink px-10 text-sm font-bold text-onaccent active:scale-[0.98] transition-all"
               >
                 {isLast ? "Let's go" : 'Next'}
               </button>

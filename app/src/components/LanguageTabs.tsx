@@ -83,7 +83,7 @@ export function LanguageTabs({
             onClick={() => (languages.length === 0 ? onOpenAddLanguage() : setOpen((v) => !v))}
             aria-expanded={open}
             aria-controls="language-selection-panel"
-            className="h-8 w-full flex items-center justify-between gap-1.5 rounded-full border-2 border-fabpink px-3 text-sm font-semibold shadow-lg shadow-fabpink/10 active:scale-[0.98] transition-all"
+            className="h-8 w-full flex items-center justify-between gap-1.5 rounded-full border-2 border-fabpink px-3 text-sm font-semibold active:scale-[0.98] transition-all"
           >
             {languages.length === 0 ? (
               <>
@@ -111,7 +111,7 @@ export function LanguageTabs({
             type="button"
             onClick={onToggleShowPhonetics}
             aria-pressed={showPhonetics}
-            className="flex h-8 w-28 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-fabpink bg-transparent px-1.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="flex h-8 w-28 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-fabpink bg-transparent px-1.5 text-[11px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
             title={showPhonetics ? 'Show native script' : 'Show phonetic translation'}
           >
             <Languages size={13} strokeWidth={2} className="shrink-0" />
@@ -123,7 +123,7 @@ export function LanguageTabs({
           <button
             type="button"
             onClick={onRetranslate}
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
             title="Some phrases didn't translate - retry"
           >
             <RefreshCw size={13} strokeWidth={2} className="shrink-0" />
@@ -139,7 +139,7 @@ export function LanguageTabs({
 
         <div
           className={`absolute inset-y-0 right-0 z-10 flex h-8 items-center overflow-hidden rounded-full border-2 bg-surface transition-[width,border-color,box-shadow] duration-300 ease-out ${
-            searchExpanded ? 'w-full border-fabpink shadow-lg shadow-fabpink/10' : 'w-9 border-hairline'
+            searchExpanded ? 'w-full border-fabpink' : 'w-9 border-hairline'
           }`}
         >
           <button
@@ -208,76 +208,83 @@ export function LanguageTabs({
       )}
       <div
         id="language-selection-panel"
-        className="menu-panel-reveal relative z-50 shrink-0 bg-surface"
+        className="menu-panel-reveal relative z-50 shrink-0"
         data-open={open}
         aria-hidden={!open}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="max-h-64 overflow-y-auto px-4 py-2">
-            <div className="flex flex-col gap-1">
-              {languages.map((lang) => (
-                <div key={lang.id} className="flex items-center gap-1 rounded-lg hover:bg-surfacehover transition-colors">
-                  {confirmingRemoveId === lang.id ? (
-                    <div className="flex flex-1 items-center justify-end gap-1 px-2 py-1.5">
-                      <button
-                        onClick={() => {
-                          onRemoveLanguage(lang.id)
-                          setConfirmingRemoveId(null)
-                        }}
-                        className="rounded-full px-2.5 py-1 text-xs font-medium bg-fabpink text-onaccent active:scale-95 transition-transform"
-                      >
-                        Delete
-                      </button>
-                      <button onClick={() => setConfirmingRemoveId(null)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted">
-                        Cancel
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <span className="shrink-0 p-2 text-base leading-none" aria-hidden="true">
-                        {getLanguageFlag(lang.code)}
-                      </span>
-                      <button
-                        onClick={() => {
-                          onSelect(lang.id)
-                          setOpen(false)
-                        }}
-                        className="flex flex-1 items-center rounded-lg py-2 pr-2 text-sm text-left text-ink"
-                      >
-                        {lang.name}
-                      </button>
-                      <button
-                        onClick={() => onSetLanguagePhonetics(lang.id, !lang.phoneticsEnabled)}
-                        className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold transition-colors ${
-                          lang.phoneticsEnabled ? 'border-fabpink text-fabpink' : 'border-hairline text-muted hover:bg-surfacehover'
-                        }`}
-                        aria-label={lang.phoneticsEnabled ? `Disable phonetics for ${lang.name}` : `Add phonetics for ${lang.name}`}
-                        title={lang.phoneticsEnabled ? 'Disable phonetics' : 'Add phonetics'}
-                      >
-                        {lang.phoneticsEnabled ? 'Phonetics On' : 'Add Phonetics'}
-                      </button>
-                      <button
-                        onClick={() => setConfirmingRemoveId(lang.id)}
-                        className="shrink-0 rounded-full border border-hairline p-2 text-muted hover:bg-surfacehover transition-colors"
-                        aria-label={`Delete ${lang.name}`}
-                      >
-                        <Trash2 size={14} strokeWidth={2} />
-                      </button>
-                    </>
-                  )}
-                </div>
-              ))}
+          <div className="m-3 rounded-[20px] bg-surface p-2 shadow-[var(--shadow-menu)]">
+            <div className="max-h-64 overflow-y-auto">
+              <div className="flex flex-col gap-1">
+                {languages.map((lang) => (
+                  <div
+                    key={lang.id}
+                    className={`flex items-center gap-1 rounded-[14px] h-14 transition-colors ${
+                      lang.id === activeLanguageId ? 'bg-acctint' : 'hover:bg-surfacehover'
+                    }`}
+                  >
+                    {confirmingRemoveId === lang.id ? (
+                      <div className="flex flex-1 items-center justify-end gap-1 px-2 py-1.5">
+                        <button
+                          onClick={() => {
+                            onRemoveLanguage(lang.id)
+                            setConfirmingRemoveId(null)
+                          }}
+                          className="rounded-full px-2.5 py-1 text-xs font-medium bg-fabpink text-onaccent active:scale-95 transition-transform"
+                        >
+                          Delete
+                        </button>
+                        <button onClick={() => setConfirmingRemoveId(null)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted">
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <span className="shrink-0 p-2 text-base leading-none" aria-hidden="true">
+                          {getLanguageFlag(lang.code)}
+                        </span>
+                        <button
+                          onClick={() => {
+                            onSelect(lang.id)
+                            setOpen(false)
+                          }}
+                          className="flex flex-1 items-center rounded-lg py-2 pr-2 text-sm text-left text-ink"
+                        >
+                          {lang.name}
+                        </button>
+                        <button
+                          onClick={() => onSetLanguagePhonetics(lang.id, !lang.phoneticsEnabled)}
+                          className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors ${
+                            lang.phoneticsEnabled ? 'border-fabpink text-fabpink' : 'border-hairline text-muted hover:bg-surfacehover'
+                          }`}
+                          aria-label={lang.phoneticsEnabled ? `Disable phonetics for ${lang.name}` : `Add phonetics for ${lang.name}`}
+                          title={lang.phoneticsEnabled ? 'Disable phonetics' : 'Add phonetics'}
+                        >
+                          {lang.phoneticsEnabled ? 'Phonetics On' : 'Add Phonetics'}
+                        </button>
+                        <button
+                          onClick={() => setConfirmingRemoveId(lang.id)}
+                          className="shrink-0 rounded-full border border-hairline p-2 text-muted hover:bg-surfacehover transition-colors"
+                          aria-label={`Delete ${lang.name}`}
+                        >
+                          <Trash2 size={14} strokeWidth={2} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <button
+                onClick={() => {
+                  setOpen(false)
+                  onOpenAddLanguage()
+                }}
+                className="mt-1 flex w-full items-center gap-1.5 rounded-lg border-t border-hairline px-2 pt-2 pb-1 text-sm font-semibold text-fabpink hover:bg-surfacehover transition-colors"
+              >
+                <Plus size={15} strokeWidth={2.5} />
+                Add language
+              </button>
             </div>
-            <button
-              onClick={() => {
-                setOpen(false)
-                onOpenAddLanguage()
-              }}
-              className="mt-1 flex w-full items-center gap-1.5 rounded-lg border-t border-hairline px-2 pt-2 pb-1 text-sm font-semibold text-fabpink hover:bg-surfacehover transition-colors"
-            >
-              <Plus size={15} strokeWidth={2.5} />
-              Add language
-            </button>
           </div>
         </div>
       </div>

@@ -17,14 +17,15 @@
 
 :root {
   --color-appbg: #121212;
-  --color-surface: #1e1e1e;
-  --color-surfacehover: #292929;
-  --color-hairline: #333333;
-  --color-ink: #d1d5db;
-  --color-muted: #9ca3af;
+  --color-surface: #1E1E20;
+  --color-surfacehover: #2C2C30;
+  --color-hairline: #38383D;
+  --color-ink: #F3F2F2;
+  --color-muted: #A3A3A8;
   --color-fabpink: #EC1D8B;
   --color-onaccent: #ffffff;
   --color-brandink: #201e1d;
+  --shadow-menu: 0 18px 40px rgba(0, 0, 0, 0.6);
 
   /* Bridges the CSS environment variables (only populated when `viewport-fit=cover` is set, as it
      is in index.html) to the plain custom properties every fixed/edge-hugging element in this app
@@ -66,12 +67,13 @@
 }
 
 :root[data-theme='light'] {
-  --color-appbg: #f2f2f4;
+  --color-appbg: #F3F2F2;
   --color-surface: #ffffff;
-  --color-surfacehover: #ececef;
-  --color-hairline: #e0e0e3;
-  --color-ink: #18181b;
-  --color-muted: #6b7280;
+  --color-surfacehover: #EAE9E9;
+  --color-hairline: #D7D3D3;
+  --color-ink: #201E1D;
+  --color-muted: #605D5D;
+  --shadow-menu: 0 18px 40px rgba(32, 30, 29, 0.18);
 }
 
 html,

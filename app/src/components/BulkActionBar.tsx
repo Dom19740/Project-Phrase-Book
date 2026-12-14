@@ -8,12 +8,12 @@ import { Button } from './ui/Button'
 const NEW_CATEGORY = '__new__'
 
 const PILL_BASE =
-  'flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:active:scale-100'
+  'flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:active:scale-100'
 
 function pillClass(active: boolean) {
   return `${PILL_BASE} ${
     active
-      ? 'border-fabpink bg-fabpink text-onaccent shadow-lg shadow-fabpink/20'
+      ? 'border-fabpink bg-fabpink text-onaccent'
       : 'border-hairline text-muted hover:bg-surfacehover disabled:hover:bg-transparent'
   }`
 }
@@ -92,7 +92,7 @@ export function BulkActionBar({
   return (
     <div className="shrink-0 bg-surface px-4 py-3">
       <div className="relative flex flex-col gap-1.5">
-        <span className="ml-1 text-[11px] font-extrabold uppercase tracking-wider text-fabpink">{selectedCount} selected</span>
+        <span className="ml-1 text-[11px] font-bold uppercase tracking-wider text-accink">{selectedCount} selected</span>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
@@ -104,7 +104,7 @@ export function BulkActionBar({
             className={pillClass(learnedChoice === true)}
           >
             <Check size={13} strokeWidth={2} />
-            Learnt
+            Learned
           </button>
           <button
             onClick={() => {
@@ -172,7 +172,7 @@ export function BulkActionBar({
         {panel != null && (
           <>
             <button className="fixed inset-0 z-40 cursor-default" onClick={() => setPanel(null)} aria-label="Close popup" />
-            <div className="animate-menu-open absolute left-0 right-0 top-full z-50 mt-2 rounded-2xl border-[1.5px] border-hairline bg-surface p-3 shadow-2xl">
+            <div className="animate-menu-open absolute left-0 right-0 top-full z-50 mt-2 rounded-2xl border-[1.5px] border-hairline bg-surface p-3 shadow-[var(--shadow-menu)]">
               {panel === 'category' && (
                 <>
                   <PopoutSelect

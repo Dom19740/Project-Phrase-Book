@@ -7,7 +7,7 @@ import { translateAlternatives, translatePhrase } from '../lib/translateApi'
 import { useSpeechToText } from '../lib/useSpeechToText'
 import { PopoutSelect } from './PopoutSelect'
 import { Button } from './ui/Button'
-import { Dialog } from './ui/Dialog'
+import { Sheet } from './ui/Sheet'
 
 const NEW_CATEGORY = '__new__'
 
@@ -136,7 +136,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
   }
 
   return (
-    <Dialog onClose={onClose} maxWidthClassName="sm:max-w-md" dismissOnBackdropClick={false}>
+    <Sheet onClose={onClose} maxWidthClassName="sm:max-w-md" dismissOnBackdropClick={false}>
       <>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold tracking-tight text-ink">Add phrase</h2>
@@ -152,7 +152,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
           </button>
         </div>
 
-        <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">English</label>
+        <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">English</label>
         <div className="relative mb-4">
           <input
             autoFocus
@@ -163,7 +163,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
               if (allTranslated) void handleSubmit()
               else void handleAutoTranslate()
             }}
-            className={`w-full rounded-xl px-3 py-2 ${fieldClass} ${english && speech.supported ? 'pr-16' : english || speech.supported ? 'pr-10' : ''}`}
+            className={`w-full rounded-[14px] px-3 py-2 ${fieldClass} ${english && speech.supported ? 'pr-16' : english || speech.supported ? 'pr-10' : ''}`}
             placeholder={speech.activeId === 'english' ? 'Listening…' : 'e.g. Nice to meet you?'}
           />
           <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
@@ -195,7 +195,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
 
         {languages.length > 1 && (
           <>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Translate into</label>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Translate into</label>
             <div className="relative mb-4">
               <button
                 type="button"
@@ -212,7 +212,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
               {languagesOpen && (
                 <>
                   <button className="fixed inset-0 z-40 cursor-default" onClick={() => setLanguagesOpen(false)} aria-label="Close language selector" />
-                  <div className="animate-menu-open absolute left-0 top-full z-50 mt-2 w-full rounded-2xl border-[1.5px] border-hairline bg-surface p-3 pr-9 shadow-2xl">
+                  <div className="animate-menu-open absolute left-0 top-full z-50 mt-2 w-full rounded-2xl border-[1.5px] border-hairline bg-surface p-3 pr-9 shadow-[var(--shadow-menu)]">
                     <button
                       type="button"
                       onClick={() => setLanguagesOpen(false)}
@@ -278,7 +278,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                     <input
                       value={translationText[lang.id] ?? ''}
                       onChange={(e) => setTranslationText((prev) => ({ ...prev, [lang.id]: e.target.value }))}
-                      className={`w-full rounded-xl px-3 py-2 text-sm ${fieldClass} ${
+                      className={`w-full rounded-[14px] px-3 py-2 text-sm ${fieldClass} ${
                         translationText[lang.id] && speech.supported ? 'pr-16' : translationText[lang.id] || speech.supported ? 'pr-9' : ''
                       }`}
                       placeholder={speech.activeId === micId ? 'Listening…' : 'Type or record translation'}
@@ -333,7 +333,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
             })}
         </div>
 
-        <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Category</label>
+        <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Category</label>
         <PopoutSelect className="mb-3 w-full" align="left" value={categoryChoice} onChange={setCategoryChoice} options={categoryOptions} />
 
         {categoryChoice === NEW_CATEGORY && (
@@ -341,7 +341,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
             autoFocus
             value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
-            className={`w-full mb-3 rounded-xl px-3 py-2 ${fieldClass}`}
+            className={`w-full mb-3 rounded-[14px] px-3 py-2 ${fieldClass}`}
             placeholder="New category name"
           />
         )}
@@ -355,6 +355,6 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
           </Button>
         </div>
       </>
-    </Dialog>
+    </Sheet>
   )
 }

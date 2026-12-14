@@ -45,6 +45,36 @@ const LIGHT_MODE_ACCENT_OVERRIDES: Record<string, string> = {
   '#c6ff3d': '#3D8B40',
 }
 
+// Per-accent derived tokens that aren't computable from a single hex the way --color-fabpink's
+// readable-text-on logic is - deep/tint/control-bg are fixed design values per accent, and
+// accInk needs its own dark-vs-light branch since lime/teal text is unreadable on white.
+const ACCENT_TOKENS: Record<
+  string,
+  { accDeep: string; accInkDark: string; accInkLight: string; accTint: string; ctlBg: string }
+> = {
+  '#EC1D8B': {
+    accDeep: '#A80F60',
+    accInkDark: '#EC1D8B',
+    accInkLight: '#C0106F',
+    accTint: 'rgba(236,29,139,.14)',
+    ctlBg: 'rgba(0,0,0,.18)',
+  },
+  '#71e3ca': {
+    accDeep: '#3BA88F',
+    accInkDark: '#71e3ca',
+    accInkLight: '#13766A',
+    accTint: 'rgba(113,227,202,.18)',
+    ctlBg: 'rgba(255,255,255,.35)',
+  },
+  '#c6ff3d': {
+    accDeep: '#86B81B',
+    accInkDark: '#c6ff3d',
+    accInkLight: '#3D7A12',
+    accTint: 'rgba(198,255,61,.22)',
+    ctlBg: 'rgba(255,255,255,.40)',
+  },
+}
+
 function getSystemTheme(): Theme {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
@@ -247,8 +277,13 @@ function Shell() {
   useEffect(() => {
     document.documentElement.style.setProperty('--color-fabpink', appliedAccent)
     document.documentElement.style.setProperty('--color-onaccent', readableTextOn(appliedAccent))
+    const tokens = ACCENT_TOKENS[accent] ?? ACCENT_TOKENS[DEFAULT_ACCENT]
+    document.documentElement.style.setProperty('--acc-deep', tokens.accDeep)
+    document.documentElement.style.setProperty('--acc-ink', theme === 'light' ? tokens.accInkLight : tokens.accInkDark)
+    document.documentElement.style.setProperty('--acc-tint', tokens.accTint)
+    document.documentElement.style.setProperty('--ctl-bg', tokens.ctlBg)
     applyMaterialTheme(appliedAccent, theme === 'dark')
-  }, [appliedAccent, theme])
+  }, [appliedAccent, theme, accent])
 
   useEffect(() => {
     syncWidgetTheme(theme, accent)
@@ -335,7 +370,7 @@ function Shell() {
             {menuOpen && (
               <>
                 <button className="fixed inset-0 z-40 cursor-default" onClick={() => setMenuOpen(false)} aria-label="Close menu" />
-                <div className="animate-menu-open absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-hairline bg-surface p-1.5 shadow-xl">
+                <div className="animate-menu-open absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-hairline bg-surface p-1.5 shadow-[var(--shadow-menu)]">
                   <div className="mb-1 flex items-center gap-2 border-b border-hairline px-2.5 pb-2 pt-1">
                     <Logo size={22} className="shrink-0 text-fabpink" />
                     <Wordmark size={14} oneLine />
@@ -642,7 +677,8 @@ function Shell() {
         <Button
           onClick={() => setShowAddPhrase(true)}
           disabled={languages.length === 0}
-          className="fixed right-6 flex size-14 items-center justify-center"
+          shape="square"
+          className="fixed right-6 flex size-14 items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,.22)]"
           style={{ bottom: 'calc(1.5rem + var(--safe-area-inset-bottom, 0px))' }}
           aria-label="Add phrase"
         >

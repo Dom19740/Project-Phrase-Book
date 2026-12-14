@@ -151,13 +151,13 @@ export function EditPhraseModal({
           <>
             <h2 className="text-lg font-bold tracking-tight mb-4 text-ink">Edit phrase</h2>
 
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">English</label>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">English</label>
             <div className="relative mb-3">
               <input
                 autoFocus
                 value={english}
                 onChange={(e) => setEnglish(e.target.value)}
-                className={`w-full rounded-xl pl-3 py-2 ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
+                className={`w-full rounded-[14px] pl-3 py-2 ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
                 placeholder={speech.activeId === 'english' ? 'Listening…' : undefined}
               />
               {speech.supported && (
@@ -186,7 +186,7 @@ export function EditPhraseModal({
             </div>
 
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink">Translation</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-accink">Translation</label>
               <button
                 type="button"
                 onClick={handleRetranslate}
@@ -202,7 +202,7 @@ export function EditPhraseModal({
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                className={`w-full rounded-xl pl-3 py-2 ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
+                className={`w-full rounded-[14px] pl-3 py-2 ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
                 placeholder={speech.activeId === 'text' ? 'Listening…' : 'Leave blank if not translated yet'}
               />
               {speech.supported && (
@@ -232,11 +232,11 @@ export function EditPhraseModal({
 
             {phoneticsEnabled && (
               <>
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Phonetic Translation (editable)</label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Phonetic Translation (editable)</label>
                 <input
                   value={phonetic}
                   onChange={(event) => setPhonetic(event.target.value)}
-                  className={`w-full rounded-xl px-3 py-2 mb-3 ${fieldClass}`}
+                  className={`w-full rounded-[14px] px-3 py-2 mb-3 ${fieldClass}`}
                   placeholder="Learner-friendly romanization"
                 />
               </>
@@ -259,7 +259,7 @@ export function EditPhraseModal({
               </div>
             )}
 
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Category</label>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Category</label>
             <PopoutSelect
               className="mb-3 w-full"
               align="left"
@@ -277,13 +277,13 @@ export function EditPhraseModal({
                 autoFocus
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value)}
-                className={`w-full mb-4 rounded-xl px-3 py-2 ${fieldClass}`}
+                className={`w-full mb-4 rounded-[14px] px-3 py-2 ${fieldClass}`}
                 placeholder="New category name"
               />
             )}
 
             {copyPanelOpen && (
-              <div className="animate-menu-open mb-4 rounded-xl border border-hairline p-3">
+              <div className="animate-menu-open mb-4 rounded-[14px] border border-hairline p-3">
                 {otherLanguages.length === 0 ? (
                   <p className="text-sm text-muted">Add another language first to copy this phrase into.</p>
                 ) : (

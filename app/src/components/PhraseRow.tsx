@@ -1,24 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { Check, GripVertical, Star, Volume2 } from 'lucide-react'
+import type { Language } from '../db/types'
 import { speak } from '../lib/tts'
 import { motionSafeSpring, spatialFast, usePrefersReducedMotion } from '../lib/motionPresets'
 import { useSpeakRate } from '../lib/useSpeakRate'
 import type { PhraseListItem } from '../db/types'
-import { PhraseQuickMenu } from './PhraseQuickMenu'
+import { PhraseActionSheet } from './PhraseActionSheet'
 import { LoadingIndicator } from './ui/LoadingIndicator'
+
+const LONG_PRESS_MS = 500
 
 interface Props {
   phrase: PhraseListItem
   languageCode: string
+  otherLanguages: Language[]
   /** True while this phrase's translation is still being generated in the background (new-language auto-translate). */
   translating?: boolean
   showPhonetics?: boolean
-  /** Show the translation before the English text - used when the list is sorted alphabetically by translation. */
+  /** Historically swapped which line came first for translation-sorted lists - the tile's text is
+   * now always translation-first, so this no longer affects layout, but stays wired since
+   * PhraseList still derives and passes it from the active sort mode. */
   translationFirst?: boolean
   onToggleLearned: (id: number, learned: boolean) => void
   onToggleFavorite: (id: number, favorite: boolean) => void
   onEdit: (phrase: PhraseListItem) => void
+  onDeleteOneLanguage: (translationId: number) => Promise<void>
+  onDeleteAllLanguages: (phraseConceptId: number) => Promise<void>
+  onCopyToLanguages: (phraseConceptId: number, targetLanguageIds: number[]) => Promise<void>
   selectionMode?: boolean
   selected?: boolean
   onToggleSelect?: (translationId: number) => void
@@ -30,12 +39,15 @@ interface Props {
 export function PhraseRow({
   phrase,
   languageCode,
+  otherLanguages,
   translating = false,
   showPhonetics = false,
-  translationFirst = false,
   onToggleLearned,
   onToggleFavorite,
   onEdit,
+  onDeleteOneLanguage,
+  onDeleteAllLanguages,
+  onCopyToLanguages,
   selectionMode = false,
   selected = false,
   onToggleSelect,
@@ -43,158 +55,166 @@ export function PhraseRow({
   dragging = false,
 }: Props) {
   const reducedMotion = usePrefersReducedMotion()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [actionSheetOpen, setActionSheetOpen] = useState(false)
   const [speaking, setSpeaking] = useState(false)
   const nextSpeakRate = useSpeakRate()
   const rowRef = useRef<HTMLDivElement>(null)
+  const pressTimer = useRef<number | null>(null)
+  const longPressFired = useRef(false)
+  const pressStart = useRef<{ x: number; y: number } | null>(null)
   const displayedTranslation = showPhonetics && phrase.phonetic ? phrase.phonetic : phrase.text
 
-  useEffect(() => {
-    if (!menuOpen) return
-    function handleOutsidePointerDown(event: PointerEvent) {
-      if (!rowRef.current?.contains(event.target as Node)) setMenuOpen(false)
+  function clearPressTimer() {
+    if (pressTimer.current != null) {
+      window.clearTimeout(pressTimer.current)
+      pressTimer.current = null
     }
-    document.addEventListener('pointerdown', handleOutsidePointerDown)
-    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown)
-  }, [menuOpen])
+  }
 
-  useEffect(() => {
-    if (selectionMode) setMenuOpen(false)
-  }, [selectionMode])
+  function handlePointerDown(e: React.PointerEvent) {
+    if (selectionMode) return
+    longPressFired.current = false
+    pressStart.current = { x: e.clientX, y: e.clientY }
+    pressTimer.current = window.setTimeout(() => {
+      longPressFired.current = true
+      setActionSheetOpen(true)
+      try {
+        navigator.vibrate?.(15)
+      } catch {
+        // vibration unsupported/denied - the sheet still opens, this is just a nicety
+      }
+    }, LONG_PRESS_MS)
+  }
+
+  function handlePointerMove(e: React.PointerEvent) {
+    const start = pressStart.current
+    if (!start) return
+    if (Math.abs(e.clientX - start.x) > 10 || Math.abs(e.clientY - start.y) > 10) clearPressTimer()
+  }
+
+  function handlePointerUp() {
+    clearPressTimer()
+    pressStart.current = null
+  }
 
   function handleClick() {
-    if (selectionMode) {
-      onToggleSelect?.(phrase.translationId)
+    if (longPressFired.current) {
+      longPressFired.current = false
       return
     }
-    setMenuOpen((open) => !open)
+    if (selectionMode) onToggleSelect?.(phrase.translationId)
   }
 
   return (
     <motion.div
       ref={rowRef}
-      whileTap={menuOpen ? undefined : { scale: 0.99 }}
+      whileTap={{ scale: 0.99 }}
       transition={motionSafeSpring(spatialFast, reducedMotion)}
-      className={`group relative overflow-hidden rounded-2xl bg-surface border shadow-sm transition-colors hover:border-fabpink/40 select-none ${
-        dragging ? 'border-fabpink' : 'border-hairline'
+      className={`relative overflow-hidden rounded-2xl select-none transition-colors ${
+        selectionMode && selected ? 'bg-acctint' : dragging ? 'bg-surfacehover' : 'bg-surface'
       }`}
     >
       <div
-        className="relative flex cursor-pointer items-center gap-1.5 px-2 py-0.1"
+        className="relative flex cursor-pointer items-center gap-3 pl-[10px] pr-[12px] py-[10px]"
         onClick={handleClick}
-        title={selectionMode ? 'Tap to select' : 'Tap for options'}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        title={selectionMode ? 'Tap to select' : 'Press and hold for options'}
       >
-      <button
-        type="button"
-        onClick={async (e) => {
-          e.stopPropagation()
-          setSpeaking(true)
-          try {
-            await speak(phrase.text, languageCode, nextSpeakRate(phrase.translationId))
-          } finally {
-            setSpeaking(false)
-          }
-        }}
-        disabled={!phrase.text}
-        className={`shrink-0 rounded-full p-1.5 hover:bg-surfacehover disabled:opacity-25 transition-colors ${speaking ? 'text-fabpink' : 'text-muted'}`}
-        aria-label="Speak phrase"
-        title="Speak"
-      >
-        <Volume2 size={16} strokeWidth={2} />
-      </button>
-
-      <div className="min-w-0 flex-1 px-0.5 py-0.5">
-        <p className="sm:truncate text-sm leading-5">
-          {translationFirst ? (
-            <>
-              {displayedTranslation ? (
-                <span className="font-semibold text-ink">{displayedTranslation} </span>
-              ) : translating ? (
-                <span className="inline-flex items-center gap-1 italic text-muted">
-                  <LoadingIndicator size={12} className="text-fabpink" />
-                  Translating&hellip;{' '}
-                </span>
-              ) : (
-                <span className="italic text-neutral-600">needs translation </span>
-              )}
-              <span className="text-muted">{phrase.english}</span>
-            </>
-          ) : (
-            <>
-              <span className="text-muted">{phrase.english} </span>
-              {displayedTranslation ? (
-                <span className="font-semibold text-ink">{displayedTranslation}</span>
-              ) : translating ? (
-                <span className="inline-flex items-center gap-1 italic text-muted">
-                  <LoadingIndicator size={12} className="text-fabpink" />
-                  Translating&hellip;
-                </span>
-              ) : (
-                <span className="italic text-neutral-600">needs translation</span>
-              )}
-            </>
-          )}
-        </p>
-      </div>
-
-      <div className="shrink-0 flex items-center justify-end gap-0.5">
-        {phrase.learned && phrase.favorite ? (
-          <Star size={16} strokeWidth={2.5} fill="currentColor" className="text-fabpink" aria-label="Favorite and learned" />
-        ) : (
-          <>
-            {phrase.learned && <Check size={18} strokeWidth={2.5} className="text-fabpink" aria-label="Learnt" />}
-            {phrase.favorite && <Star size={16} strokeWidth={2.5} fill="none" className="text-fabpink" aria-label="Favorite" />}
-          </>
-        )}
-        {selectionMode && (
-          <div className="shrink-0 flex items-center justify-center size-6" role="checkbox" aria-checked={selected}>
-            <span
-              aria-hidden="true"
-              className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${selected ? 'bg-fabpink' : ''}`}
-            />
-          </div>
-        )}
-      </div>
-
-      {dragHandleProps && !selectionMode && (
         <button
           type="button"
-          onPointerDown={(e) => {
+          onClick={async (e) => {
             e.stopPropagation()
-            dragHandleProps.onPointerDown(e)
-          }}
-          onClick={(e) => e.stopPropagation()}
-          className="shrink-0 touch-none rounded-full p-1.5 text-muted hover:bg-surfacehover active:cursor-grabbing cursor-grab"
-          aria-label="Drag to reorder"
-          title="Drag to reorder"
-        >
-          <GripVertical size={16} strokeWidth={2} />
-        </button>
-      )}
-
-      </div>
-      {!selectionMode && (
-        <div
-          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${menuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
-          aria-hidden={!menuOpen}
-          onTransitionEnd={(event) => {
-            if (menuOpen && event.target === event.currentTarget && event.propertyName === 'grid-template-rows') {
-              rowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+            setSpeaking(true)
+            try {
+              await speak(phrase.text, languageCode, nextSpeakRate(phrase.translationId))
+            } finally {
+              setSpeaking(false)
             }
           }}
+          disabled={!phrase.text}
+          className={`flex shrink-0 size-11 items-center justify-center rounded-xl text-onaccent disabled:opacity-25 transition-colors ${
+            speaking ? 'bg-accdeep' : 'bg-fabpink'
+          }`}
+          aria-label="Speak phrase"
+          title="Speak"
         >
-          <div className="min-h-0 overflow-hidden">
-            <PhraseQuickMenu
-              open={menuOpen}
-              learned={phrase.learned}
-              favorite={phrase.favorite}
-              onToggleLearned={() => onToggleLearned(phrase.translationId, !phrase.learned)}
-              onToggleFavorite={() => onToggleFavorite(phrase.translationId, !phrase.favorite)}
-              onEdit={() => onEdit(phrase)}
-              onClose={() => setMenuOpen(false)}
-            />
-          </div>
+          <Volume2 size={21} strokeWidth={2} />
+        </button>
+
+        <div className="min-w-0 flex-1 py-0.5">
+          <p className="sm:truncate text-sm leading-5">
+            {displayedTranslation ? (
+              <span className="font-semibold text-ink">{displayedTranslation} </span>
+            ) : translating ? (
+              <span className="inline-flex items-center gap-1 italic text-muted">
+                <LoadingIndicator size={12} className="text-fabpink" />
+                Translating&hellip;{' '}
+              </span>
+            ) : (
+              <span className="italic text-muted">needs translation </span>
+            )}
+            <span className="inline-flex items-center gap-1 text-muted">
+              {phrase.favorite && <Star size={13} strokeWidth={2} fill="currentColor" className="text-accink" aria-label="Favorite" />}
+              {phrase.english}
+            </span>
+          </p>
         </div>
+
+        <div className="shrink-0 flex items-center justify-end gap-0.5">
+          {phrase.learned && (
+            <span
+              aria-label="Learned"
+              className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-fabpink text-onaccent"
+            >
+              <Check size={18} strokeWidth={2.5} />
+            </span>
+          )}
+          {selectionMode && (
+            <div className="shrink-0 flex items-center justify-center size-8" role="checkbox" aria-checked={selected}>
+              <span
+                className={`flex size-7 shrink-0 items-center justify-center rounded-full border-[2.5px] border-fabpink transition-colors ${
+                  selected ? 'bg-fabpink' : ''
+                }`}
+              >
+                {selected && <Check size={16} strokeWidth={3} className="text-onaccent" />}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {dragHandleProps && !selectionMode && (
+          <button
+            type="button"
+            onPointerDown={(e) => {
+              e.stopPropagation()
+              dragHandleProps.onPointerDown(e)
+            }}
+            onClick={(e) => e.stopPropagation()}
+            className="shrink-0 touch-none rounded-full p-1.5 text-muted hover:bg-surfacehover active:cursor-grabbing cursor-grab"
+            aria-label="Drag to reorder"
+            title="Drag to reorder"
+          >
+            <GripVertical size={16} strokeWidth={2} />
+          </button>
+        )}
+      </div>
+
+      {actionSheetOpen && (
+        <PhraseActionSheet
+          phrase={phrase}
+          otherLanguages={otherLanguages}
+          onToggleLearned={() => onToggleLearned(phrase.translationId, !phrase.learned)}
+          onToggleFavorite={() => onToggleFavorite(phrase.translationId, !phrase.favorite)}
+          onEdit={() => onEdit(phrase)}
+          onDeleteOneLanguage={onDeleteOneLanguage}
+          onDeleteAllLanguages={onDeleteAllLanguages}
+          onCopyToLanguages={onCopyToLanguages}
+          onClose={() => setActionSheetOpen(false)}
+        />
       )}
     </motion.div>
   )

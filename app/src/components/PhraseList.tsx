@@ -75,10 +75,14 @@ const SORT_ICON_BOX = 'inline-flex w-4 h-4 shrink-0 items-center justify-center'
  * ("Category") could wrap onto a second line for the one frame its flex-1 width is still
  * settling, which - inside the pill's fixed h-8 - clips/compresses the text and reads as a
  * flicker to a smaller font. */
-function triggerPillClass(active: boolean): string {
+type TriggerPillState = 'idle' | 'toggleOn' | 'panelOpen'
+
+function triggerPillClass(state: TriggerPillState): string {
   const base =
-    'flex h-8 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-fabpink px-2.5 text-[11px] font-extrabold uppercase tracking-wider active:scale-95 transition'
-  return active ? `${base} bg-fabpink text-onaccent shadow-lg shadow-fabpink/20` : `${base} bg-transparent text-fabpink`
+    'flex h-12 flex-1 items-center justify-start gap-1.5 whitespace-nowrap rounded-[14px] border-2 px-3 text-[11px] font-bold uppercase tracking-wider active:scale-95 transition'
+  if (state === 'panelOpen') return `${base} border-fabpink bg-fabpink text-onaccent`
+  if (state === 'toggleOn') return `${base} border-fabpink bg-acctint text-accink`
+  return `${base} border-hairline bg-surface text-ink`
 }
 
 function SortIcon({ mode }: { mode: SortMode }) {
@@ -163,11 +167,11 @@ function sortItems(items: PhraseListItem[], mode: SortMode, showPhonetics: boole
 type LearnedFilter = 'unlearned' | 'learned' | 'all' | 'favorites'
 
 const VIEW_FILTER_ORDER: LearnedFilter[] = ['all', 'favorites', 'unlearned', 'learned']
-const LEARNED_FILTER_LABEL: Record<LearnedFilter, string> = { unlearned: 'Not Learnt', learned: 'Learnt', all: 'All', favorites: 'Favorites' }
+const LEARNED_FILTER_LABEL: Record<LearnedFilter, string> = { unlearned: 'Not learned', learned: 'Learned', all: 'All', favorites: 'Favorites' }
 
 const EMPTY_FILTER_MESSAGE: Record<LearnedFilter, { title: string; subtitle: string }> = {
   unlearned: { title: 'All caught up.', subtitle: "Nothing left to learn here." },
-  learned: { title: 'Nothing learnt yet.', subtitle: 'Get learning!' },
+  learned: { title: 'Nothing learned yet.', subtitle: 'Get learning!' },
   all: { title: 'Nothing here yet.', subtitle: 'Add some phrases to get started.' },
   favorites: { title: 'Nothing favorited yet.', subtitle: 'Pick some phrases to favorite them.' },
 }
@@ -249,6 +253,7 @@ export function PhraseList({
   const [secondaryExpanded, setSecondaryExpanded] = useState(false)
   const phoneticsEnabled = languages.find((language) => language.id === activeLanguageId)?.phoneticsEnabled ?? false
   const displayPhonetics = phoneticsEnabled && showPhonetics
+  const otherLanguages = useMemo(() => languages.filter((language) => language.id !== activeLanguageId), [languages, activeLanguageId])
   const [hiddenCategoryList, setHiddenCategoryList] = usePersistedState<string[]>('phrasebook-hidden-categories', [])
   const hiddenCategories = useMemo(() => new Set(hiddenCategoryList), [hiddenCategoryList])
   const [showManageCategories, setShowManageCategories] = useState(false)
@@ -361,12 +366,12 @@ export function PhraseList({
 
   const { primaryItems, primaryLabel, secondaryItems, secondaryLabel } = useMemo(() => {
     if (learnedFilter === 'learned')
-      return { primaryItems: learnedItems, primaryLabel: 'Learnt', secondaryItems: unlearnedItems, secondaryLabel: 'Not Learnt' }
+      return { primaryItems: learnedItems, primaryLabel: 'Learned', secondaryItems: unlearnedItems, secondaryLabel: 'Not learned' }
     if (learnedFilter === 'all')
       return { primaryItems: filtered, primaryLabel: 'All', secondaryItems: [] as PhraseListItem[], secondaryLabel: '' }
     if (learnedFilter === 'favorites')
       return { primaryItems: favoriteItems, primaryLabel: 'Favorites', secondaryItems: otherItems, secondaryLabel: 'Others' }
-    return { primaryItems: unlearnedItems, primaryLabel: 'Not Learnt', secondaryItems: learnedItems, secondaryLabel: 'Learnt' }
+    return { primaryItems: unlearnedItems, primaryLabel: 'Not learned', secondaryItems: learnedItems, secondaryLabel: 'Learned' }
   }, [learnedFilter, filtered, unlearnedItems, learnedItems, favoriteItems, otherItems])
 
   const groups = useMemo<Group[]>(
@@ -480,12 +485,16 @@ export function PhraseList({
         key={item.translationId}
         phrase={item}
         languageCode={languageCode}
+        otherLanguages={otherLanguages}
         showPhonetics={displayPhonetics}
         translating={translating && !item.text}
         translationFirst={sortMode.startsWith('translation')}
         onToggleLearned={onToggleLearned}
         onToggleFavorite={onToggleFavorite}
         onEdit={onEdit}
+        onDeleteOneLanguage={(translationId) => onBulkDeleteOneLanguage([translationId])}
+        onDeleteAllLanguages={(phraseConceptId) => onBulkDeleteAllLanguages([phraseConceptId])}
+        onCopyToLanguages={(phraseConceptId, targetLanguageIds) => onBulkCopyToLanguages([phraseConceptId], targetLanguageIds)}
         selectionMode={selectionMode}
         selected={selectedIds.has(item.translationId)}
         onToggleSelect={toggleSelect}
@@ -500,14 +509,14 @@ export function PhraseList({
    * get nudged out of order by an accidental drag during ordinary browsing. */
   function renderDraggableGroup(items: PhraseListItem[]) {
     if (activePanel !== 'sort') {
-      return <div className="flex flex-col gap-1.5">{items.map((item) => renderRow(item))}</div>
+      return <div className="flex flex-col gap-1">{items.map((item) => renderRow(item))}</div>
     }
     return (
       <DragReorderList
         items={items}
         getId={(item) => item.translationId}
         onReorder={commitReorder}
-        className="flex flex-col gap-1.5"
+        className="flex flex-col gap-1"
         pressDelayMs={200}
         renderItem={(item, dragHandleProps, dragging) => renderRow(item, dragHandleProps, dragging)}
       />
@@ -525,7 +534,7 @@ export function PhraseList({
               {groupByCategoryOn && (
                 <button
                   onClick={() => setCollapsedState((c) => ({ ...c, [group.categoryName]: !isCollapsed }))}
-                  className="flex w-full items-center justify-between py-1 pl-3 text-left text-[11px] font-extrabold uppercase tracking-wider text-muted"
+                  className="flex w-full items-center justify-between py-1 pl-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted"
                 >
                   <span>{group.categoryName}</span>
                   <span className="flex items-center gap-1.5">
@@ -560,7 +569,7 @@ export function PhraseList({
           <button
             type="button"
             onClick={() => void onGeneratePhonetics()}
-            className="self-start shrink-0 rounded-full border-2 border-fabpink bg-transparent px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="self-start shrink-0 rounded-full border-2 border-fabpink bg-transparent px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
           >
             {phoneticsError ? 'Retry phonetics' : 'Generate phonetics'}
           </button>
@@ -568,7 +577,7 @@ export function PhraseList({
 
         <div ref={toolbarRef} className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <button type="button" onClick={cycleViewFilter} className={triggerPillClass(false)}>
+            <button type="button" onClick={cycleViewFilter} className={triggerPillClass(learnedFilter === 'all' ? 'idle' : 'toggleOn')}>
               <LearnedFilterIcon filter={learnedFilter} />
               {LEARNED_FILTER_LABEL[learnedFilter]}
             </button>
@@ -580,7 +589,7 @@ export function PhraseList({
                 setActivePanel((panel) => (panel === 'sort' ? null : 'sort'))
               }}
               aria-expanded={activePanel === 'sort'}
-              className={triggerPillClass(activePanel === 'sort')}
+              className={triggerPillClass(activePanel === 'sort' ? 'panelOpen' : 'idle')}
             >
               {activePanel === 'sort' ? <X size={14} strokeWidth={2} /> : <ListFilter size={14} strokeWidth={2} />}
               {activePanel === 'sort' ? 'Close' : 'Sort'}
@@ -595,7 +604,7 @@ export function PhraseList({
                 setActivePanel((panel) => (panel === 'categories' ? null : 'categories'))
               }}
               aria-expanded={activePanel === 'categories'}
-              className={`relative ${triggerPillClass(activePanel === 'categories')}`}
+              className={`relative ${triggerPillClass(activePanel === 'categories' ? 'panelOpen' : 'idle')}`}
             >
               {activePanel === 'categories' ? <X size={14} strokeWidth={2} /> : <Tag size={14} strokeWidth={2} />}
               {activePanel === 'categories' ? 'Close' : 'Category'}
@@ -615,7 +624,7 @@ export function PhraseList({
                   setSelectionMode(true)
                 }
               }}
-              className={triggerPillClass(selectionMode)}
+              className={triggerPillClass(selectionMode ? 'panelOpen' : 'idle')}
             >
               {selectionMode ? <X size={14} strokeWidth={2} /> : <ListChecks size={14} strokeWidth={2} />}
               {selectionMode ? 'Close' : 'Bulk'}
@@ -645,8 +654,8 @@ export function PhraseList({
                               type="button"
                               onClick={() => toggleSortField(field)}
                               aria-pressed={active}
-                              className={`flex items-center gap-0.5 rounded-full border-2 border-fabpink px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all ${
-                                active ? 'bg-fabpink text-onaccent shadow-lg shadow-fabpink/20' : 'bg-transparent text-fabpink'
+                              className={`flex items-center gap-0.5 rounded-full border-2 border-fabpink px-2 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
+                                active ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink'
                               }`}
                             >
                               <SortIcon mode={directionMode} />
@@ -666,8 +675,8 @@ export function PhraseList({
                               type="button"
                               onClick={() => setSortMode(option.value)}
                               aria-pressed={selected}
-                              className={`flex shrink-0 items-center gap-1.5 rounded-full border-2 border-fabpink px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all ${
-                                selected ? 'bg-fabpink text-onaccent shadow-lg shadow-fabpink/20' : 'bg-transparent text-fabpink'
+                              className={`flex shrink-0 items-center gap-1.5 rounded-full border-2 border-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
+                                selected ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink'
                               }`}
                             >
                               {option.shortLabel}
@@ -688,7 +697,7 @@ export function PhraseList({
                             aria-hidden="true"
                             className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${removeFavoriteOnLearn ? 'bg-fabpink' : ''}`}
                           />
-                          <span>Remove Learnt from Favorites</span>
+                          <span>Remove learned from favorites</span>
                         </button>
                         <button
                           type="button"
@@ -812,17 +821,18 @@ export function PhraseList({
               <div>
                 <button
                   onClick={() => setPrimaryExpanded((v) => !v)}
-                  className="flex w-full items-center justify-between py-1 text-left text-[11px] font-extrabold uppercase tracking-wider text-fabpink"
+                  className="flex w-full items-center justify-between pb-2 pt-[22px] px-1 text-left text-sm font-bold uppercase tracking-[0.08em] text-ink"
                 >
-                  <span>
-                    {primaryLabel} ({primaryItems.length})
+                  <span className="flex items-baseline gap-1.5">
+                    <span>{primaryLabel}</span>
+                    <span className="text-accink">{primaryItems.length}</span>
                   </span>
                   <span className="flex items-center gap-1.5">
                     {selectionMode && renderGroupCheckbox(primaryItems)}
                     {primaryExpanded ? (
-                      <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
+                      <ChevronDown size={16} strokeWidth={2} className="text-accink" />
                     ) : (
-                      <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
+                      <ChevronRight size={16} strokeWidth={2} className="text-accink" />
                     )}
                   </span>
                 </button>
@@ -836,17 +846,18 @@ export function PhraseList({
             <div className="pt-3">
               <button
                 onClick={() => setSecondaryExpanded((v) => !v)}
-                className="flex w-full items-center justify-between py-1 text-left text-[11px] font-extrabold uppercase tracking-wider text-fabpink"
+                className="flex w-full items-center justify-between pb-2 pt-[22px] px-1 text-left text-sm font-bold uppercase tracking-[0.08em] text-ink"
               >
-                <span>
-                  {secondaryLabel} ({secondaryItems.length})
+                <span className="flex items-baseline gap-1.5">
+                  <span>{secondaryLabel}</span>
+                  <span className="text-accink">{secondaryItems.length}</span>
                 </span>
                 <span className="flex items-center gap-1.5">
                   {selectionMode && renderGroupCheckbox(secondaryItems)}
                   {secondaryExpanded ? (
-                    <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
+                    <ChevronDown size={16} strokeWidth={2} className="text-accink" />
                   ) : (
-                    <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
+                    <ChevronRight size={16} strokeWidth={2} className="text-accink" />
                   )}
                 </span>
               </button>

@@ -7,10 +7,12 @@ interface SheetProps {
   children: ReactNode
   maxWidthClassName?: string
   className?: string
+  /** Some forms (Add phrase) deliberately ignore a backdrop tap so typed-in-progress text isn't lost - set false to keep that. */
+  dismissOnBackdropClick?: boolean
 }
 
 /** Shared bottom-sheet shell (dialog on larger screens). See Dialog.tsx for the same split: CSS backdrop fade, spring panel entrance. */
-export function Sheet({ onClose, children, maxWidthClassName = 'sm:max-w-sm', className = '' }: SheetProps) {
+export function Sheet({ onClose, children, maxWidthClassName = 'sm:max-w-sm', className = '', dismissOnBackdropClick = true }: SheetProps) {
   const reducedMotion = usePrefersReducedMotion()
   function stopPropagation(event: MouseEvent) {
     event.stopPropagation()
@@ -19,15 +21,16 @@ export function Sheet({ onClose, children, maxWidthClassName = 'sm:max-w-sm', cl
   return (
     <div
       className="animate-modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center"
-      onClick={onClose}
+      onClick={dismissOnBackdropClick ? onClose : undefined}
     >
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={motionSafeSpring(spatialDefault, reducedMotion)}
-        className={`w-full min-w-0 rounded-t-3xl border-[1.5px] border-hairline bg-surface p-5 pb-[calc(1.25rem+var(--safe-area-inset-bottom,0px))] shadow-2xl ${maxWidthClassName} sm:rounded-3xl sm:pb-5 ${className}`}
+        className={`w-full min-w-0 rounded-t-[28px] border-[1.5px] border-hairline bg-surface p-5 pb-[calc(1.25rem+var(--safe-area-inset-bottom,0px))] shadow-[var(--shadow-menu)] ${maxWidthClassName} sm:rounded-[28px] sm:pb-5 ${className}`}
         onClick={stopPropagation}
       >
+        <div className="mx-auto mb-3 h-[5px] w-11 shrink-0 rounded-full bg-hairline sm:hidden" aria-hidden="true" />
         {children}
       </motion.div>
     </div>

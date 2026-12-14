@@ -14,11 +14,11 @@ export function LearnFavoriteSettingModal({ onConfirm }: Props) {
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-fabpink/15 text-fabpink">
             <Check size={18} strokeWidth={2.5} />
           </span>
-          <h2 className="text-base font-bold tracking-tight text-ink">Marking phrases as learnt</h2>
+          <h2 className="text-base font-bold tracking-tight text-ink">Marking phrases as learned</h2>
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Remove learnt phrases from your favorites? You can change this later from the Sort menu.
+          Remove learned phrases from your favorites? You can change this later from the Sort menu.
         </p>
 
         <div className="mt-5 flex justify-end gap-2">

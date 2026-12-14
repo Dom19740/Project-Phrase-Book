@@ -352,7 +352,7 @@ export function BackupModal({
     return (
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-fabpink">Phrases to include</span>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-accink">Phrases to include</span>
           <div className="flex gap-2">
             <button
               type="button"
@@ -366,7 +366,7 @@ export function BackupModal({
             </button>
           </div>
         </div>
-        <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto rounded-xl border border-hairline p-1.5">
+        <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto rounded-[14px] border border-hairline p-1.5">
           {rows.map((row, i) => {
             const checked = includedRowIdx.has(i)
             return (
@@ -429,7 +429,7 @@ export function BackupModal({
               <button
                 onClick={confirmRestore}
                 disabled={busy}
-                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
+                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
               >
                 Replace everything
               </button>
@@ -507,7 +507,7 @@ export function BackupModal({
               <button
                 onClick={confirmImportCsv}
                 disabled={busy || selectedRows.length === 0}
-                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
+                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
               >
                 Import
               </button>
@@ -530,7 +530,7 @@ export function BackupModal({
             )}
 
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Import into</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Import into</label>
 
               {showLanguagePicker ? (
                 manualEntry ? (
@@ -541,13 +541,13 @@ export function BackupModal({
                         value={manualName}
                         onChange={(e) => setManualName(e.target.value)}
                         placeholder="Name, e.g. Vietnamese"
-                        className="flex-1 min-w-0 rounded-xl border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                        className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
                       />
                       <input
                         value={manualCode}
                         onChange={(e) => setManualCode(e.target.value)}
                         placeholder="Code, e.g. vi"
-                        className="w-24 shrink-0 rounded-xl border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                        className="w-24 shrink-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
                       />
                     </div>
                     <div className="flex items-center justify-between gap-2">
@@ -557,7 +557,7 @@ export function BackupModal({
                       <button
                         onClick={confirmManual}
                         disabled={!manualName.trim() || !manualCode.trim()}
-                        className="rounded-full bg-fabpink px-4 py-1.5 text-xs font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
+                        className="rounded-full bg-fabpink px-4 py-1.5 text-xs font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
                       >
                         Use this language
                       </button>
@@ -627,7 +627,7 @@ export function BackupModal({
               <button
                 onClick={confirmImportCsv}
                 disabled={busy || !importTarget || selectedRows.length === 0}
-                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
+                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
               >
                 Import
               </button>
@@ -638,7 +638,7 @@ export function BackupModal({
             <button
               onClick={handleBackUpNow}
               disabled={busy}
-              className="rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-[0.98] transition-all disabled:opacity-40"
+              className="rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-[0.98] transition-all disabled:opacity-40"
             >
               Back up now
             </button>
@@ -652,7 +652,7 @@ export function BackupModal({
 
             {languages.length > 0 && (
               <div className="mt-2 border-t border-hairline pt-3">
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Share phrases</label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Share phrases</label>
                 <div className="flex gap-2">
                   <PopoutSelect
                     className="flex-1 min-w-0"
@@ -691,7 +691,7 @@ export function BackupModal({
             )}
 
             <div className="mt-2 border-t border-hairline pt-3">
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Import phrases</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Import phrases</label>
 
               <div className="flex gap-2">
                 <input
@@ -699,7 +699,7 @@ export function BackupModal({
                   onChange={(e) => setShareCodeInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
                   placeholder="Paste a share code"
-                  className="flex-1 min-w-0 rounded-xl border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                  className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
                 />
                 <button
                   onClick={handleImportShareCode}

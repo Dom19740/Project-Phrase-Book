@@ -38,8 +38,8 @@ interface Props {
 const LONG_PRESS_MS = 500
 
 const FILTERS: { value: FlashFilterFlag; label: string }[] = [
-  { value: 'unlearned', label: 'Not Learnt' },
-  { value: 'learned', label: 'Learnt' },
+  { value: 'unlearned', label: 'Not learned' },
+  { value: 'learned', label: 'Learned' },
   { value: 'favorites', label: 'Favorites' },
 ]
 
@@ -54,6 +54,10 @@ function shuffled<T>(items: T[]): T[] {
 
 function pillClass(active: boolean) {
   return `${sharedPillClass(active, 'accent')} active:scale-95`
+}
+
+function cardFaceClass(isTranslation: boolean): string {
+  return isTranslation ? 'bg-fabpink text-onaccent' : 'border-2 border-hairline bg-surface text-ink'
 }
 
 export function FlashCardsModal({
@@ -172,6 +176,7 @@ export function FlashCardsModal({
   const frontText = card ? (promptIsTranslation ? translationText : card.english) : ''
   const backText = card ? (promptIsTranslation ? card.english : translationText) : ''
   const shownIsTranslation = flipped ? !promptIsTranslation : promptIsTranslation
+  const frontIsTranslation = promptIsTranslation
 
   function startSession() {
     setDeck(shuffle ? shuffled(matchingPhrases) : matchingPhrases)
@@ -272,35 +277,45 @@ export function FlashCardsModal({
       className="animate-modal-backdrop fixed inset-0 z-50 flex flex-col bg-appbg text-ink"
       style={{ paddingTop: 'var(--safe-area-inset-top, 0px)', paddingBottom: 'var(--safe-area-inset-bottom, 0px)' }}
     >
-      <header className="flex items-center justify-between px-4 py-3 border-b border-hairline shrink-0">
-        <div className="flex items-center gap-2">
-          {step === 'session' ? (
+      <header className="flex flex-col gap-3 px-4 py-3 shrink-0 bg-fabpink text-onaccent rounded-b-3xl">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {step === 'session' ? (
+              <button
+                onClick={() => setStep('setup')}
+                className="rounded-full p-1.5 -ml-1.5 text-onaccent/80 hover:bg-ctlbg hover:text-onaccent active:scale-90 transition-all"
+                aria-label="Back to settings"
+              >
+                <ChevronLeft size={20} strokeWidth={2} />
+              </button>
+            ) : (
+              <Layers size={20} strokeWidth={2} className="text-onaccent" />
+            )}
+            <h1 className="text-lg font-bold tracking-tight">Flash Cards</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            {step === 'session' && (
+              <span className="text-sm font-medium text-onaccent/80">
+                {index + 1} / {deck.length}
+              </span>
+            )}
             <button
-              onClick={() => setStep('setup')}
-              className="rounded-full p-1.5 -ml-1.5 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
-              aria-label="Back to settings"
+              onClick={onClose}
+              className="rounded-full p-2 text-onaccent/80 hover:bg-ctlbg hover:text-onaccent active:scale-90 transition-all"
+              aria-label="Close flash cards"
             >
-              <ChevronLeft size={20} strokeWidth={2} />
+              <X size={20} strokeWidth={2} />
             </button>
-          ) : (
-            <Layers size={20} strokeWidth={2} className="text-fabpink" />
-          )}
-          <h1 className="text-lg font-bold tracking-tight">Flash Cards</h1>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          {step === 'session' && (
-            <span className="text-sm font-medium text-muted">
-              {index + 1} / {deck.length}
-            </span>
-          )}
-          <button
-            onClick={onClose}
-            className="rounded-full p-2 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
-            aria-label="Close flash cards"
-          >
-            <X size={20} strokeWidth={2} />
-          </button>
-        </div>
+        {step === 'session' && (
+          <div className="h-2 w-full overflow-hidden rounded bg-ctlbg" aria-hidden="true">
+            <div
+              className="h-full rounded bg-onaccent transition-[width] duration-300 ease-out"
+              style={{ width: deck.length > 0 ? `${((index + 1) / deck.length) * 100}%` : '0%' }}
+            />
+          </div>
+        )}
       </header>
 
       {step === 'setup' && (
@@ -314,7 +329,7 @@ export function FlashCardsModal({
             ) : (
               <>
                 <section>
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-ink mb-2">Language</h2>
+                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink mb-2">Language</h2>
                   <div className="flex flex-wrap gap-2">
                     {languages.map((lang) => (
                       <button key={lang.id} onClick={() => setLanguageId(lang.id)} className={pillClass(languageId === lang.id)}>
@@ -340,7 +355,7 @@ export function FlashCardsModal({
                 </section>
 
                 <section>
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-ink mb-2">Phrases</h2>
+                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink mb-2">Phrases</h2>
                   <div className="flex flex-wrap gap-2">
                     <button onClick={() => setFilterFlags(new Set())} className={pillClass(filterFlags.size === 0)}>
                       All
@@ -355,7 +370,7 @@ export function FlashCardsModal({
 
                 {availableCategories.length > 0 && (
                   <section>
-                    <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-ink mb-2">Category</h2>
+                    <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink mb-2">Category</h2>
                     <div className="flex flex-wrap gap-2">
                       <button onClick={() => setCategoryIds(new Set())} className={pillClass(categoryIds.size === 0)}>
                         All categories
@@ -370,7 +385,7 @@ export function FlashCardsModal({
                 )}
 
                 <section>
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-ink mb-2">Guess via</h2>
+                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink mb-2">Guess via</h2>
                   <SegmentedControl
                     value={direction}
                     onChange={setDirection}
@@ -382,7 +397,7 @@ export function FlashCardsModal({
                 </section>
 
                 <section>
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-ink mb-2">Order</h2>
+                  <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink mb-2">Order</h2>
                   <div className="flex flex-wrap gap-2">
                     <button onClick={() => setShuffle((s) => !s)} className={pillClass(shuffle) + ' flex items-center gap-1.5'}>
                       <Shuffle size={15} strokeWidth={2.5} />
@@ -441,20 +456,20 @@ export function FlashCardsModal({
                 style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
               >
                 <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-3xl border-2 border-fabpink/40 bg-surface px-6 py-10 shadow-xl text-center"
+                  className={`absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-3xl px-6 py-10 text-center ${cardFaceClass(frontIsTranslation)}`}
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as React.CSSProperties}
                 >
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-muted">Tap to reveal</span>
-                  <span className="text-2xl font-bold leading-snug text-ink break-words">{frontText || <span className="italic text-muted">&mdash;</span>}</span>
+                  <span className={`text-[11px] font-bold uppercase tracking-wider ${frontIsTranslation ? 'text-onaccent/80' : 'text-muted'}`}>Tap to reveal</span>
+                  <span className="text-2xl font-bold leading-snug break-words">{frontText || <span className="italic opacity-60">&mdash;</span>}</span>
                 </div>
                 <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-3xl bg-fabpink px-6 py-10 shadow-xl text-center"
+                  className={`absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-3xl px-6 py-10 text-center ${cardFaceClass(!frontIsTranslation)}`}
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' } as React.CSSProperties}
                 >
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-black/70">
+                  <span className={`text-[11px] font-bold uppercase tracking-wider ${!frontIsTranslation ? 'text-onaccent/80' : 'text-muted'}`}>
                     {promptIsTranslation ? 'English' : (activeLanguage?.name ?? 'Translation')}
                   </span>
-                  <span className="text-2xl font-bold leading-snug text-black break-words">{backText || <span className="italic text-black/60">&mdash;</span>}</span>
+                  <span className="text-2xl font-bold leading-snug break-words">{backText || <span className="italic opacity-60">&mdash;</span>}</span>
                 </div>
               </div>
             </button>
@@ -493,7 +508,7 @@ export function FlashCardsModal({
               </button>
               <button onClick={() => updateCard({ learned: !card.learned })} className={pillClass(card.learned) + ' flex items-center gap-1.5'}>
                 <Check size={15} strokeWidth={2.5} />
-                Learnt
+                Learned
               </button>
             </div>
           </div>
@@ -514,7 +529,7 @@ export function FlashCardsModal({
                 setFlipped(false)
                 setStep('session')
               }}
-              className="rounded-full bg-fabpink px-5 py-3 text-sm font-semibold text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all"
+              className="rounded-full bg-fabpink px-5 py-3 text-sm font-semibold text-onaccent active:scale-95 transition-all"
             >
               Study again
             </button>

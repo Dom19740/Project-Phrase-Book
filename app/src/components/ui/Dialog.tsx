@@ -41,7 +41,7 @@ export function Dialog({
         initial={{ opacity: 0, y: -12, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={motionSafeSpring(spatialDefault, reducedMotion)}
-        className={`w-full min-w-0 ${maxWidthClassName} rounded-2xl border-[1.5px] border-hairline bg-surface p-5 shadow-2xl mx-4 sm:mx-0 ${className}`}
+        className={`w-full min-w-0 ${maxWidthClassName} rounded-[28px] border-[1.5px] border-hairline bg-surface p-5 shadow-[var(--shadow-menu)] mx-4 sm:mx-0 ${className}`}
         onClick={stopPropagation}
       >
         {children}

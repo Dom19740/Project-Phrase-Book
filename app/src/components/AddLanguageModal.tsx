@@ -227,7 +227,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
             </p>
 
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-fabpink">Phrases to include</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-accink">Phrases to include</span>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
               </div>
             </div>
 
-            <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto mb-2 rounded-xl border border-hairline p-1.5">
+            <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto mb-2 rounded-[14px] border border-hairline p-1.5">
               {shareImport.rows.map((row, i) => {
                 const checked = includedShareRowIdx.has(i)
                 return (
@@ -295,7 +295,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
 
             {hasExistingPhrases && (
               <>
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Select starter or copied phrases</label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Select starter or copied phrases</label>
                 <PopoutSelect
                   className="mb-3 w-full"
                   align="left"
@@ -328,7 +328,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
             )}
 
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-fabpink">Phrases to include</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-accink">Phrases to include</span>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -353,7 +353,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
               </div>
             </div>
 
-            <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto mb-4 rounded-xl border border-hairline p-1.5">
+            <div className="flex flex-col gap-0.5 max-h-56 overflow-y-auto mb-4 rounded-[14px] border border-hairline p-1.5">
               {isStarterSource ? (
                 alphabeticalStarterPhrases.map((p) => {
                   const checked = includedStarterKeys.has(p.english)
@@ -406,7 +406,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
               {totalSelectedCount} of {totalAvailableCount} phrases selected (across all lists).
             </p>
 
-            <label className="mb-4 flex items-start gap-2 rounded-xl border border-hairline p-3 text-sm text-ink">
+            <label className="mb-4 flex items-start gap-2 rounded-[14px] border border-hairline p-3 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={phoneticsEnabled}
@@ -439,7 +439,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                 onChange={(e) => setShareCodeInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
                 placeholder="Or paste a share code"
-                className="flex-1 min-w-0 rounded-xl border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
               />
               <button
                 onClick={handleImportShareCode}

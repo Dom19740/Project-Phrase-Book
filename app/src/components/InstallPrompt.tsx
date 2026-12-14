@@ -78,7 +78,7 @@ export function InstallPrompt({ platform, onClose }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="flex items-center gap-1.5 rounded-full bg-fabpink px-5 py-2 text-sm font-medium text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all"
+              className="flex items-center gap-1.5 rounded-full bg-fabpink px-5 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all"
             >
               Get it on Google Play
             </a>

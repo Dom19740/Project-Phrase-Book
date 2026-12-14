@@ -58,7 +58,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
           >
             <ArrowLeft size={15} strokeWidth={2} />
           </button>
-          <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-fabpink">Manage categories</h2>
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-accink">Manage categories</h2>
         </div>
 
         <DragReorderList
@@ -120,7 +120,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
                     >
                       <GripVertical size={15} strokeWidth={2} />
                     </button>
-                    <span className="truncate text-[11px] font-extrabold uppercase tracking-wider text-ink">{c.name}</span>
+                    <span className="truncate text-[11px] font-bold uppercase tracking-wider text-ink">{c.name}</span>
                   </div>
                   <div className="flex gap-1 shrink-0">
                     <button onClick={() => startEdit(c)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
@@ -142,7 +142,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
         />
         {categories.length === 0 && <p className="text-sm text-muted mb-4">No categories yet.</p>}
 
-        <label className="block text-[11px] font-extrabold uppercase tracking-wider text-fabpink mb-1">Add category</label>
+        <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Add category</label>
         <div className="flex items-center gap-2 mb-4">
           <input
             value={newName}
@@ -154,7 +154,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
           <button
             onClick={handleCreate}
             disabled={busy || !newName.trim()}
-            className="h-8 shrink-0 rounded-full px-4 text-sm font-medium bg-fabpink text-onaccent shadow-lg shadow-fabpink/20 active:scale-95 transition-all disabled:opacity-40"
+            className="h-8 shrink-0 rounded-full px-4 text-sm font-medium bg-fabpink text-onaccent active:scale-95 transition-all disabled:opacity-40"
           >
             Add
           </button>

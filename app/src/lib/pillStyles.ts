@@ -9,13 +9,13 @@ export type PillVariant = 'muted' | 'accent'
  */
 export function pillClass(selected: boolean, variant: PillVariant = 'muted'): string {
   if (variant === 'accent') {
-    const base = 'rounded-full border px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-all'
+    const base = 'rounded-full border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all'
     return selected
-      ? `${base} border-fabpink bg-fabpink text-onaccent shadow-lg shadow-fabpink/20`
+      ? `${base} border-fabpink bg-fabpink text-onaccent`
       : `${base} border-fabpink bg-transparent text-fabpink hover:bg-fabpink/10`
   }
   const base = 'rounded-full border px-3 py-1.5 text-sm transition-all'
   return selected
-    ? `${base} border-fabpink bg-fabpink text-onaccent shadow-lg shadow-fabpink/20`
+    ? `${base} border-fabpink bg-fabpink text-onaccent`
     : `${base} border-hairline bg-surfacehover text-ink hover:border-fabpink`
 }
