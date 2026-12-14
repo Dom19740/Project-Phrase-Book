@@ -138,9 +138,14 @@ function Shell() {
   const [showFlashCards, setShowFlashCards] = useState(false)
   const [showAddLanguage, setShowAddLanguage] = useState(false)
   // Prompt to add a language whenever there are none - first launch, or after removing the last one.
+  // Gated on `loading` so this doesn't fire off `languages` still being its empty initial value
+  // before the DB read resolves (a cold start - e.g. via the widget's open-app button once
+  // Android has killed the process - would otherwise flash this open over an already-populated
+  // phrase book and leave it stuck open, since nothing else ever sets it back to false).
   useEffect(() => {
-    if (languages.length === 0) setShowAddLanguage(true)
-  }, [languages.length])
+    if (loading) return
+    setShowAddLanguage(languages.length === 0)
+  }, [loading, languages.length])
   const [menuOpen, setMenuOpen] = useState(false)
   const [editingPhrase, setEditingPhrase] = useState<PhraseListItem | null>(null)
   const [selectionModeActive, setSelectionModeActive] = useState(false)
