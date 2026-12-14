@@ -147,7 +147,7 @@ export function PhraseRow({
           </>
         )}
         {selectionMode && (
-          <div className="shrink-0 flex items-center justify-center size-9" role="checkbox" aria-checked={selected}>
+          <div className="shrink-0 flex items-center justify-center size-6" role="checkbox" aria-checked={selected}>
             <span
               aria-hidden="true"
               className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${selected ? 'bg-fabpink' : ''}`}

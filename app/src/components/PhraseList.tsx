@@ -403,6 +403,50 @@ export function PhraseList({
     setSelectedIds(new Set())
   }
 
+  function groupSelectionState(items: PhraseListItem[]): 'none' | 'some' | 'all' {
+    if (items.length === 0) return 'none'
+    const selectedCount = items.filter((item) => selectedIds.has(item.translationId)).length
+    if (selectedCount === 0) return 'none'
+    return selectedCount === items.length ? 'all' : 'some'
+  }
+
+  function toggleSelectGroup(items: PhraseListItem[]) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      const allSelected = items.every((item) => next.has(item.translationId))
+      for (const item of items) {
+        if (allSelected) next.delete(item.translationId)
+        else next.add(item.translationId)
+      }
+      return next
+    })
+  }
+
+  /** Select-all checkbox for a heading (category subheading or the Not Learnt/Learnt section) -
+   * only rendered in selection mode, and stops propagation so tapping it doesn't also
+   * collapse/expand the heading it sits inside. */
+  function renderGroupCheckbox(items: PhraseListItem[]) {
+    const state = groupSelectionState(items)
+    return (
+      <span
+        role="checkbox"
+        aria-checked={state === 'all' ? true : state === 'some' ? 'mixed' : false}
+        onClick={(e) => {
+          e.stopPropagation()
+          toggleSelectGroup(items)
+        }}
+        className="shrink-0 flex items-center justify-center size-6"
+      >
+        <span
+          aria-hidden="true"
+          className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${
+            state === 'all' ? 'bg-fabpink' : state === 'some' ? 'bg-fabpink/40' : ''
+          }`}
+        />
+      </span>
+    )
+  }
+
   // The View pill cycles straight through the 4 filters on tap instead of opening a dropdown of them.
   function cycleViewFilter() {
     exitSelectionMode()
@@ -484,11 +528,14 @@ export function PhraseList({
                   className="flex w-full items-center justify-between py-1 pl-3 text-left text-[11px] font-extrabold uppercase tracking-wider text-muted"
                 >
                   <span>{group.categoryName}</span>
-                  {isCollapsed ? (
-                    <ChevronRight size={16} strokeWidth={2} className="text-muted" />
-                  ) : (
-                    <ChevronDown size={16} strokeWidth={2} className="text-muted" />
-                  )}
+                  <span className="flex items-center gap-1.5">
+                    {selectionMode && renderGroupCheckbox(group.items)}
+                    {isCollapsed ? (
+                      <ChevronRight size={16} strokeWidth={2} className="text-muted" />
+                    ) : (
+                      <ChevronDown size={16} strokeWidth={2} className="text-muted" />
+                    )}
+                  </span>
                 </button>
               )}
               <div className="menu-panel-reveal" data-open={!isCollapsed} aria-hidden={isCollapsed}>
@@ -770,11 +817,14 @@ export function PhraseList({
                   <span>
                     {primaryLabel} ({primaryItems.length})
                   </span>
-                  {primaryExpanded ? (
-                    <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
-                  ) : (
-                    <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
-                  )}
+                  <span className="flex items-center gap-1.5">
+                    {selectionMode && renderGroupCheckbox(primaryItems)}
+                    {primaryExpanded ? (
+                      <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
+                    ) : (
+                      <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
+                    )}
+                  </span>
                 </button>
                 <div className="menu-panel-reveal" data-open={primaryExpanded} aria-hidden={!primaryExpanded}>
                   <div className="min-h-0 overflow-hidden">{renderGroups(groups, collapsed, setCollapsed)}</div>
@@ -791,11 +841,14 @@ export function PhraseList({
                 <span>
                   {secondaryLabel} ({secondaryItems.length})
                 </span>
-                {secondaryExpanded ? (
-                  <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
-                ) : (
-                  <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
-                )}
+                <span className="flex items-center gap-1.5">
+                  {selectionMode && renderGroupCheckbox(secondaryItems)}
+                  {secondaryExpanded ? (
+                    <ChevronDown size={16} strokeWidth={2} className="text-fabpink" />
+                  ) : (
+                    <ChevronRight size={16} strokeWidth={2} className="text-fabpink" />
+                  )}
+                </span>
               </button>
               <div className="menu-panel-reveal" data-open={secondaryExpanded} aria-hidden={!secondaryExpanded}>
                 <div className="min-h-0 overflow-hidden">{renderGroups(secondaryGroups, secondaryCollapsed, setSecondaryCollapsed)}</div>
