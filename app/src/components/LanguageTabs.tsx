@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { ChevronDown, Languages, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import type { Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
@@ -37,6 +38,8 @@ interface Props {
   showAddLanguage: boolean
   onOpenAddLanguage: () => void
   onCloseAddLanguage: () => void
+  /** The app's overflow menu button, rendered in this row beside the collapse arrow. */
+  menu: ReactNode
 }
 
 export function LanguageTabs({
@@ -61,6 +64,7 @@ export function LanguageTabs({
   showAddLanguage,
   onOpenAddLanguage,
   onCloseAddLanguage,
+  menu,
 }: Props) {
   const [open, setOpen] = useState(false)
   const [confirmingRemoveId, setConfirmingRemoveId] = useState<number | null>(null)
@@ -72,14 +76,14 @@ export function LanguageTabs({
 
   return (
     <div className="flex shrink-0 flex-col">
-      <div className="flex flex-wrap items-center gap-2 px-4 py-2">
-      <div className="relative flex w-full flex-1 items-center gap-2 sm:w-auto">
-        <div className="relative flex-1">
+      <div className="flex items-center gap-1.5 px-4 py-2">
+      <div className="relative flex flex-1 min-w-0 items-center gap-1.5">
+        <div className="relative flex-1 min-w-0">
           <button
             onClick={() => (languages.length === 0 ? onOpenAddLanguage() : setOpen((v) => !v))}
             aria-expanded={open}
             aria-controls="language-selection-panel"
-            className="h-8 w-full flex items-center justify-between gap-2 rounded-full border-2 border-fabpink px-4 text-sm font-semibold shadow-lg shadow-fabpink/10 active:scale-[0.98] transition-all"
+            className="h-8 w-full flex items-center justify-between gap-1.5 rounded-full border-2 border-fabpink px-3 text-sm font-semibold shadow-lg shadow-fabpink/10 active:scale-[0.98] transition-all"
           >
             {languages.length === 0 ? (
               <>
@@ -107,7 +111,7 @@ export function LanguageTabs({
             type="button"
             onClick={onToggleShowPhonetics}
             aria-pressed={showPhonetics}
-            className="flex h-8 w-32 shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2 text-[11px] font-extrabold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="flex h-8 w-28 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-fabpink bg-transparent px-1.5 text-[11px] font-extrabold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
             title={showPhonetics ? 'Show native script' : 'Show phonetic translation'}
           >
             <Languages size={13} strokeWidth={2} className="shrink-0" />
@@ -131,17 +135,17 @@ export function LanguageTabs({
             reflow when the overlay below expands/collapses - it stays absolutely positioned
             the whole time instead of switching in and out of flow, which used to make a
             mid-transition frame overlap the menu button next to it. */}
-        <div className="h-8 w-11 shrink-0" aria-hidden="true" />
+        <div className="h-8 w-9 shrink-0" aria-hidden="true" />
 
         <div
           className={`absolute inset-y-0 right-0 z-10 flex h-8 items-center overflow-hidden rounded-full border-2 bg-surface transition-[width,border-color,box-shadow] duration-300 ease-out ${
-            searchExpanded ? 'w-full border-fabpink shadow-lg shadow-fabpink/10' : 'w-11 border-hairline'
+            searchExpanded ? 'w-full border-fabpink shadow-lg shadow-fabpink/10' : 'w-9 border-hairline'
           }`}
         >
           <button
             type="button"
             onClick={() => searchInputRef.current?.focus()}
-            className="absolute inset-y-0 left-0 z-20 flex w-11 shrink-0 items-center justify-center"
+            className="absolute inset-y-0 left-0 z-20 flex w-9 shrink-0 items-center justify-center"
             aria-label="Search"
           >
             <Search size={16} strokeWidth={2} className={searchExpanded ? 'text-fabpink' : 'text-muted'} />
@@ -157,7 +161,7 @@ export function LanguageTabs({
             }}
             onBlur={() => setSearchFocused(false)}
             placeholder="Search"
-            className={`h-full w-full bg-transparent pl-11 pr-8 text-sm placeholder:text-muted outline-none transition-opacity duration-150 ${
+            className={`h-full w-full bg-transparent pl-9 pr-8 text-sm placeholder:text-muted outline-none transition-opacity duration-150 ${
               searchExpanded ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           />
@@ -177,16 +181,18 @@ export function LanguageTabs({
         </div>
       </div>
 
+      {menu}
+
       <button
         type="button"
         onClick={onToggleChrome}
         aria-expanded={chromeVisible}
         aria-label={chromeVisible ? 'Hide sort and view bar' : 'Show sort and view bar'}
         title={chromeVisible ? 'Hide sort and view bar' : 'Show sort and view bar'}
-        className="shrink-0 rounded-full p-2 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
+        className="shrink-0 rounded-full p-1.5 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
       >
         <ChevronDown
-          size={20}
+          size={18}
           strokeWidth={2.5}
           className={`transition-transform duration-200 ${chromeVisible ? '' : '-rotate-90'}`}
         />

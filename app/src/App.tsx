@@ -7,7 +7,6 @@ import { BackupReminderBanner } from './components/BackupReminderBanner'
 import { EditPhraseModal } from './components/EditPhraseModal'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { FlashCardsModal } from './components/FlashCardsModal'
-import { Header } from './components/Header'
 import { InstallPrompt } from './components/InstallPrompt'
 import { LanguageTabs } from './components/LanguageTabs'
 import { LearnFavoriteSettingModal } from './components/LearnFavoriteSettingModal'
@@ -319,17 +318,17 @@ function Shell() {
       className="flex h-full flex-col bg-appbg text-ink"
       style={{ paddingTop: 'var(--safe-area-inset-top, 0px)' }}
     >
-      <Header
+      <LanguageTabs
         menu={
           <div className="relative shrink-0">
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="rounded-full p-2 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
+              className="rounded-full p-1.5 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
               aria-label="Menu"
               aria-expanded={menuOpen}
               title="Menu"
             >
-              <MenuIcon open={menuOpen} size={20} />
+              <MenuIcon open={menuOpen} size={18} />
             </button>
 
             {menuOpen && (
@@ -452,8 +451,6 @@ function Shell() {
             )}
           </div>
         }
-      />
-      <LanguageTabs
         languages={languages}
         activeLanguageId={activeLanguageId}
         onSelect={setActiveLanguageId}
