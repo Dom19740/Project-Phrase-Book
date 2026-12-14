@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState } from 'react'
 import { ChevronDown, Languages, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import type { Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
@@ -31,7 +31,9 @@ interface Props {
    * language untranslated - shows a retry button beside the language bar, hidden otherwise. */
   needsRetranslate: boolean
   onRetranslate: () => void
-  menu: ReactNode
+  /** False collapses the phrase list's sort/view toolbar below - this bar itself always stays visible. */
+  chromeVisible: boolean
+  onToggleChrome: () => void
   showAddLanguage: boolean
   onOpenAddLanguage: () => void
   onCloseAddLanguage: () => void
@@ -54,7 +56,8 @@ export function LanguageTabs({
   onToggleShowPhonetics,
   needsRetranslate,
   onRetranslate,
-  menu,
+  chromeVisible,
+  onToggleChrome,
   showAddLanguage,
   onOpenAddLanguage,
   onCloseAddLanguage,
@@ -174,7 +177,20 @@ export function LanguageTabs({
         </div>
       </div>
 
-      {menu}
+      <button
+        type="button"
+        onClick={onToggleChrome}
+        aria-expanded={chromeVisible}
+        aria-label={chromeVisible ? 'Hide sort and view bar' : 'Show sort and view bar'}
+        title={chromeVisible ? 'Hide sort and view bar' : 'Show sort and view bar'}
+        className="shrink-0 rounded-full p-2 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
+      >
+        <ChevronDown
+          size={20}
+          strokeWidth={2.5}
+          className={`transition-transform duration-200 ${chromeVisible ? '' : '-rotate-90'}`}
+        />
+      </button>
       </div>
 
       {open && (

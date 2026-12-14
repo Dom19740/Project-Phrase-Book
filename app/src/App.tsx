@@ -150,17 +150,9 @@ function Shell() {
   const [editingPhrase, setEditingPhrase] = useState<PhraseListItem | null>(null)
   const [selectionModeActive, setSelectionModeActive] = useState(false)
   const [chromeVisible, setChromeVisible] = useState(true)
-  // True once the show transition has fully finished - the language bar's menu button opens a
-  // dropdown via position:absolute, which the collapse wrapper's overflow-hidden (needed to
-  // actually hide the bar while collapsed/animating) would otherwise clip.
-  const [chromeExpanded, setChromeExpanded] = useState(true)
 
   function toggleChrome() {
-    setChromeVisible((visible) => {
-      const next = !visible
-      if (!next) setChromeExpanded(false)
-      return next
-    })
+    setChromeVisible((visible) => !visible)
   }
   const [themeOverride, setThemeOverride] = usePersistedState<Theme | null>('phrasebook-theme', null)
   const systemTheme = useSystemTheme()
@@ -327,41 +319,7 @@ function Shell() {
       className="flex h-full flex-col bg-appbg text-ink"
       style={{ paddingTop: 'var(--safe-area-inset-top, 0px)' }}
     >
-      <Header chromeVisible={chromeVisible} onToggleChrome={toggleChrome} />
-      <div
-        className="menu-panel-reveal shrink-0"
-        data-open={chromeVisible}
-        aria-hidden={!chromeVisible}
-        onTransitionEnd={(e) => {
-          if (chromeVisible && e.target === e.currentTarget && e.propertyName === 'grid-template-rows') {
-            setChromeExpanded(true)
-          }
-        }}
-      >
-      <div className={`min-h-0 ${chromeExpanded ? 'overflow-visible' : 'overflow-hidden'}`}>
-      <LanguageTabs
-        languages={languages}
-        activeLanguageId={activeLanguageId}
-        onSelect={setActiveLanguageId}
-        onAddLanguage={handleAddLanguage}
-        onCreateLanguage={createLanguage}
-        onImportCsv={importLanguageCsv}
-        onSetLanguagePhonetics={async (languageId, enabled) => {
-          await setLanguagePhoneticsEnabled(languageId, enabled)
-          if (enabled) setShowPhonetics(true)
-        }}
-        onRemoveLanguage={removeLanguage}
-        getLanguagePhrases={getLanguagePhrases}
-        search={search}
-        onSearchChange={setSearch}
-        phoneticsEnabled={activeLanguagePhoneticsEnabled}
-        showPhonetics={showPhonetics}
-        onToggleShowPhonetics={() => setShowPhonetics((value) => !value)}
-        needsRetranslate={needsRetranslate}
-        onRetranslate={() => activeLanguageId != null && retranslateLanguage(activeLanguageId)}
-        showAddLanguage={showAddLanguage}
-        onOpenAddLanguage={() => setShowAddLanguage(true)}
-        onCloseAddLanguage={() => setShowAddLanguage(false)}
+      <Header
         menu={
           <div className="relative shrink-0">
             <button
@@ -495,8 +453,32 @@ function Shell() {
           </div>
         }
       />
-      </div>
-      </div>
+      <LanguageTabs
+        languages={languages}
+        activeLanguageId={activeLanguageId}
+        onSelect={setActiveLanguageId}
+        onAddLanguage={handleAddLanguage}
+        onCreateLanguage={createLanguage}
+        onImportCsv={importLanguageCsv}
+        onSetLanguagePhonetics={async (languageId, enabled) => {
+          await setLanguagePhoneticsEnabled(languageId, enabled)
+          if (enabled) setShowPhonetics(true)
+        }}
+        onRemoveLanguage={removeLanguage}
+        getLanguagePhrases={getLanguagePhrases}
+        search={search}
+        onSearchChange={setSearch}
+        phoneticsEnabled={activeLanguagePhoneticsEnabled}
+        showPhonetics={showPhonetics}
+        onToggleShowPhonetics={() => setShowPhonetics((value) => !value)}
+        needsRetranslate={needsRetranslate}
+        onRetranslate={() => activeLanguageId != null && retranslateLanguage(activeLanguageId)}
+        showAddLanguage={showAddLanguage}
+        onOpenAddLanguage={() => setShowAddLanguage(true)}
+        onCloseAddLanguage={() => setShowAddLanguage(false)}
+        chromeVisible={chromeVisible}
+        onToggleChrome={toggleChrome}
+      />
 
       {needsBackupReminder && !backupReminderDismissed && (
         <>
