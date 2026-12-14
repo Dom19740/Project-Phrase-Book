@@ -11,6 +11,7 @@ import { InstallPrompt } from './components/InstallPrompt'
 import { LanguageTabs } from './components/LanguageTabs'
 import { LearnFavoriteSettingModal } from './components/LearnFavoriteSettingModal'
 import { LoadingScreen } from './components/LoadingScreen'
+import { Logo, Wordmark } from './components/Logo'
 import { OnboardingFlow } from './components/OnboardingFlow'
 import { PhraseList } from './components/PhraseList'
 import { Button } from './components/ui/Button'
@@ -335,6 +336,10 @@ function Shell() {
               <>
                 <button className="fixed inset-0 z-40 cursor-default" onClick={() => setMenuOpen(false)} aria-label="Close menu" />
                 <div className="animate-menu-open absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-hairline bg-surface p-1.5 shadow-xl">
+                  <div className="mb-1 flex items-center gap-2 border-b border-hairline px-2.5 pb-2 pt-1">
+                    <Logo size={22} className="shrink-0 text-fabpink" />
+                    <Wordmark size={14} oneLine />
+                  </div>
                   <button
                     onClick={() => {
                       setShowFlashCards(true)
