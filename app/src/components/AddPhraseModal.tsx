@@ -146,7 +146,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
             aria-pressed={favorite}
             aria-label={favorite ? 'Remove from favorites' : 'Add to favorites'}
             title={favorite ? 'Remove from favorites' : 'Add to favorites'}
-            className="rounded-full p-1.5 hover:bg-surfacehover active:scale-90 transition-all"
+            className="rounded-[10px] p-1.5 hover:bg-surfacehover active:scale-90 transition-all"
           >
             <Star size={20} strokeWidth={2.5} fill={favorite ? 'currentColor' : 'none'} className={favorite ? 'text-fabpink' : 'text-muted'} />
           </button>
@@ -163,7 +163,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
               if (allTranslated) void handleSubmit()
               else void handleAutoTranslate()
             }}
-            className={`w-full rounded-[14px] px-3 py-2 ${fieldClass} ${english && speech.supported ? 'pr-16' : english || speech.supported ? 'pr-10' : ''}`}
+            className={`w-full rounded-[14px] px-3 py-3 text-base ${fieldClass} ${english && speech.supported ? 'pr-16' : english || speech.supported ? 'pr-10' : ''}`}
             placeholder={speech.activeId === 'english' ? 'Listening…' : 'e.g. Nice to meet you?'}
           />
           <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
@@ -172,7 +172,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                 type="button"
                 onClick={() => setEnglish('')}
                 aria-label="Clear English phrase"
-                className="rounded-full p-1.5 text-muted hover:bg-surfacehover active:scale-90 transition-all"
+                className="rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:scale-90 transition-all"
               >
                 <X size={16} strokeWidth={2} />
               </button>
@@ -183,7 +183,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                 onClick={() => (speech.activeId === 'english' ? speech.stop() : speech.start('english', 'en-US', setEnglish))}
                 aria-label={speech.activeId === 'english' ? 'Stop recording' : 'Record English phrase'}
                 title={speech.activeId === 'english' ? 'Stop recording' : 'Record'}
-                className={`rounded-full p-1.5 transition-all active:scale-90 ${
+                className={`rounded-[10px] p-1.5 transition-all active:scale-90 ${
                   speech.activeId === 'english' ? 'text-red-500 animate-pulse' : 'text-muted hover:bg-surfacehover'
                 }`}
               >
@@ -201,12 +201,12 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                 type="button"
                 onClick={() => setLanguagesOpen((v) => !v)}
                 title={languagesLabel}
-                className={`flex w-full items-center gap-1.5 rounded-full border-2 bg-surface px-3 py-2 text-sm text-ink transition-all ${
+                className={`flex w-full items-center gap-1.5 rounded-[14px] border-2 bg-surface px-3 py-2.5 text-sm text-ink transition-all ${
                   languagesOpen ? 'border-fabpink' : 'border-hairline hover:border-fabpink/40'
                 }`}
               >
                 <span className="flex-1 min-w-0 text-left truncate">{languagesLabel}</span>
-                <ChevronDown size={14} strokeWidth={2} className="shrink-0 text-muted" />
+                <ChevronDown size={16} strokeWidth={2} className="shrink-0 text-muted" />
               </button>
 
               {languagesOpen && (
@@ -217,7 +217,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                       type="button"
                       onClick={() => setLanguagesOpen(false)}
                       aria-label="Close language selector"
-                      className="absolute right-2 top-2 rounded-full p-1 text-muted hover:bg-surfacehover active:scale-90 transition-all"
+                      className="absolute right-2 top-2 rounded-[10px] p-1 text-muted hover:bg-surfacehover active:scale-90 transition-all"
                     >
                       <X size={14} strokeWidth={2.5} />
                     </button>
@@ -266,7 +266,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                         type="button"
                         onClick={() => handleTranslate(lang)}
                         disabled={!english.trim() || loadingAlternatives[lang.id]}
-                        className="flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-fabpink disabled:opacity-40"
+                        className="flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-medium text-fabpink disabled:opacity-40"
                         title="Retranslate"
                       >
                         <RefreshCw size={12} strokeWidth={2.5} className={loadingAlternatives[lang.id] ? 'animate-spin' : ''} />
@@ -278,7 +278,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                     <input
                       value={translationText[lang.id] ?? ''}
                       onChange={(e) => setTranslationText((prev) => ({ ...prev, [lang.id]: e.target.value }))}
-                      className={`w-full rounded-[14px] px-3 py-2 text-sm ${fieldClass} ${
+                      className={`w-full rounded-[14px] px-3 py-3 text-base ${fieldClass} ${
                         translationText[lang.id] && speech.supported ? 'pr-16' : translationText[lang.id] || speech.supported ? 'pr-9' : ''
                       }`}
                       placeholder={speech.activeId === micId ? 'Listening…' : 'Type or record translation'}
@@ -289,7 +289,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                           type="button"
                           onClick={() => setTranslationText((prev) => ({ ...prev, [lang.id]: '' }))}
                           aria-label={`Clear ${lang.name} translation`}
-                          className="rounded-full p-1.5 text-muted hover:bg-surfacehover active:scale-90 transition-all"
+                          className="rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:scale-90 transition-all"
                         >
                           <X size={14} strokeWidth={2} />
                         </button>
@@ -304,7 +304,7 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                           }
                           aria-label={speech.activeId === micId ? 'Stop recording' : `Record ${lang.name} translation`}
                           title={speech.activeId === micId ? 'Stop recording' : 'Record'}
-                          className={`rounded-full p-1.5 transition-all active:scale-90 ${
+                          className={`rounded-[10px] p-1.5 transition-all active:scale-90 ${
                             speech.activeId === micId ? 'text-red-500 animate-pulse' : 'text-muted hover:bg-surfacehover'
                           }`}
                         >
@@ -341,16 +341,16 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
             autoFocus
             value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
-            className={`w-full mb-3 rounded-[14px] px-3 py-2 ${fieldClass}`}
+            className={`w-full mb-3 rounded-[14px] px-3 py-3 text-base ${fieldClass}`}
             placeholder="New category name"
           />
         )}
 
         <div className="flex justify-end gap-2 mt-3">
-          <Button variant="outline" onClick={onClose} className="px-4 py-2 text-sm font-medium">
+          <Button variant="outline" onClick={onClose} className="px-4 py-3 text-sm font-medium">
             Cancel
           </Button>
-          <Button onClick={allTranslated ? handleSubmit : handleAutoTranslate} disabled={!canSubmit || saving || anyLoadingAlternatives} className="px-5 py-2 text-sm font-medium">
+          <Button onClick={allTranslated ? handleSubmit : handleAutoTranslate} disabled={!canSubmit || saving || anyLoadingAlternatives} className="px-5 py-3 text-sm font-medium">
             {saving ? 'Saving...' : anyLoadingAlternatives ? 'Translating…' : allTranslated ? 'Add phrase' : 'Auto translate'}
           </Button>
         </div>

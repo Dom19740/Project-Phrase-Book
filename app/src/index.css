@@ -26,6 +26,10 @@
   --color-onaccent: #ffffff;
   --color-brandink: #201e1d;
   --shadow-menu: 0 18px 40px rgba(0, 0, 0, 0.6);
+  --acc-deep: #A80F60;
+  --acc-ink: #EC1D8B;
+  --acc-tint: rgba(236, 29, 139, .14);
+  --ctl-bg: rgba(0, 0, 0, .22);
 
   /* Bridges the CSS environment variables (only populated when `viewport-fit=cover` is set, as it
      is in index.html) to the plain custom properties every fixed/edge-hugging element in this app
@@ -74,6 +78,7 @@
   --color-ink: #201E1D;
   --color-muted: #605D5D;
   --shadow-menu: 0 18px 40px rgba(32, 30, 29, 0.18);
+  --acc-ink: #C0106F;
 }
 
 html,

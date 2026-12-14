@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Plus, Share2 } from 'lucide-react'
+import { Check, Plus, Share2 } from 'lucide-react'
 import { getLastBackupAt } from '../lib/autoBackup'
 import { getBackupFolderLabel, isNativeBackupSupported, type BackupFileInfo } from '../lib/backupTarget'
 import { exportFile } from '../lib/exportFile'
@@ -380,8 +380,10 @@ export function BackupModal({
               >
                 <span
                   aria-hidden="true"
-                  className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                />
+                  className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                >
+                  {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                </span>
                 <span className="min-w-0 flex-1 truncate text-ink">{row.english}</span>
               </button>
             )
@@ -423,13 +425,13 @@ export function BackupModal({
               Replace <strong>everything</strong> currently in the app with <strong>{pendingRestore.name}</strong>? This can't be undone.
             </p>
             <div className="flex gap-2">
-              <button onClick={() => setPendingRestore(null)} disabled={busy} className="flex-1 rounded-full border border-hairline px-4 py-2 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
+              <button onClick={() => setPendingRestore(null)} disabled={busy} className="flex-1 rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
                 Cancel
               </button>
               <button
                 onClick={confirmRestore}
                 disabled={busy}
-                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
+                className="flex-1 rounded-[14px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
               >
                 Replace everything
               </button>
@@ -460,14 +462,14 @@ export function BackupModal({
             <button
               onClick={handlePickBackupFile}
               disabled={busy}
-              className="rounded-full border border-hairline px-4 py-2 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+              className="rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
             >
               Choose file…
             </button>
             <button
               onClick={() => setBackupList(null)}
               disabled={busy}
-              className="rounded-full border border-hairline px-4 py-2 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+              className="rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
             >
               Back
             </button>
@@ -501,13 +503,13 @@ export function BackupModal({
             </button>
 
             <div className="flex gap-2">
-              <button onClick={resetImportState} disabled={busy} className="flex-1 rounded-full border border-hairline px-4 py-2 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
+              <button onClick={resetImportState} disabled={busy} className="flex-1 rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
                 Cancel
               </button>
               <button
                 onClick={confirmImportCsv}
                 disabled={busy || selectedRows.length === 0}
-                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
+                className="flex-1 rounded-[14px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
               >
                 Import
               </button>
@@ -541,13 +543,13 @@ export function BackupModal({
                         value={manualName}
                         onChange={(e) => setManualName(e.target.value)}
                         placeholder="Name, e.g. Vietnamese"
-                        className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                        className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                       />
                       <input
                         value={manualCode}
                         onChange={(e) => setManualCode(e.target.value)}
                         placeholder="Code, e.g. vi"
-                        className="w-24 shrink-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                        className="w-24 shrink-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                       />
                     </div>
                     <div className="flex items-center justify-between gap-2">
@@ -557,7 +559,7 @@ export function BackupModal({
                       <button
                         onClick={confirmManual}
                         disabled={!manualName.trim() || !manualCode.trim()}
-                        className="rounded-full bg-fabpink px-4 py-1.5 text-xs font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
+                        className="rounded-[10px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
                       >
                         Use this language
                       </button>
@@ -613,7 +615,7 @@ export function BackupModal({
                     onClick={() => setShowLanguagePicker(true)}
                     className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm text-left text-fabpink font-medium hover:bg-surfacehover transition-colors"
                   >
-                    <Plus size={14} strokeWidth={2.5} />
+                    <Plus size={16} strokeWidth={2.5} />
                     {importTarget?.kind === 'new' ? 'Change new language' : 'Add a new language'}
                   </button>
                 </div>
@@ -621,13 +623,13 @@ export function BackupModal({
             </div>
 
             <div className="flex gap-2">
-              <button onClick={resetImportState} disabled={busy} className="flex-1 rounded-full border border-hairline px-4 py-2 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
+              <button onClick={resetImportState} disabled={busy} className="flex-1 rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
                 Cancel
               </button>
               <button
                 onClick={confirmImportCsv}
                 disabled={busy || !importTarget || selectedRows.length === 0}
-                className="flex-1 rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-95 transition-all disabled:opacity-40"
+                className="flex-1 rounded-[14px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
               >
                 Import
               </button>
@@ -638,14 +640,14 @@ export function BackupModal({
             <button
               onClick={handleBackUpNow}
               disabled={busy}
-              className="rounded-full bg-fabpink px-4 py-2 text-sm font-medium text-onaccent active:scale-[0.98] transition-all disabled:opacity-40"
+              className="rounded-[14px] bg-fabpink px-4 py-3.5 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-[0.98] transition-all disabled:opacity-40"
             >
               Back up now
             </button>
             <button
               onClick={handleRestoreClick}
               disabled={busy}
-              className="rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
+              className="rounded-[14px] border border-hairline text-ink px-4 py-3.5 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
             >
               Restore backup
             </button>
@@ -665,16 +667,16 @@ export function BackupModal({
                     onClick={handleShareLink}
                     disabled={busy}
                     title="Share as a link - works over WhatsApp, opens the app directly if the recipient has it"
-                    className="shrink-0 flex items-center gap-1.5 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                    className="shrink-0 flex items-center gap-1.5 rounded-[10px] border border-hairline text-ink px-3 py-2.5 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
                   >
-                    <Share2 size={14} strokeWidth={2.5} />
+                    <Share2 size={16} strokeWidth={2.5} />
                     Share
                   </button>
                   <button
                     onClick={handleShareQr}
                     disabled={busy}
                     title="Show a full-screen QR code for the share link"
-                    className="shrink-0 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                    className="shrink-0 rounded-[10px] border border-hairline text-ink px-3 py-2.5 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
                   >
                     QR
                   </button>
@@ -682,7 +684,7 @@ export function BackupModal({
                     onClick={handleExportCsv}
                     disabled={busy}
                     title="Share as a CSV file"
-                    className="shrink-0 rounded-full border border-hairline text-ink px-3 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                    className="shrink-0 rounded-[10px] border border-hairline text-ink px-3 py-2.5 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
                   >
                     File
                   </button>
@@ -699,12 +701,12 @@ export function BackupModal({
                   onChange={(e) => setShareCodeInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
                   placeholder="Paste a share code"
-                  className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                  className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                 />
                 <button
                   onClick={handleImportShareCode}
                   disabled={busy || !shareCodeInput.trim()}
-                  className="shrink-0 rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                  className="shrink-0 rounded-[10px] border border-hairline text-ink px-4 py-3 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
                 >
                   Import
                 </button>
@@ -713,7 +715,7 @@ export function BackupModal({
               <button
                 onClick={handleChooseCsv}
                 disabled={busy}
-                className="mt-3 w-full rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
+                className="mt-3 w-full rounded-[14px] border border-hairline text-ink px-4 py-3 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
               >
                 Choose file
               </button>
@@ -726,7 +728,7 @@ export function BackupModal({
 
         {!pendingRestore && !pendingImport && !backupList && (
           <div className="flex justify-end mt-4">
-            <button onClick={onClose} className="rounded-full border border-hairline px-4 py-2 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all">
+            <button onClick={onClose} className="rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all">
               Close
             </button>
           </div>

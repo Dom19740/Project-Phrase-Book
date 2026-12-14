@@ -54,7 +54,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
             type="button"
             onClick={onClose}
             aria-label="Back to sort and categories"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-fabpink text-fabpink transition-colors hover:bg-fabpink/10 active:scale-95"
+            className="flex size-8 shrink-0 items-center justify-center rounded-[10px] border-2 border-fabpink text-fabpink transition-colors hover:bg-fabpink/10 active:scale-95"
           >
             <ArrowLeft size={15} strokeWidth={2} />
           </button>
@@ -77,11 +77,11 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
                       disabled={busy}
                       aria-label="Delete"
                       title="Delete"
-                      className="rounded-full p-1.5 bg-fabpink text-onaccent active:scale-90 transition-transform disabled:opacity-40"
+                      className="rounded-[10px] p-1.5 bg-fabpink text-onaccent active:scale-90 transition-transform disabled:opacity-40"
                     >
-                      <Trash2 size={13} strokeWidth={2} />
+                      <Trash2 size={16} strokeWidth={2} />
                     </button>
-                    <button onClick={() => setConfirmingDeleteId(null)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
+                    <button onClick={() => setConfirmingDeleteId(null)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
                       Cancel
                     </button>
                   </div>
@@ -93,18 +93,18 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && saveEdit()}
-                    className="flex-1 min-w-0 rounded-lg border-2 border-hairline bg-transparent text-ink px-2 py-1 text-sm outline-none focus:border-fabpink transition-all"
+                    className="flex-1 min-w-0 rounded-lg border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
                   />
                   <button
                     onClick={saveEdit}
                     disabled={busy}
                     aria-label="Save"
                     title="Save"
-                    className="rounded-full p-1.5 bg-fabpink text-onaccent active:scale-95 transition-transform disabled:opacity-40"
+                    className="rounded-[10px] p-1.5 bg-fabpink text-onaccent active:scale-95 transition-transform disabled:opacity-40"
                   >
-                    <Save size={13} strokeWidth={2} />
+                    <Save size={16} strokeWidth={2} />
                   </button>
-                  <button onClick={() => setEditingId(null)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
+                  <button onClick={() => setEditingId(null)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -114,7 +114,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
                     <button
                       type="button"
                       onPointerDown={dragHandleProps.onPointerDown}
-                      className="touch-none shrink-0 rounded-full p-1 text-muted active:cursor-grabbing cursor-grab"
+                      className="touch-none shrink-0 rounded-[10px] p-1 text-muted active:cursor-grabbing cursor-grab"
                       aria-label={`Drag to reorder ${c.name}`}
                       title="Drag to reorder"
                     >
@@ -123,16 +123,16 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
                     <span className="truncate text-[11px] font-bold uppercase tracking-wider text-ink">{c.name}</span>
                   </div>
                   <div className="flex gap-1 shrink-0">
-                    <button onClick={() => startEdit(c)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
+                    <button onClick={() => startEdit(c)} className="rounded-lg px-2.5 py-1 text-xs font-medium text-muted hover:text-ink transition-colors">
                       Rename
                     </button>
                     <button
                       onClick={() => setConfirmingDeleteId(c.id)}
                       aria-label="Delete"
                       title="Delete"
-                      className="rounded-full border border-hairline p-1.5 text-muted hover:bg-surfacehover active:scale-90 transition-all"
+                      className="rounded-[10px] border border-hairline p-1.5 text-muted hover:bg-surfacehover active:scale-90 transition-all"
                     >
-                      <Trash2 size={13} strokeWidth={2} />
+                      <Trash2 size={16} strokeWidth={2} />
                     </button>
                   </div>
                 </div>
@@ -148,13 +148,13 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
-            className="h-8 flex-1 min-w-0 rounded-xl border-2 border-hairline bg-transparent text-ink px-3 text-sm outline-none focus:border-fabpink transition-all"
+            className="h-11 flex-1 min-w-0 rounded-xl border-2 border-hairline bg-transparent text-ink px-3 text-base outline-none focus:border-fabpink transition-all"
             placeholder="e.g. Emergencies"
           />
           <button
             onClick={handleCreate}
             disabled={busy || !newName.trim()}
-            className="h-8 shrink-0 rounded-full px-4 text-sm font-medium bg-fabpink text-onaccent active:scale-95 transition-all disabled:opacity-40"
+            className="h-11 shrink-0 rounded-[14px] px-4 text-sm font-bold uppercase tracking-wide bg-fabpink text-onaccent active:scale-95 transition-all disabled:opacity-40"
           >
             Add
           </button>

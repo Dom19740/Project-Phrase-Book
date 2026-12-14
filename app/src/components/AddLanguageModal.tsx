@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Sparkles } from 'lucide-react'
+import { Check, Sparkles } from 'lucide-react'
 import { startupPhrases } from '../data/startupPhrases'
 import type { Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
@@ -10,6 +10,7 @@ import { LanguageSearchList } from './LanguageSearchList'
 import { PopoutSelect } from './PopoutSelect'
 import { Button } from './ui/Button'
 import { Dialog } from './ui/Dialog'
+import { Switch } from './ui/Switch'
 
 // Sentinel "Copy phrases from" source, distinct from any real (positive, DB-assigned) language id -
 // picking it means starting from the curated starter pack instead of an existing phrasebook.
@@ -256,8 +257,10 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                   >
                     <span
                       aria-hidden="true"
-                      className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                    />
+                      className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                    >
+                      {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                    </span>
                     <span className="min-w-0 flex-1 truncate text-ink">{row.english}</span>
                   </button>
                 )
@@ -278,11 +281,11 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                   setShareCodeError(null)
                 }}
                 disabled={saving}
-                className="px-4 py-2 text-sm"
+                className="px-4 py-3 text-sm"
               >
                 Back
               </Button>
-              <Button onClick={confirmShareImport} disabled={saving || includedShareRowIdx.size === 0} className="px-5 py-2 text-sm">
+              <Button onClick={confirmShareImport} disabled={saving || includedShareRowIdx.size === 0} className="px-5 py-3 text-sm">
                 {saving ? 'Importing...' : 'Import'}
               </Button>
             </div>
@@ -368,8 +371,10 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                     >
                       <span
                         aria-hidden="true"
-                        className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                      />
+                        className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                      >
+                        {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                      </span>
                       <span className="min-w-0 flex-1 truncate text-ink">{p.english}</span>
                     </button>
                   )
@@ -392,8 +397,10 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                         >
                           <span
                             aria-hidden="true"
-                            className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                          />
+                            className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                          >
+                            {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                          </span>
                           <span className="min-w-0 flex-1 truncate text-ink">{p.english}</span>
                         </button>
                       )
@@ -406,21 +413,15 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
               {totalSelectedCount} of {totalAvailableCount} phrases selected (across all lists).
             </p>
 
-            <label className="mb-4 flex items-start gap-2 rounded-[14px] border border-hairline p-3 text-sm text-ink">
-              <input
-                type="checkbox"
-                checked={phoneticsEnabled}
-                onChange={(event) => setPhoneticsEnabled(event.target.checked)}
-                className="mt-0.5 size-4 shrink-0 appearance-none rounded-full border-2 border-fabpink checked:bg-fabpink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fabpink"
-              />
-              <span>Enable phonetics</span>
-            </label>
+            <div className="mb-4 rounded-[14px] border border-hairline p-3">
+              <Switch checked={phoneticsEnabled} onChange={() => setPhoneticsEnabled((v) => !v)} label="Enable phonetics" />
+            </div>
 
             <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setSelected(null)} disabled={saving} className="px-4 py-2 text-sm">
+              <Button variant="outline" onClick={() => setSelected(null)} disabled={saving} className="px-4 py-3 text-sm">
                 Back
               </Button>
-              <Button onClick={handleAdd} disabled={saving || loadingPhrases} className="px-5 py-2 text-sm">
+              <Button onClick={handleAdd} disabled={saving || loadingPhrases} className="px-5 py-3 text-sm">
                 {saving ? 'Adding...' : 'Add a language'}
               </Button>
             </div>
@@ -439,12 +440,12 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                 onChange={(e) => setShareCodeInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
                 placeholder="Or paste a share code"
-                className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
               />
               <button
                 onClick={handleImportShareCode}
                 disabled={importingShareCode || !shareCodeInput.trim()}
-                className="shrink-0 rounded-full border border-hairline text-ink px-4 py-2 text-sm font-medium hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                className="shrink-0 rounded-[10px] border border-hairline text-ink px-4 py-3 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
               >
                 {importingShareCode ? 'Importing...' : 'Import'}
               </button>
@@ -453,7 +454,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
             {shareCodeError && <p className="mb-3 text-xs text-fabpink">{shareCodeError}</p>}
 
             <div className="flex items-center justify-end gap-2">
-              <Button variant="outline" onClick={onClose} className="px-4 py-2 text-sm">
+              <Button variant="outline" onClick={onClose} className="px-4 py-3 text-sm">
                 Cancel
               </Button>
             </div>

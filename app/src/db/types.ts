@@ -4,6 +4,7 @@ export interface Language {
   code: string
   sortOrder: number
   phoneticsEnabled: boolean
+  phraseCount: number
 }
 
 export interface Category {

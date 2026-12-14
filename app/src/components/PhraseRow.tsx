@@ -115,13 +115,14 @@ export function PhraseRow({
       }`}
     >
       <div
-        className="relative flex cursor-pointer items-center gap-3 pl-[10px] pr-[12px] py-[10px]"
+        className="relative flex cursor-pointer items-center gap-3 pl-[10px] pr-[12px] py-[10px] [-webkit-touch-callout:none]"
         onClick={handleClick}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerUp}
+        onContextMenu={(e) => e.preventDefault()}
         title={selectionMode ? 'Tap to select' : 'Press and hold for options'}
       >
         <button
@@ -146,22 +147,22 @@ export function PhraseRow({
         </button>
 
         <div className="min-w-0 flex-1 py-0.5">
-          <p className="sm:truncate text-sm leading-5">
+          <div className="sm:truncate text-base leading-6">
             {displayedTranslation ? (
-              <span className="font-semibold text-ink">{displayedTranslation} </span>
+              <span className="font-semibold text-ink">{displayedTranslation}</span>
             ) : translating ? (
               <span className="inline-flex items-center gap-1 italic text-muted">
                 <LoadingIndicator size={12} className="text-fabpink" />
-                Translating&hellip;{' '}
+                Translating&hellip;
               </span>
             ) : (
-              <span className="italic text-muted">needs translation </span>
+              <span className="italic text-muted">needs translation</span>
             )}
-            <span className="inline-flex items-center gap-1 text-muted">
-              {phrase.favorite && <Star size={13} strokeWidth={2} fill="currentColor" className="text-accink" aria-label="Favorite" />}
-              {phrase.english}
-            </span>
-          </p>
+          </div>
+          <div className="sm:truncate flex items-center gap-1 text-sm leading-5 text-muted">
+            {phrase.favorite && <Star size={13} strokeWidth={2} fill="currentColor" className="shrink-0 text-fabpink" aria-label="Favorite" />}
+            <span className="truncate">{phrase.english}</span>
+          </div>
         </div>
 
         <div className="shrink-0 flex items-center justify-end gap-0.5">
@@ -194,7 +195,7 @@ export function PhraseRow({
               dragHandleProps.onPointerDown(e)
             }}
             onClick={(e) => e.stopPropagation()}
-            className="shrink-0 touch-none rounded-full p-1.5 text-muted hover:bg-surfacehover active:cursor-grabbing cursor-grab"
+            className="shrink-0 touch-none rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:cursor-grabbing cursor-grab"
             aria-label="Drag to reorder"
             title="Drag to reorder"
           >

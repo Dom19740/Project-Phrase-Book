@@ -1,5 +1,6 @@
-import { Settings2 } from 'lucide-react'
+import { SlidersHorizontal } from 'lucide-react'
 import { pillClass } from '../lib/pillStyles'
+import { Switch } from './ui/Switch'
 
 interface Props {
   allCategoryNames: string[]
@@ -20,19 +21,7 @@ export function CategoryFilterPopout({
 }: Props) {
   return (
     <div className="flex flex-col gap-0.5">
-      <div className="flex flex-wrap items-center gap-1.5 pb-2">
-        {/* Same slot (size-8 circle, top-left) the back button lands in when this swaps for
-            ManageCategoriesPanel, so opening/closing that panel reads as the one icon flipping
-            in place rather than the layout jumping around. */}
-        <button
-          type="button"
-          onClick={onManageCategories}
-          aria-label="Manage categories"
-          title="Manage categories"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-fabpink text-fabpink transition-colors hover:bg-fabpink/10 active:scale-95"
-        >
-          <Settings2 size={14} strokeWidth={2} />
-        </button>
+      <div className="flex flex-wrap items-center gap-1.5 pb-3">
         {allCategoryNames.map((name) => {
           const visible = !hiddenCategories.has(name)
           return (
@@ -48,21 +37,15 @@ export function CategoryFilterPopout({
           )
         })}
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-0.5">
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={groupByCategoryOn}
-          onClick={() => onToggleGroupByCategory(!groupByCategoryOn)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg py-1.5 text-left text-sm text-ink transition-colors hover:bg-surfacehover"
-        >
-          <span
-            aria-hidden="true"
-            className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${groupByCategoryOn ? 'bg-fabpink' : ''}`}
-          />
-          <span>Group by category</span>
-        </button>
-      </div>
+      <Switch checked={groupByCategoryOn} onChange={() => onToggleGroupByCategory(!groupByCategoryOn)} label="Group by category" />
+      <button
+        type="button"
+        onClick={onManageCategories}
+        className="mt-2 flex w-full items-center gap-2 border-t border-hairline pt-2 text-left text-sm text-muted transition-colors hover:text-ink"
+      >
+        <SlidersHorizontal size={16} strokeWidth={2} />
+        Manage categories
+      </button>
     </div>
   )
 }

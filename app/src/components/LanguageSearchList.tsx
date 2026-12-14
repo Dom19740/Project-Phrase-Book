@@ -28,21 +28,21 @@ export function LanguageSearchList({ disabledCodes, onChoose, highlightCode, dis
   return (
     <>
       <div className="relative mb-3">
-        <Search size={14} strokeWidth={2} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
+        <Search size={16} strokeWidth={2} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
         <input
           autoFocus
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search languages"
-          className="w-full rounded-[14px] border-2 border-hairline bg-transparent text-ink pl-8 pr-8 py-2 text-sm outline-none focus:border-fabpink transition-all"
+          className="w-full rounded-[14px] border-2 border-hairline bg-transparent text-ink pl-10 pr-10 py-3 text-base outline-none focus:border-fabpink transition-all"
         />
         {search && (
           <button
             onClick={() => setSearch('')}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted hover:text-ink transition-colors"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 text-muted hover:text-ink transition-colors"
             aria-label="Clear search"
           >
-            <X size={14} strokeWidth={2} />
+            <X size={16} strokeWidth={2} />
           </button>
         )}
       </div>
@@ -57,7 +57,7 @@ export function LanguageSearchList({ disabledCodes, onChoose, highlightCode, dis
               key={lang.code}
               disabled={added || disabled}
               onClick={() => onChoose(lang)}
-              className={`flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${isGuess ? 'bg-fabpink/10' : ''}`}
+              className={`flex items-center justify-between rounded-lg px-2.5 py-2.5 text-base text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${isGuess ? 'bg-fabpink/10' : ''}`}
             >
               <span className="flex items-center gap-2">
                 <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>

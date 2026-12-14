@@ -8,7 +8,7 @@ import { Button } from './ui/Button'
 const NEW_CATEGORY = '__new__'
 
 const PILL_BASE =
-  'flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:active:scale-100'
+  'flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:active:scale-100'
 
 function pillClass(active: boolean) {
   return `${PILL_BASE} ${
@@ -103,7 +103,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             className={pillClass(learnedChoice === true)}
           >
-            <Check size={13} strokeWidth={2} />
+            <Check size={16} strokeWidth={2} />
             Learned
           </button>
           <button
@@ -114,7 +114,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             className={pillClass(learnedChoice === false)}
           >
-            <XCircle size={13} strokeWidth={2} />
+            <XCircle size={16} strokeWidth={2} />
             Unlearn
           </button>
           <button
@@ -122,7 +122,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             className={pillClass(panel === 'category')}
           >
-            <Tag size={13} strokeWidth={2} />
+            <Tag size={16} strokeWidth={2} />
             Category
           </button>
           <button
@@ -132,7 +132,7 @@ export function BulkActionBar({
             title="Delete"
             className={panel === 'delete' ? pillClass(true) : `${PILL_BASE} border-hairline text-muted hover:bg-surfacehover`}
           >
-            <Trash2 size={13} strokeWidth={2} />
+            <Trash2 size={16} strokeWidth={2} />
           </button>
         </div>
 
@@ -145,7 +145,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             className={pillClass(favoriteChoice === true)}
           >
-            <Star size={13} strokeWidth={2} />
+            <Star size={16} strokeWidth={2} />
             Favorite
           </button>
           <button
@@ -156,7 +156,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             className={pillClass(favoriteChoice === false)}
           >
-            <StarOff size={13} strokeWidth={2} />
+            <StarOff size={16} strokeWidth={2} />
             Unfavorite
           </button>
           <button
@@ -164,7 +164,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             className={pillClass(panel === 'copy')}
           >
-            <Copy size={13} strokeWidth={2} />
+            <Copy size={16} strokeWidth={2} />
             Copy to...
           </button>
         </div>
@@ -192,10 +192,10 @@ export function BulkActionBar({
                       value={newCategory}
                       onChange={(e) => setNewCategory(e.target.value)}
                       placeholder="New category name"
-                      className="w-full mb-2 rounded-xl border-2 border-hairline bg-transparent text-ink px-2 py-1.5 text-sm outline-none focus:border-fabpink transition-all"
+                      className="w-full mb-2 rounded-xl border-2 border-hairline bg-transparent text-ink px-3 py-2.5 text-sm outline-none focus:border-fabpink transition-all"
                     />
                   )}
-                  <Button onClick={applyCategory} disabled={busy || (categoryChoice === NEW_CATEGORY && !newCategory.trim())} className="w-full px-3.5 py-1.5 text-sm font-medium">
+                  <Button onClick={applyCategory} disabled={busy || (categoryChoice === NEW_CATEGORY && !newCategory.trim())} className="w-full px-3.5 py-2.5 text-sm font-medium">
                     Apply
                   </Button>
                 </>
@@ -221,15 +221,17 @@ export function BulkActionBar({
                           >
                             <span
                               aria-hidden="true"
-                              className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                            />
+                              className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                            >
+                              {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                            </span>
                             <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>
                             {lang.name}
                           </button>
                         )
                       })}
                     </div>
-                    <Button onClick={applyCopy} disabled={busy || copyTargetIds.size === 0} className="w-full px-3.5 py-1.5 text-sm font-medium">
+                    <Button onClick={applyCopy} disabled={busy || copyTargetIds.size === 0} className="w-full px-3.5 py-2.5 text-sm font-medium">
                       Copy
                     </Button>
                   </>
@@ -242,10 +244,10 @@ export function BulkActionBar({
                       Delete {selectedCount} phrase(s) from {languageName} only, or from every language?
                     </p>
                     <div className="flex gap-2">
-                      <Button variant="outline" onClick={() => setDeleteScope('language')} className="flex-1 px-3 py-1.5 text-sm font-medium text-muted">
+                      <Button variant="outline" onClick={() => setDeleteScope('language')} className="flex-1 px-3 py-2.5 text-sm font-medium text-muted">
                         {languageName} only
                       </Button>
-                      <Button onClick={() => setDeleteScope('all')} className="flex-1 px-3 py-1.5 text-sm font-medium">
+                      <Button onClick={() => setDeleteScope('all')} className="flex-1 px-3 py-2.5 text-sm font-medium">
                         All languages
                       </Button>
                     </div>
@@ -257,7 +259,7 @@ export function BulkActionBar({
                       This can't be undone.
                     </p>
                     <div className="flex gap-2">
-                      <Button variant="outline" onClick={() => setDeleteScope(null)} disabled={busy} className="flex-1 px-3 py-1.5 text-sm font-medium">
+                      <Button variant="outline" onClick={() => setDeleteScope(null)} disabled={busy} className="flex-1 px-3 py-2.5 text-sm font-medium">
                         Back
                       </Button>
                       <Button
@@ -270,7 +272,7 @@ export function BulkActionBar({
                           setPanel(null)
                         }}
                         disabled={busy}
-                        className="flex-1 px-3 py-1.5 text-sm font-medium"
+                        className="flex-1 px-3 py-2.5 text-sm font-medium"
                       >
                         Delete
                       </Button>

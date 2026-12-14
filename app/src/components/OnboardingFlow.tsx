@@ -313,7 +313,7 @@ export function OnboardingFlow({ onFinish }: Props) {
         {page > 0 && !isLast && (
           <button
             onClick={onFinish}
-            className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted hover:text-ink active:scale-95 transition-all"
+            className="rounded-xl px-3 py-1.5 text-sm font-semibold text-muted hover:text-ink active:scale-95 transition-all"
           >
             Skip
           </button>
@@ -360,7 +360,7 @@ export function OnboardingFlow({ onFinish }: Props) {
             {HOWTO_PAGES.map((_, i) => (
               <span
                 key={i}
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === page - 1 ? 'w-6 bg-fabpink' : 'w-1.5 bg-hairline'}`}
+                className={`h-1.5 rounded-[2px] transition-all duration-300 ${i === page - 1 ? 'w-6 bg-fabpink' : 'w-1.5 bg-hairline'}`}
               />
             ))}
           </div>
@@ -371,13 +371,13 @@ export function OnboardingFlow({ onFinish }: Props) {
             <>
               <button
                 onClick={onFinish}
-                className="h-11 shrink-0 rounded-full border-2 border-fabpink px-6 text-sm font-bold text-fabpink active:scale-95 transition-all"
+                className="h-11 shrink-0 rounded-[14px] border-2 border-fabpink px-6 text-sm font-bold uppercase tracking-wide text-fabpink active:scale-95 transition-all"
               >
                 Get Started
               </button>
               <button
                 onClick={() => goTo(1)}
-                className="h-11 shrink-0 rounded-full bg-fabpink px-6 text-sm font-bold text-onaccent active:scale-[0.98] transition-all"
+                className="h-11 shrink-0 rounded-[14px] bg-fabpink px-6 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-[0.98] transition-all"
               >
                 How to Use
               </button>
@@ -386,13 +386,13 @@ export function OnboardingFlow({ onFinish }: Props) {
             <>
               <button
                 onClick={() => goTo(page - 1)}
-                className="h-11 shrink-0 rounded-full border border-hairline px-5 text-sm font-semibold text-ink hover:bg-surfacehover active:scale-95 transition-all"
+                className="h-11 shrink-0 rounded-[14px] border border-hairline px-5 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all"
               >
                 Back
               </button>
               <button
                 onClick={() => (isLast ? onFinish() : goTo(page + 1))}
-                className="h-11 shrink-0 rounded-full bg-fabpink px-10 text-sm font-bold text-onaccent active:scale-[0.98] transition-all"
+                className="h-11 shrink-0 rounded-[14px] bg-fabpink px-10 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-[0.98] transition-all"
               >
                 {isLast ? "Let's go" : 'Next'}
               </button>

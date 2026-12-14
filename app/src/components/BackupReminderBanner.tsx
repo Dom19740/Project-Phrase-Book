@@ -19,13 +19,13 @@ export function BackupReminderBanner({ onBackUp, onDismiss, busy }: Props) {
       <button
         onClick={onBackUp}
         disabled={busy}
-        className="shrink-0 rounded-full bg-fabpink px-3 py-1.5 text-xs font-bold text-onaccent shadow-sm active:scale-95 transition-all disabled:opacity-40"
+        className="shrink-0 rounded-[10px] bg-fabpink px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
       >
         {busy ? 'Backing up...' : 'Back up now'}
       </button>
       <button
         onClick={onDismiss}
-        className="shrink-0 rounded-full p-1 text-muted hover:bg-surfacehover hover:text-ink transition-colors"
+        className="shrink-0 rounded-[10px] p-1 text-muted hover:bg-surfacehover hover:text-ink transition-colors"
         aria-label="Dismiss"
       >
         <X size={15} strokeWidth={2} />

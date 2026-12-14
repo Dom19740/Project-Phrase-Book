@@ -23,7 +23,7 @@ export function WhatsNewModal({ entry, onClose }: Props) {
           </div>
           <button
             onClick={onClose}
-            className="shrink-0 rounded-full p-1.5 text-muted hover:bg-surfacehover hover:text-ink transition-colors"
+            className="shrink-0 rounded-[10px] p-1.5 text-muted hover:bg-surfacehover hover:text-ink transition-colors"
             aria-label="Dismiss"
           >
             <X size={18} strokeWidth={2} />
@@ -33,7 +33,7 @@ export function WhatsNewModal({ entry, onClose }: Props) {
         <div className="mt-4 flex flex-col gap-2.5 rounded-2xl border border-hairline bg-appbg p-3.5">
           {entry.items.map((item) => (
             <p key={item} className="flex items-start gap-2.5 text-sm text-ink">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-fabpink/15 text-fabpink">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[10px] bg-fabpink/15 text-fabpink">
                 <Sparkles size={13} strokeWidth={2} />
               </span>
               {item}
@@ -42,7 +42,7 @@ export function WhatsNewModal({ entry, onClose }: Props) {
         </div>
 
         <div className="mt-5 flex justify-end">
-          <Button onClick={onClose} className="px-5 py-2 text-sm">
+          <Button onClick={onClose} className="px-5 py-3 text-sm">
             Got it
           </Button>
         </div>

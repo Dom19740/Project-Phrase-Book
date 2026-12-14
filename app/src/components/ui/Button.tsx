@@ -16,15 +16,15 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 }
 
 const SHAPE_CLASSES: Record<ButtonShape, string> = {
-  pill: 'rounded-full',
+  pill: 'rounded-[14px]',
   square: 'rounded-[20px]',
 }
 
 /**
- * Shared pill button: press springs the scale down and back, instead of the plain
- * `active:scale-95` every button used to hand-roll. Deliberately does not animate borderRadius -
- * Framer Motion takes over any style property it's given a target for, which fights the
- * `rounded-full`/`rounded-[20px]` class and can leave the button looking like the wrong shape.
+ * Shared button: press springs the scale down and back, instead of the plain `active:scale-95`
+ * every button used to hand-roll. Deliberately does not animate borderRadius - Framer Motion takes
+ * over any style property it's given a target for, which fights the `rounded-2xl`/`rounded-[20px]`
+ * class and can leave the button looking like the wrong shape.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = 'filled', shape = 'pill', className = '', children, ...props },
@@ -37,7 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type="button"
       whileTap={{ scale: 0.95 }}
       transition={motionSafeSpring(spatialFast, reducedMotion)}
-      className={`${SHAPE_CLASSES[shape]} font-semibold transition-colors ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`${SHAPE_CLASSES[shape]} font-semibold uppercase tracking-wide transition-colors ${VARIANT_CLASSES[variant]} ${className}`}
       {...props}
     >
       {children}

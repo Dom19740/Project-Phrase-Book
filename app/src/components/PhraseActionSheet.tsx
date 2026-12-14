@@ -93,15 +93,17 @@ export function PhraseActionSheet({
                   >
                     <span
                       aria-hidden="true"
-                      className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                    />
+                      className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                    >
+                      {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                    </span>
                     <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>
                     {lang.name}
                   </button>
                 )
               })}
             </div>
-            <Button onClick={applyCopy} disabled={copying || copyTargetIds.size === 0} className="w-full px-4 py-2.5 text-sm font-medium">
+            <Button onClick={applyCopy} disabled={copying || copyTargetIds.size === 0} className="w-full px-4 py-3 text-sm font-medium">
               {copying ? 'Copying...' : 'Copy'}
             </Button>
           </>
@@ -122,11 +124,11 @@ export function PhraseActionSheet({
           <button
             onClick={() => handleDelete('language')}
             disabled={deleting}
-            className="rounded-full border border-fabpink px-4 py-2 text-sm font-medium text-fabpink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+            className="rounded-[14px] border border-fabpink px-4 py-2 text-sm font-bold uppercase tracking-wide text-fabpink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
           >
             Delete from this language only
           </button>
-          <Button onClick={() => handleDelete('all')} disabled={deleting} className="px-4 py-2 text-sm font-medium">
+          <Button onClick={() => handleDelete('all')} disabled={deleting} className="px-4 py-3 text-sm font-medium">
             Delete from all languages
           </Button>
         </div>
@@ -136,6 +138,10 @@ export function PhraseActionSheet({
 
   return (
     <Sheet onClose={onClose}>
+      <div className="mb-3 flex flex-col gap-0.5 px-1">
+        <span className="text-lg font-bold leading-tight text-ink">{phrase.text || phrase.english}</span>
+        {phrase.text && <span className="text-sm text-muted">{phrase.english}</span>}
+      </div>
       <div className="flex flex-col gap-1.5">
         <button
           type="button"

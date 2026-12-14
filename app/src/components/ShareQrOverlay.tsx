@@ -29,7 +29,7 @@ export function ShareQrOverlay({ url, onClose }: Props) {
       <button
         type="button"
         onClick={onClose}
-        className="absolute top-4 right-4 rounded-full p-2 text-black/60 hover:bg-black/5 active:scale-95 transition-all"
+        className="absolute top-4 right-4 rounded-[10px] p-2 text-black/60 hover:bg-black/5 active:scale-95 transition-all"
         aria-label="Close"
       >
         <X size={24} strokeWidth={2.5} />

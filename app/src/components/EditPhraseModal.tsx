@@ -135,14 +135,14 @@ export function EditPhraseModal({
               <button
                 onClick={() => handleDelete('language')}
                 disabled={deleting}
-                className="rounded-full border border-fabpink px-4 py-2 text-sm font-medium text-fabpink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                className="rounded-[14px] border border-fabpink px-4 py-2 text-sm font-bold uppercase tracking-wide text-fabpink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
               >
                 Delete from {languageName} only
               </button>
-              <Button onClick={() => handleDelete('all')} disabled={deleting} className="px-4 py-2 text-sm font-medium">
+              <Button onClick={() => handleDelete('all')} disabled={deleting} className="px-4 py-3 text-sm font-medium">
                 Delete from all languages
               </Button>
-              <Button variant="outline" onClick={() => setConfirmingDelete(false)} disabled={deleting} className="px-4 py-2 text-sm font-medium">
+              <Button variant="outline" onClick={() => setConfirmingDelete(false)} disabled={deleting} className="px-4 py-3 text-sm font-medium">
                 Cancel
               </Button>
             </div>
@@ -157,7 +157,7 @@ export function EditPhraseModal({
                 autoFocus
                 value={english}
                 onChange={(e) => setEnglish(e.target.value)}
-                className={`w-full rounded-[14px] pl-3 py-2 ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
+                className={`w-full rounded-[14px] pl-3 py-3 text-base ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
                 placeholder={speech.activeId === 'english' ? 'Listening…' : undefined}
               />
               {speech.supported && (
@@ -166,7 +166,7 @@ export function EditPhraseModal({
                   onClick={() => (speech.activeId === 'english' ? speech.stop() : speech.start('english', 'en-US', setEnglish))}
                   aria-label={speech.activeId === 'english' ? 'Stop recording' : 'Record English phrase'}
                   title={speech.activeId === 'english' ? 'Stop recording' : 'Record'}
-                  className={`absolute right-9 top-1/2 -translate-y-1/2 rounded-full p-1.5 transition-all active:scale-90 ${
+                  className={`absolute right-9 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 transition-all active:scale-90 ${
                     speech.activeId === 'english' ? 'text-red-500 animate-pulse' : 'text-muted hover:bg-surfacehover'
                   }`}
                 >
@@ -179,7 +179,7 @@ export function EditPhraseModal({
                 disabled={!english}
                 aria-label="Copy English phrase"
                 title="Copy"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-muted hover:bg-surfacehover active:scale-90 disabled:opacity-25 transition-all"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:scale-90 disabled:opacity-25 transition-all"
               >
                 {copiedField === 'english' ? <Check size={16} strokeWidth={2.5} className="text-fabpink" /> : <Copy size={16} strokeWidth={2} />}
               </button>
@@ -191,7 +191,7 @@ export function EditPhraseModal({
                 type="button"
                 onClick={handleRetranslate}
                 disabled={!english.trim() || loadingAlternatives}
-                className="flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-fabpink disabled:opacity-40"
+                className="flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-medium text-fabpink disabled:opacity-40"
                 title="Get alternative translations"
               >
                 <RefreshCw size={12} strokeWidth={2.5} className={loadingAlternatives ? 'animate-spin' : ''} />
@@ -202,7 +202,7 @@ export function EditPhraseModal({
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                className={`w-full rounded-[14px] pl-3 py-2 ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
+                className={`w-full rounded-[14px] pl-3 py-3 text-base ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
                 placeholder={speech.activeId === 'text' ? 'Listening…' : 'Leave blank if not translated yet'}
               />
               {speech.supported && (
@@ -211,7 +211,7 @@ export function EditPhraseModal({
                   onClick={() => (speech.activeId === 'text' ? speech.stop() : speech.start('text', getSpeechLocale(languageCode), setText))}
                   aria-label={speech.activeId === 'text' ? 'Stop recording' : `Record ${languageName} translation`}
                   title={speech.activeId === 'text' ? 'Stop recording' : 'Record'}
-                  className={`absolute right-9 top-1/2 -translate-y-1/2 rounded-full p-1.5 transition-all active:scale-90 ${
+                  className={`absolute right-9 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 transition-all active:scale-90 ${
                     speech.activeId === 'text' ? 'text-red-500 animate-pulse' : 'text-muted hover:bg-surfacehover'
                   }`}
                 >
@@ -224,7 +224,7 @@ export function EditPhraseModal({
                 disabled={!text}
                 aria-label="Copy translation"
                 title="Copy"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-muted hover:bg-surfacehover active:scale-90 disabled:opacity-25 transition-all"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:scale-90 disabled:opacity-25 transition-all"
               >
                 {copiedField === 'text' ? <Check size={16} strokeWidth={2.5} className="text-fabpink" /> : <Copy size={16} strokeWidth={2} />}
               </button>
@@ -236,7 +236,7 @@ export function EditPhraseModal({
                 <input
                   value={phonetic}
                   onChange={(event) => setPhonetic(event.target.value)}
-                  className={`w-full rounded-[14px] px-3 py-2 mb-3 ${fieldClass}`}
+                  className={`w-full rounded-[14px] px-3 py-3 text-base mb-3 ${fieldClass}`}
                   placeholder="Learner-friendly romanization"
                 />
               </>
@@ -277,7 +277,7 @@ export function EditPhraseModal({
                 autoFocus
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value)}
-                className={`w-full mb-4 rounded-[14px] px-3 py-2 ${fieldClass}`}
+                className={`w-full mb-4 rounded-[14px] px-3 py-3 text-base ${fieldClass}`}
                 placeholder="New category name"
               />
             )}
@@ -303,8 +303,10 @@ export function EditPhraseModal({
                           >
                             <span
                               aria-hidden="true"
-                              className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                            />
+                              className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                            >
+                              {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+                            </span>
                             <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>
                             {lang.name}
                           </button>
@@ -312,7 +314,7 @@ export function EditPhraseModal({
                       })}
                     </div>
                     <div className="flex justify-end">
-                      <Button onClick={applyCopy} disabled={copying || copyTargetIds.size === 0} className="px-3.5 py-1.5 text-sm font-medium">
+                      <Button onClick={applyCopy} disabled={copying || copyTargetIds.size === 0} className="px-3.5 py-2.5 text-sm font-medium">
                         {copying ? 'Copying...' : 'Copy'}
                       </Button>
                     </div>
@@ -328,7 +330,7 @@ export function EditPhraseModal({
                 </Button>
                 <button
                   onClick={() => setCopyPanelOpen((v) => !v)}
-                  className={`flex items-center gap-1 rounded-full border px-3 py-2 text-sm font-medium transition-all active:scale-95 ${
+                  className={`flex items-center gap-1 rounded-[14px] border px-3 py-2 text-sm font-medium transition-all active:scale-95 ${
                     copyPanelOpen ? 'border-fabpink bg-fabpink text-onaccent' : 'border-hairline text-muted hover:bg-surfacehover'
                   }`}
                 >
@@ -337,7 +339,7 @@ export function EditPhraseModal({
                 </button>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" onClick={onClose} className="px-4 py-2 text-sm font-medium">
+                <Button variant="outline" onClick={onClose} className="px-4 py-3 text-sm font-medium">
                   Cancel
                 </Button>
                 <Button onClick={handleSubmit} disabled={!canSubmit || saving} aria-label={saving ? 'Saving' : 'Save'} title={saving ? 'Saving' : 'Save'} className="p-2.5">

@@ -40,6 +40,11 @@ interface Props {
   onCloseAddLanguage: () => void
   /** The app's overflow menu button, rendered in this row beside the collapse arrow. */
   menu: ReactNode
+  /** The accent header strip's own background/foreground - plain colors computed from the raw
+   * accent hex, independent of theme, so the strip looks identical in light and dark mode. */
+  headerBg: string
+  headerFg: string
+  headerFgMuted: string
 }
 
 export function LanguageTabs({
@@ -65,6 +70,9 @@ export function LanguageTabs({
   onOpenAddLanguage,
   onCloseAddLanguage,
   menu,
+  headerBg,
+  headerFg,
+  headerFgMuted,
 }: Props) {
   const [open, setOpen] = useState(false)
   const [confirmingRemoveId, setConfirmingRemoveId] = useState<number | null>(null)
@@ -76,19 +84,20 @@ export function LanguageTabs({
 
   return (
     <div className="flex shrink-0 flex-col">
-      <div className="flex items-center gap-1.5 px-4 py-2">
+      <div className="flex items-center gap-1.5 px-4 py-3 rounded-b-3xl" style={{ backgroundColor: headerBg }}>
       <div className="relative flex flex-1 min-w-0 items-center gap-1.5">
         <div className="relative flex-1 min-w-0">
           <button
             onClick={() => (languages.length === 0 ? onOpenAddLanguage() : setOpen((v) => !v))}
             aria-expanded={open}
             aria-controls="language-selection-panel"
-            className="h-8 w-full flex items-center justify-between gap-1.5 rounded-full border-2 border-fabpink px-3 text-sm font-semibold active:scale-[0.98] transition-all"
+            className="h-11 w-full flex items-center justify-between gap-1.5 rounded-xl bg-ctlbg px-3 text-base font-bold active:scale-[0.98] transition-all"
+            style={{ color: headerFg }}
           >
             {languages.length === 0 ? (
               <>
-                <Plus size={16} strokeWidth={2.5} className="shrink-0 text-fabpink" />
-                <span className="flex-1 text-left truncate text-fabpink">Add a language</span>
+                <Plus size={16} strokeWidth={2.5} className="shrink-0" />
+                <span className="flex-1 text-left truncate">Add a language</span>
               </>
             ) : (
               <>
@@ -98,11 +107,11 @@ export function LanguageTabs({
                     leave the name for the dropdown list below. Otherwise there's space to spare,
                     so show the name too. */}
                 {!phoneticsEnabled && !needsRetranslate && (
-                  <span className="flex-1 min-w-0 text-left truncate text-ink">{activeLanguage?.name ?? 'Select a language'}</span>
+                  <span className="flex-1 min-w-0 text-left truncate">{activeLanguage?.name ?? 'Select a language'}</span>
                 )}
               </>
             )}
-            <ChevronDown size={16} strokeWidth={2.5} className="shrink-0 text-fabpink" />
+            <ChevronDown size={18} strokeWidth={2.5} className="shrink-0" />
           </button>
         </div>
 
@@ -111,10 +120,11 @@ export function LanguageTabs({
             type="button"
             onClick={onToggleShowPhonetics}
             aria-pressed={showPhonetics}
-            className="flex h-8 w-28 shrink-0 items-center justify-center gap-1 rounded-full border-2 border-fabpink bg-transparent px-1.5 text-[11px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="flex h-11 w-28 shrink-0 items-center justify-center gap-1 rounded-xl bg-ctlbg px-1.5 text-[11px] font-bold uppercase tracking-wider active:scale-95 transition-all"
+            style={{ color: headerFg }}
             title={showPhonetics ? 'Show native script' : 'Show phonetic translation'}
           >
-            <Languages size={13} strokeWidth={2} className="shrink-0" />
+            <Languages size={16} strokeWidth={2} className="shrink-0" />
             {showPhonetics ? 'Phonetic' : 'Native'}
           </button>
         )}
@@ -123,10 +133,11 @@ export function LanguageTabs({
           <button
             type="button"
             onClick={onRetranslate}
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-ctlbg px-2.5 text-[11px] font-bold uppercase tracking-wider active:scale-95 transition-all"
+            style={{ color: headerFg }}
             title="Some phrases didn't translate - retry"
           >
-            <RefreshCw size={13} strokeWidth={2} className="shrink-0" />
+            <RefreshCw size={16} strokeWidth={2} className="shrink-0" />
             Retry translation
           </button>
         )}
@@ -135,20 +146,20 @@ export function LanguageTabs({
             reflow when the overlay below expands/collapses - it stays absolutely positioned
             the whole time instead of switching in and out of flow, which used to make a
             mid-transition frame overlap the menu button next to it. */}
-        <div className="h-8 w-9 shrink-0" aria-hidden="true" />
+        <div className="h-11 w-11 shrink-0" aria-hidden="true" />
 
         <div
-          className={`absolute inset-y-0 right-0 z-10 flex h-8 items-center overflow-hidden rounded-full border-2 bg-surface transition-[width,border-color,box-shadow] duration-300 ease-out ${
-            searchExpanded ? 'w-full border-fabpink' : 'w-9 border-hairline'
+          className={`absolute inset-y-0 right-0 z-10 flex h-11 items-center overflow-hidden rounded-xl transition-[width,background-color] duration-300 ease-out ${
+            searchExpanded ? 'w-full bg-surface' : 'w-11 bg-ctlbg'
           }`}
         >
           <button
             type="button"
             onClick={() => searchInputRef.current?.focus()}
-            className="absolute inset-y-0 left-0 z-20 flex w-9 shrink-0 items-center justify-center"
+            className="absolute inset-y-0 left-0 z-20 flex w-11 shrink-0 items-center justify-center"
             aria-label="Search"
           >
-            <Search size={16} strokeWidth={2} className={searchExpanded ? 'text-fabpink' : 'text-muted'} />
+            <Search size={18} strokeWidth={2} className={searchExpanded ? 'text-fabpink' : ''} style={searchExpanded ? undefined : { color: headerFg }} />
           </button>
           <input
             ref={searchInputRef}
@@ -161,7 +172,7 @@ export function LanguageTabs({
             }}
             onBlur={() => setSearchFocused(false)}
             placeholder="Search"
-            className={`h-full w-full bg-transparent pl-9 pr-8 text-sm placeholder:text-muted outline-none transition-opacity duration-150 ${
+            className={`h-full w-full bg-transparent pl-11 pr-8 text-base text-ink placeholder:text-muted outline-none transition-opacity duration-150 ${
               searchExpanded ? 'opacity-100' : 'pointer-events-none opacity-0'
             }`}
           />
@@ -172,10 +183,10 @@ export function LanguageTabs({
                 onSearchChange('')
                 searchInputRef.current?.focus()
               }}
-              className="absolute right-1.5 top-1/2 z-20 -translate-y-1/2 rounded-full p-1 text-muted hover:text-ink transition-colors"
+              className="absolute right-1.5 top-1/2 z-20 -translate-y-1/2 rounded-[10px] p-1 text-muted hover:text-ink transition-colors"
               aria-label="Clear search"
             >
-              <X size={14} strokeWidth={2} />
+              <X size={16} strokeWidth={2} />
             </button>
           )}
         </div>
@@ -189,10 +200,11 @@ export function LanguageTabs({
         aria-expanded={chromeVisible}
         aria-label={chromeVisible ? 'Hide sort and view bar' : 'Show sort and view bar'}
         title={chromeVisible ? 'Hide sort and view bar' : 'Show sort and view bar'}
-        className="shrink-0 rounded-full p-1.5 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
+        className="shrink-0 rounded-xl p-2.5 hover:bg-ctlbg active:scale-90 transition-all"
+        style={{ color: headerFgMuted }}
       >
         <ChevronDown
-          size={18}
+          size={20}
           strokeWidth={2.5}
           className={`transition-transform duration-200 ${chromeVisible ? '' : '-rotate-90'}`}
         />
@@ -230,11 +242,11 @@ export function LanguageTabs({
                             onRemoveLanguage(lang.id)
                             setConfirmingRemoveId(null)
                           }}
-                          className="rounded-full px-2.5 py-1 text-xs font-medium bg-fabpink text-onaccent active:scale-95 transition-transform"
+                          className="rounded-[8px] px-2.5 py-1 text-xs font-bold uppercase tracking-wide bg-fabpink text-onaccent active:scale-95 transition-transform"
                         >
                           Delete
                         </button>
-                        <button onClick={() => setConfirmingRemoveId(null)} className="rounded-full px-2.5 py-1 text-xs font-medium text-muted">
+                        <button onClick={() => setConfirmingRemoveId(null)} className="rounded-[8px] px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-muted">
                           Cancel
                         </button>
                       </div>
@@ -248,26 +260,29 @@ export function LanguageTabs({
                             onSelect(lang.id)
                             setOpen(false)
                           }}
-                          className="flex flex-1 items-center rounded-lg py-2 pr-2 text-sm text-left text-ink"
+                          className="flex flex-1 min-w-0 flex-col items-start justify-center rounded-lg py-1 pr-2 text-left"
                         >
-                          {lang.name}
+                          <span className="truncate text-sm font-semibold text-ink">{lang.name}</span>
+                          <span className="text-xs text-muted">
+                            {lang.phraseCount} phrase{lang.phraseCount === 1 ? '' : 's'}
+                          </span>
                         </button>
                         <button
                           onClick={() => onSetLanguagePhonetics(lang.id, !lang.phoneticsEnabled)}
-                          className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors ${
-                            lang.phoneticsEnabled ? 'border-fabpink text-fabpink' : 'border-hairline text-muted hover:bg-surfacehover'
+                          className={`flex h-7 shrink-0 items-center justify-center rounded-[8px] px-3 text-[11px] font-bold uppercase tracking-wide transition-colors ${
+                            lang.phoneticsEnabled ? 'bg-acctint text-accink' : 'bg-surfacehover text-muted hover:text-ink'
                           }`}
-                          aria-label={lang.phoneticsEnabled ? `Disable phonetics for ${lang.name}` : `Add phonetics for ${lang.name}`}
-                          title={lang.phoneticsEnabled ? 'Disable phonetics' : 'Add phonetics'}
+                          aria-label={lang.phoneticsEnabled ? `Disable phonetics for ${lang.name}` : `Enable phonetics for ${lang.name}`}
+                          title={lang.phoneticsEnabled ? 'Disable phonetics' : 'Enable phonetics'}
                         >
-                          {lang.phoneticsEnabled ? 'Phonetics On' : 'Add Phonetics'}
+                          {lang.phoneticsEnabled ? 'Phonetics On' : 'Phonetics'}
                         </button>
                         <button
                           onClick={() => setConfirmingRemoveId(lang.id)}
-                          className="shrink-0 rounded-full border border-hairline p-2 text-muted hover:bg-surfacehover transition-colors"
+                          className="shrink-0 rounded-[10px] bg-surfacehover p-2 text-muted hover:text-ink transition-colors"
                           aria-label={`Delete ${lang.name}`}
                         >
-                          <Trash2 size={14} strokeWidth={2} />
+                          <Trash2 size={16} strokeWidth={2} />
                         </button>
                       </>
                     )}
@@ -279,7 +294,7 @@ export function LanguageTabs({
                   setOpen(false)
                   onOpenAddLanguage()
                 }}
-                className="mt-1 flex w-full items-center gap-1.5 rounded-lg border-t border-hairline px-2 pt-2 pb-1 text-sm font-semibold text-fabpink hover:bg-surfacehover transition-colors"
+                className="mt-2 flex h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-acctint text-sm font-bold uppercase tracking-wide text-accink active:scale-[0.98] transition-all"
               >
                 <Plus size={15} strokeWidth={2.5} />
                 Add language

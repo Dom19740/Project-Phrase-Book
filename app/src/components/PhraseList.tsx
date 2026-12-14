@@ -23,6 +23,7 @@ import { CategoryFilterPopout } from './CategoryFilterPopout'
 import { DragReorderList } from './DragReorderList'
 import { ManageCategoriesPanel } from './ManageCategoriesPanel'
 import { PhraseRow } from './PhraseRow'
+import { Switch } from './ui/Switch'
 
 interface Props {
   phrases: PhraseListItem[]
@@ -79,7 +80,7 @@ type TriggerPillState = 'idle' | 'toggleOn' | 'panelOpen'
 
 function triggerPillClass(state: TriggerPillState): string {
   const base =
-    'flex h-12 flex-1 items-center justify-start gap-1.5 whitespace-nowrap rounded-[14px] border-2 px-3 text-[11px] font-bold uppercase tracking-wider active:scale-95 transition'
+    'flex h-12 flex-1 items-center justify-start gap-1.5 whitespace-nowrap rounded-[14px] border-2 px-3 text-sm font-bold uppercase tracking-wider active:scale-95 transition'
   if (state === 'panelOpen') return `${base} border-fabpink bg-fabpink text-onaccent`
   if (state === 'toggleOn') return `${base} border-fabpink bg-acctint text-accink`
   return `${base} border-hairline bg-surface text-ink`
@@ -91,9 +92,9 @@ function SortIcon({ mode }: { mode: SortMode }) {
       {mode.startsWith('english') ? (
         <span className="text-xs font-semibold leading-none">EN</span>
       ) : mode.startsWith('date') ? (
-        <Clock size={14} strokeWidth={2} />
-      ) : mode === 'custom' ? (
-        <GripVertical size={14} strokeWidth={2} />
+        <Clock size={16} strokeWidth={2} />
+) : mode === 'custom' ? (
+        <GripVertical size={16} strokeWidth={2} />
       ) : (
         <span className="text-sm font-semibold leading-none" aria-hidden="true">文</span>
       )}
@@ -104,7 +105,7 @@ function SortIcon({ mode }: { mode: SortMode }) {
 function SortDirectionIcon({ mode }: { mode: SortMode }) {
   if (mode === 'custom') return null
   const asc = mode.endsWith('asc')
-  return <span className={SORT_ICON_BOX}>{asc ? <ArrowUp size={14} strokeWidth={2} /> : <ArrowDown size={14} strokeWidth={2} />}</span>
+  return <span className={SORT_ICON_BOX}>{asc ? <ArrowUp size={16} strokeWidth={2} /> : <ArrowDown size={16} strokeWidth={2} />}</span>
 }
 
 type SortField = 'english' | 'translation' | 'date'
@@ -179,13 +180,13 @@ const EMPTY_FILTER_MESSAGE: Record<LearnedFilter, { title: string; subtitle: str
 function LearnedFilterIcon({ filter }: { filter: LearnedFilter }) {
   switch (filter) {
     case 'unlearned':
-      return <GraduationCap size={13} strokeWidth={2} />
+      return <GraduationCap size={16} strokeWidth={2} />
     case 'learned':
-      return <Check size={13} strokeWidth={2} />
+      return <Check size={16} strokeWidth={2} />
     case 'favorites':
-      return <Star size={13} strokeWidth={2} />
+      return <Star size={16} strokeWidth={2} />
     case 'all':
-      return <Eye size={13} strokeWidth={2} />
+      return <Eye size={16} strokeWidth={2} />
   }
 }
 
@@ -444,10 +445,12 @@ export function PhraseList({
       >
         <span
           aria-hidden="true"
-          className={`size-4 shrink-0 rounded-full border-2 border-fabpink transition-colors ${
+          className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${
             state === 'all' ? 'bg-fabpink' : state === 'some' ? 'bg-fabpink/40' : ''
           }`}
-        />
+        >
+          {state === 'all' && <Check size={12} strokeWidth={3} className="text-onaccent" />}
+        </span>
       </span>
     )
   }
@@ -569,7 +572,7 @@ export function PhraseList({
           <button
             type="button"
             onClick={() => void onGeneratePhonetics()}
-            className="self-start shrink-0 rounded-full border-2 border-fabpink bg-transparent px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
+            className="self-start shrink-0 rounded-xl border-2 border-fabpink bg-transparent px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-fabpink active:scale-95 transition-all"
           >
             {phoneticsError ? 'Retry phonetics' : 'Generate phonetics'}
           </button>
@@ -591,7 +594,7 @@ export function PhraseList({
               aria-expanded={activePanel === 'sort'}
               className={triggerPillClass(activePanel === 'sort' ? 'panelOpen' : 'idle')}
             >
-              {activePanel === 'sort' ? <X size={14} strokeWidth={2} /> : <ListFilter size={14} strokeWidth={2} />}
+              {activePanel === 'sort' ? <X size={16} strokeWidth={2} /> : <ListFilter size={16} strokeWidth={2} />}
               {activePanel === 'sort' ? 'Close' : 'Sort'}
             </button>
           </div>
@@ -606,10 +609,10 @@ export function PhraseList({
               aria-expanded={activePanel === 'categories'}
               className={`relative ${triggerPillClass(activePanel === 'categories' ? 'panelOpen' : 'idle')}`}
             >
-              {activePanel === 'categories' ? <X size={14} strokeWidth={2} /> : <Tag size={14} strokeWidth={2} />}
+              {activePanel === 'categories' ? <X size={16} strokeWidth={2} /> : <Tag size={16} strokeWidth={2} />}
               {activePanel === 'categories' ? 'Close' : 'Category'}
               {activePanel !== 'categories' && hiddenCategories.size > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-fabpink" aria-hidden="true" />
+                <span className="absolute -right-0.5 -top-0.5 size-2 rounded-[2px] bg-fabpink" aria-hidden="true" />
               )}
             </button>
 
@@ -626,7 +629,7 @@ export function PhraseList({
               }}
               className={triggerPillClass(selectionMode ? 'panelOpen' : 'idle')}
             >
-              {selectionMode ? <X size={14} strokeWidth={2} /> : <ListChecks size={14} strokeWidth={2} />}
+              {selectionMode ? <X size={16} strokeWidth={2} /> : <ListChecks size={16} strokeWidth={2} />}
               {selectionMode ? 'Close' : 'Bulk'}
             </button>
           </div>
@@ -654,7 +657,7 @@ export function PhraseList({
                               type="button"
                               onClick={() => toggleSortField(field)}
                               aria-pressed={active}
-                              className={`flex items-center gap-0.5 rounded-full border-2 border-fabpink px-2 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
+                              className={`flex items-center gap-0.5 rounded-xl border-2 border-fabpink px-2 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
                                 active ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink'
                               }`}
                             >
@@ -675,7 +678,7 @@ export function PhraseList({
                               type="button"
                               onClick={() => setSortMode(option.value)}
                               aria-pressed={selected}
-                              className={`flex shrink-0 items-center gap-1.5 rounded-full border-2 border-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
+                              className={`flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
                                 selected ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink'
                               }`}
                             >
@@ -685,33 +688,17 @@ export function PhraseList({
                           )
                         })}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <button
-                          type="button"
-                          role="checkbox"
-                          aria-checked={removeFavoriteOnLearn}
-                          onClick={() => onToggleRemoveFavoriteOnLearn(!removeFavoriteOnLearn)}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg py-1.5 text-left text-sm text-ink transition-colors hover:bg-surfacehover"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${removeFavoriteOnLearn ? 'bg-fabpink' : ''}`}
-                          />
-                          <span>Remove learned from favorites</span>
-                        </button>
-                        <button
-                          type="button"
-                          role="checkbox"
-                          aria-checked={favoritesOnTopOn}
-                          onClick={() => setFavoritesOnTopOn(!favoritesOnTopOn)}
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg py-1.5 text-left text-sm text-ink transition-colors hover:bg-surfacehover"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`size-3.5 shrink-0 rounded-full border-2 border-fabpink transition-colors ${favoritesOnTopOn ? 'bg-fabpink' : ''}`}
-                          />
-                          <span>Favorites at top</span>
-                        </button>
+                      <div className="flex flex-col gap-1">
+                        <Switch
+                          checked={favoritesOnTopOn}
+                          onChange={() => setFavoritesOnTopOn(!favoritesOnTopOn)}
+                          label="Favorites at top"
+                        />
+                        <Switch
+                          checked={removeFavoriteOnLearn}
+                          onChange={() => onToggleRemoveFavoriteOnLearn(!removeFavoriteOnLearn)}
+                          label="Remove learned from favorites"
+                        />
                       </div>
                     </div>
                   </div>

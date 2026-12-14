@@ -52,8 +52,8 @@ export function PopoutSelect<T extends string | number>({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`flex w-full items-center gap-1.5 rounded-full active:scale-[0.98] transition-all ${
-          dense ? 'px-2.5 py-1.5 text-xs font-medium' : 'px-3.5 py-2 text-sm'
+        className={`flex w-full items-center gap-1.5 active:scale-[0.98] transition-all ${
+          dense ? 'rounded-[8px] px-2.5 py-1.5 text-xs font-medium' : 'rounded-xl px-3.5 py-2 text-sm'
         } ${
           accent
             ? 'border-2 border-fabpink bg-transparent text-fabpink'
@@ -62,7 +62,7 @@ export function PopoutSelect<T extends string | number>({
       >
         {icon}
         <span className="flex-1 min-w-0 flex items-center gap-1 text-left truncate">{activeTrigger}</span>
-        <ChevronDown size={14} strokeWidth={2} className={`shrink-0 ${accent ? 'text-fabpink' : 'text-ink'}`} />
+        <ChevronDown size={16} strokeWidth={2} className={`shrink-0 ${accent ? 'text-fabpink' : 'text-ink'}`} />
       </button>
 
       {open && (
@@ -71,7 +71,7 @@ export function PopoutSelect<T extends string | number>({
           <div
             className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} ${
               dropDirection === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'
-            } z-50 ${panelWidthClassName} max-h-64 overflow-y-auto rounded-2xl border-[1.5px] border-hairline bg-surface p-1.5 shadow-2xl ${
+            } z-50 ${panelWidthClassName} max-h-64 overflow-y-auto rounded-2xl border-[1.5px] border-hairline bg-surface p-1.5 shadow-[var(--shadow-menu)] ${
               dropDirection === 'up' ? 'animate-menu-open-up' : 'animate-menu-open'
             }`}
           >

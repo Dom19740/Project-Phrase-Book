@@ -3,13 +3,18 @@ import type { Category, Language, PhraseListItem } from './types'
 
 export async function getLanguages(): Promise<Language[]> {
   const db = await getDb()
-  const res = await db.query('SELECT id, name, code, sort_order, phonetics_enabled FROM languages ORDER BY sort_order, id;')
+  const res = await db.query(
+    `SELECT languages.id, languages.name, languages.code, languages.sort_order, languages.phonetics_enabled,
+       (SELECT COUNT(*) FROM translations WHERE translations.language_id = languages.id) AS phrase_count
+     FROM languages ORDER BY sort_order, id;`,
+  )
   return (res.values ?? []).map((r) => ({
     id: r.id,
     name: r.name,
     code: r.code,
     sortOrder: r.sort_order,
     phoneticsEnabled: !!r.phonetics_enabled,
+    phraseCount: r.phrase_count ?? 0,
   }))
 }
 
@@ -54,7 +59,7 @@ export async function addLanguage(
   if (sets.length > 0) await db.executeSet(sets)
 
   await persist()
-  return { id: languageId, name, code, sortOrder, phoneticsEnabled }
+  return { id: languageId, name, code, sortOrder, phoneticsEnabled, phraseCount: sets.length }
 }
 
 export async function setLanguagePhoneticsEnabled(languageId: number, enabled: boolean): Promise<void> {

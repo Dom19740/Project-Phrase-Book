@@ -14,6 +14,11 @@ type FlashFilterFlag = 'unlearned' | 'learned' | 'favorites'
 type GuessDirection = 'english' | 'translation'
 
 interface Props {
+  /** The accent header strip's own background/foreground - plain colors computed from the raw
+   * accent hex, independent of theme, so the strip matches LanguageTabs' header exactly. */
+  headerBg: string
+  headerFg: string
+  headerFgMuted: string
   languages: Language[]
   categories: Category[]
   activeLanguageId: number | null
@@ -61,6 +66,9 @@ function cardFaceClass(isTranslation: boolean): string {
 }
 
 export function FlashCardsModal({
+  headerBg,
+  headerFg,
+  headerFgMuted,
   languages,
   categories,
   activeLanguageId,
@@ -277,31 +285,33 @@ export function FlashCardsModal({
       className="animate-modal-backdrop fixed inset-0 z-50 flex flex-col bg-appbg text-ink"
       style={{ paddingTop: 'var(--safe-area-inset-top, 0px)', paddingBottom: 'var(--safe-area-inset-bottom, 0px)' }}
     >
-      <header className="flex flex-col gap-3 px-4 py-3 shrink-0 bg-fabpink text-onaccent rounded-b-3xl">
+      <header className="flex flex-col gap-3 px-4 py-3 shrink-0 rounded-b-3xl" style={{ backgroundColor: headerBg, color: headerFg }}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             {step === 'session' ? (
               <button
                 onClick={() => setStep('setup')}
-                className="rounded-full p-1.5 -ml-1.5 text-onaccent/80 hover:bg-ctlbg hover:text-onaccent active:scale-90 transition-all"
+                className="rounded-[10px] p-1.5 -ml-1.5 hover:bg-ctlbg active:scale-90 transition-all"
+                style={{ color: headerFgMuted }}
                 aria-label="Back to settings"
               >
                 <ChevronLeft size={20} strokeWidth={2} />
               </button>
             ) : (
-              <Layers size={20} strokeWidth={2} className="text-onaccent" />
+              <Layers size={20} strokeWidth={2} />
             )}
             <h1 className="text-lg font-bold tracking-tight">Flash Cards</h1>
           </div>
           <div className="flex items-center gap-3">
             {step === 'session' && (
-              <span className="text-sm font-medium text-onaccent/80">
+              <span className="text-sm font-medium" style={{ color: headerFgMuted }}>
                 {index + 1} / {deck.length}
               </span>
             )}
             <button
               onClick={onClose}
-              className="rounded-full p-2 text-onaccent/80 hover:bg-ctlbg hover:text-onaccent active:scale-90 transition-all"
+              className="rounded-[10px] p-2 hover:bg-ctlbg active:scale-90 transition-all"
+              style={{ color: headerFgMuted }}
               aria-label="Close flash cards"
             >
               <X size={20} strokeWidth={2} />
@@ -311,8 +321,8 @@ export function FlashCardsModal({
         {step === 'session' && (
           <div className="h-2 w-full overflow-hidden rounded bg-ctlbg" aria-hidden="true">
             <div
-              className="h-full rounded bg-onaccent transition-[width] duration-300 ease-out"
-              style={{ width: deck.length > 0 ? `${((index + 1) / deck.length) * 100}%` : '0%' }}
+              className="h-full rounded transition-[width] duration-300 ease-out"
+              style={{ backgroundColor: headerFg, width: deck.length > 0 ? `${((index + 1) / deck.length) * 100}%` : '0%' }}
             />
           </div>
         )}
@@ -347,7 +357,7 @@ export function FlashCardsModal({
                         className={`flex items-center gap-1.5 ${pillClass(showPhonetics)}`}
                         title={showPhonetics ? 'Show native script' : 'Show phonetic translation'}
                       >
-                        <Languages size={13} strokeWidth={2} />
+                        <Languages size={16} strokeWidth={2} />
                         {showPhonetics ? 'Phonetics' : 'Native'}
                       </button>
                     )}
@@ -431,10 +441,10 @@ export function FlashCardsModal({
                 setDirection((d) => (d === 'english' ? 'translation' : 'english'))
                 setFlipped(false)
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs"
+              className="flex items-center gap-1.5 px-4 py-2.5 text-xs"
               title="Swap guess direction"
             >
-              <ArrowLeftRight size={13} strokeWidth={2.5} className="text-fabpink" />
+              <ArrowLeftRight size={16} strokeWidth={2.5} className="text-fabpink" />
               Guess via {promptIsTranslation ? (activeLanguage?.name ?? 'Translation') : 'English'}
             </Button>
           </div>
@@ -529,17 +539,17 @@ export function FlashCardsModal({
                 setFlipped(false)
                 setStep('session')
               }}
-              className="rounded-full bg-fabpink px-5 py-3 text-sm font-semibold text-onaccent active:scale-95 transition-all"
+              className="rounded-[14px] bg-fabpink px-5 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all"
             >
               Study again
             </button>
             <button
               onClick={() => setStep('setup')}
-              className="rounded-full border border-hairline px-5 py-3 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all"
+              className="rounded-[14px] border border-hairline px-5 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all"
             >
               Change settings
             </button>
-            <button onClick={onClose} className="rounded-full border border-hairline px-5 py-3 text-sm font-medium text-ink hover:bg-surfacehover active:scale-95 transition-all">
+            <button onClick={onClose} className="rounded-[14px] border border-hairline px-5 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all">
               Close
             </button>
           </div>

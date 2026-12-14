@@ -38,13 +38,6 @@ type Theme = 'dark' | 'light'
 const DEFAULT_ACCENT = '#EC1D8B'
 const ACCENT_COLORS = [DEFAULT_ACCENT, '#71e3ca', '#c6ff3d']
 
-// The lemon-yellow accent is nearly invisible on the light theme's white/near-white surfaces,
-// so swap it for a darker olive tone whenever light theme is active. The picker dot itself still
-// shows the original lemon yellow so the user's selection stays recognizable.
-const LIGHT_MODE_ACCENT_OVERRIDES: Record<string, string> = {
-  '#c6ff3d': '#3D8B40',
-}
-
 // Per-accent derived tokens that aren't computable from a single hex the way --color-fabpink's
 // readable-text-on logic is - deep/tint/control-bg are fixed design values per accent, and
 // accInk needs its own dark-vs-light branch since lime/teal text is unreadable on white.
@@ -57,21 +50,21 @@ const ACCENT_TOKENS: Record<
     accInkDark: '#EC1D8B',
     accInkLight: '#C0106F',
     accTint: 'rgba(236,29,139,.14)',
-    ctlBg: 'rgba(0,0,0,.18)',
+    ctlBg: 'rgba(0,0,0,.22)',
   },
   '#71e3ca': {
     accDeep: '#3BA88F',
     accInkDark: '#71e3ca',
     accInkLight: '#13766A',
     accTint: 'rgba(113,227,202,.18)',
-    ctlBg: 'rgba(255,255,255,.35)',
+    ctlBg: 'rgba(0,0,0,.14)',
   },
   '#c6ff3d': {
     accDeep: '#86B81B',
     accInkDark: '#c6ff3d',
     accInkLight: '#3D7A12',
     accTint: 'rgba(198,255,61,.22)',
-    ctlBg: 'rgba(255,255,255,.40)',
+    ctlBg: 'rgba(0,0,0,.14)',
   },
 }
 
@@ -195,7 +188,16 @@ function Shell() {
   const [search, setSearch] = useState('')
   const [onboardingSeen, setOnboardingSeen] = usePersistedState('phrasebook-onboarding-seen', false)
   const [showOnboarding, setShowOnboarding] = useState(() => !onboardingSeen)
-  const appliedAccent = theme === 'light' ? (LIGHT_MODE_ACCENT_OVERRIDES[accent] ?? accent) : accent
+  const appliedAccent = accent
+  // The header strip's own background/foreground, computed straight from the accent hex and
+  // nothing else (no theme). Applied as plain inline styles rather than a dynamically-set CSS
+  // variable + Tailwind utility class - that combination needs a fresh build/restart whenever a
+  // *new* class name is introduced, which bit us twice already; a literal `style` prop has no
+  // such dependency and is correct the instant this renders, every time.
+  const headerBg = accent
+  const headerIsDark = readableTextOn(accent) === '#000000'
+  const headerFg = headerIsDark ? '#000000' : '#ffffff'
+  const headerFgMuted = headerIsDark ? 'rgba(0,0,0,.7)' : 'rgba(255,255,255,.8)'
 
   const [installPromptOffered, setInstallPromptOffered] = usePersistedState('phrasebook-install-prompt-offered', false)
   const [showInstallPrompt, setShowInstallPrompt] = useState(false)
@@ -359,18 +361,19 @@ function Shell() {
           <div className="relative shrink-0">
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="rounded-full p-1.5 text-muted hover:bg-surfacehover hover:text-ink active:scale-90 transition-all"
+              className={`rounded-xl p-2.5 hover:bg-ctlbg active:scale-90 transition-all ${menuOpen ? 'bg-ctlbg' : ''}`}
+              style={{ color: menuOpen ? headerFg : headerFgMuted }}
               aria-label="Menu"
               aria-expanded={menuOpen}
               title="Menu"
             >
-              <MenuIcon open={menuOpen} size={18} />
+              <MenuIcon open={menuOpen} size={20} />
             </button>
 
             {menuOpen && (
               <>
                 <button className="fixed inset-0 z-40 cursor-default" onClick={() => setMenuOpen(false)} aria-label="Close menu" />
-                <div className="animate-menu-open absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-hairline bg-surface p-1.5 shadow-[var(--shadow-menu)]">
+                <div className="animate-menu-open absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-hairline bg-surface p-1.5 shadow-[var(--shadow-menu)]">
                   <div className="mb-1 flex items-center gap-2 border-b border-hairline px-2.5 pb-2 pt-1">
                     <Logo size={22} className="shrink-0 text-fabpink" />
                     <Wordmark size={14} oneLine />
@@ -437,18 +440,18 @@ function Shell() {
                         options={[
                           {
                             value: 'light',
-                            label: <Sun size={13} strokeWidth={2} />,
+                            label: <Sun size={16} strokeWidth={2} />,
                             ariaLabel: 'Light theme',
                             selectedStyle: { backgroundColor: appliedAccent, color: readableTextOn(appliedAccent) },
                           },
                           {
                             value: 'dark',
-                            label: <Moon size={13} strokeWidth={2} />,
+                            label: <Moon size={16} strokeWidth={2} />,
                             ariaLabel: 'Dark theme',
                             selectedStyle: { backgroundColor: appliedAccent, color: readableTextOn(appliedAccent) },
                           },
                         ]}
-                        className="border-none bg-transparent p-0"
+                        square
                       />
                       <div className="mx-0.5 h-4 w-px shrink-0 bg-hairline" />
                       {ACCENT_COLORS.map((color) => (
@@ -457,10 +460,12 @@ function Shell() {
                           onClick={() => setAccent(color)}
                           aria-label={`Use accent color ${color}`}
                           aria-pressed={accent === color}
-                          className={`size-4 shrink-0 rounded-full transition-transform active:scale-90 ${
-                            accent === color ? 'ring-2 ring-offset-2 ring-offset-surface ring-ink' : ''
-                          }`}
-                          style={{ backgroundColor: theme === 'light' ? (LIGHT_MODE_ACCENT_OVERRIDES[color] ?? color) : color }}
+                          className="size-[26px] shrink-0 rounded-[8px] border-2 transition-transform active:scale-90"
+                          style={
+                            accent === color
+                              ? { backgroundColor: color, borderColor: color }
+                              : { backgroundColor: 'transparent', borderColor: color }
+                          }
                         />
                       ))}
                     </div>
@@ -471,18 +476,18 @@ function Shell() {
                       href="https://travelchatter.dpbcreative.com/privacy.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-muted hover:bg-surfacehover transition-colors"
                     >
-                      <Shield size={16} strokeWidth={2} className="text-fabpink" />
+                      <Shield size={16} strokeWidth={2} className="text-muted" />
                       Privacy Policy
                     </a>
                     <a
                       href="https://travelchatter.dpbcreative.com/terms.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-muted hover:bg-surfacehover transition-colors"
                     >
-                      <FileText size={16} strokeWidth={2} className="text-fabpink" />
+                      <FileText size={16} strokeWidth={2} className="text-muted" />
                       Terms & Conditions
                     </a>
                   </div>
@@ -491,6 +496,9 @@ function Shell() {
             )}
           </div>
         }
+        headerBg={headerBg}
+        headerFg={headerFg}
+        headerFgMuted={headerFgMuted}
         languages={languages}
         activeLanguageId={activeLanguageId}
         onSelect={setActiveLanguageId}
@@ -748,6 +756,9 @@ function Shell() {
 
       {showFlashCards && (
         <FlashCardsModal
+          headerBg={headerBg}
+          headerFg={headerFg}
+          headerFgMuted={headerFgMuted}
           languages={languages}
           categories={categories}
           activeLanguageId={activeLanguageId}
