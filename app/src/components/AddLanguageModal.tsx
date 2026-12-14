@@ -253,7 +253,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                     role="checkbox"
                     aria-checked={checked}
                     onClick={() => toggleShareRow(i)}
-                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+                    className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
                   >
                     <span
                       aria-hidden="true"
@@ -367,7 +367,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                       role="checkbox"
                       aria-checked={checked}
                       onClick={() => toggleStarterIncluded(p.english)}
-                      className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+                      className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
                     >
                       <span
                         aria-hidden="true"
@@ -393,7 +393,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                           role="checkbox"
                           aria-checked={checked}
                           onClick={() => toggleIncluded(p.phraseConceptId)}
-                          className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+                          className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
                         >
                           <span
                             aria-hidden="true"
@@ -442,13 +442,14 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                 placeholder="Or paste a share code"
                 className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
               />
-              <button
+              <Button
+                variant="outline"
                 onClick={handleImportShareCode}
                 disabled={importingShareCode || !shareCodeInput.trim()}
-                className="shrink-0 rounded-[10px] border border-hairline text-ink px-4 py-3 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
+                className="shrink-0 px-4 py-3 text-sm"
               >
                 {importingShareCode ? 'Importing...' : 'Import'}
-              </button>
+              </Button>
             </div>
 
             {shareCodeError && <p className="mb-3 text-xs text-fabpink">{shareCodeError}</p>}

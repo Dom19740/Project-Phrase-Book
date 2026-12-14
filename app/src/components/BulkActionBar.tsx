@@ -217,7 +217,7 @@ export function BulkActionBar({
                             role="checkbox"
                             aria-checked={checked}
                             onClick={() => toggleCopyTarget(lang.id)}
-                            className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+                            className="flex w-full items-center gap-2 rounded-xl px-1.5 py-1 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
                           >
                             <span
                               aria-hidden="true"

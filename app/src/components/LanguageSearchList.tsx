@@ -57,7 +57,7 @@ export function LanguageSearchList({ disabledCodes, onChoose, highlightCode, dis
               key={lang.code}
               disabled={added || disabled}
               onClick={() => onChoose(lang)}
-              className={`flex items-center justify-between rounded-lg px-2.5 py-2.5 text-base text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${isGuess ? 'bg-fabpink/10' : ''}`}
+              className={`flex items-center justify-between rounded-xl px-2.5 py-2.5 text-base text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${isGuess ? 'bg-fabpink/10' : ''}`}
             >
               <span className="flex items-center gap-2">
                 <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>

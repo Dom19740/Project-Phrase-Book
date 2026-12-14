@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { Button } from './ui/Button'
 
 interface Props {
   children: ReactNode
@@ -26,12 +27,9 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="flex h-full flex-col items-center justify-center gap-4 bg-appbg px-6 text-center text-ink">
           <p className="text-lg font-bold tracking-tight">Something went wrong.</p>
           <p className="text-sm text-muted">Your saved phrasebook is unaffected. Try reloading the app.</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="rounded-[14px] bg-fabpink px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all"
-          >
+          <Button onClick={() => window.location.reload()} className="px-5 py-2.5 text-sm">
             Reload
-          </button>
+          </Button>
         </div>
       )
     }

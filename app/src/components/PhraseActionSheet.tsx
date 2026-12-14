@@ -89,7 +89,7 @@ export function PhraseActionSheet({
                     role="checkbox"
                     aria-checked={checked}
                     onClick={() => toggleCopyTarget(lang.id)}
-                    className="flex w-full items-center gap-2 rounded-lg px-1.5 py-2 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+                    className="flex w-full items-center gap-2 rounded-xl px-1.5 py-2 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
                   >
                     <span
                       aria-hidden="true"
@@ -121,13 +121,9 @@ export function PhraseActionSheet({
         </button>
         <h2 className="mb-4 text-lg font-bold tracking-tight text-ink">Delete phrase</h2>
         <div className="flex flex-col gap-2">
-          <button
-            onClick={() => handleDelete('language')}
-            disabled={deleting}
-            className="rounded-[14px] border border-fabpink px-4 py-2 text-sm font-bold uppercase tracking-wide text-fabpink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
-          >
+          <Button variant="accent-outline" onClick={() => handleDelete('language')} disabled={deleting} className="px-4 py-3 text-sm font-medium">
             Delete from this language only
-          </button>
+          </Button>
           <Button onClick={() => handleDelete('all')} disabled={deleting} className="px-4 py-3 text-sm font-medium">
             Delete from all languages
           </Button>

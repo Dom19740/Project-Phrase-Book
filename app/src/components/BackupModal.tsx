@@ -15,6 +15,7 @@ import type { Language } from '../db/types'
 import { LanguageSearchList } from './LanguageSearchList'
 import { PopoutSelect } from './PopoutSelect'
 import { ShareQrOverlay } from './ShareQrOverlay'
+import { Button } from './ui/Button'
 import { Dialog } from './ui/Dialog'
 
 const APP_LINK = 'https://travelchatter.dpbcreative.com'
@@ -376,7 +377,7 @@ export function BackupModal({
                 role="checkbox"
                 aria-checked={checked}
                 onClick={() => toggleIncludedRow(i)}
-                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
+                className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm text-ink hover:bg-surfacehover transition-colors"
               >
                 <span
                   aria-hidden="true"
@@ -425,16 +426,12 @@ export function BackupModal({
               Replace <strong>everything</strong> currently in the app with <strong>{pendingRestore.name}</strong>? This can't be undone.
             </p>
             <div className="flex gap-2">
-              <button onClick={() => setPendingRestore(null)} disabled={busy} className="flex-1 rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
+              <Button variant="outline" onClick={() => setPendingRestore(null)} disabled={busy} className="flex-1 px-4 py-3 text-sm">
                 Cancel
-              </button>
-              <button
-                onClick={confirmRestore}
-                disabled={busy}
-                className="flex-1 rounded-[14px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
-              >
+              </Button>
+              <Button onClick={confirmRestore} disabled={busy} className="flex-1 px-4 py-3 text-sm">
                 Replace everything
-              </button>
+              </Button>
             </div>
           </div>
         ) : backupList ? (
@@ -451,7 +448,7 @@ export function BackupModal({
                     key={file.name}
                     onClick={() => handlePickBackup(file.name)}
                     disabled={busy}
-                    className="flex flex-col items-start rounded-lg px-2.5 py-2 text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40"
+                    className="flex flex-col items-start rounded-xl px-2.5 py-2 text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40"
                   >
                     <span className="text-sm font-medium">{file.name}</span>
                     <span className="text-xs text-muted">{new Date(file.mtime).toLocaleString()}</span>
@@ -459,20 +456,12 @@ export function BackupModal({
                 ))}
               </div>
             )}
-            <button
-              onClick={handlePickBackupFile}
-              disabled={busy}
-              className="rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
-            >
+            <Button variant="outline" onClick={handlePickBackupFile} disabled={busy} className="px-4 py-3 text-sm">
               Choose file…
-            </button>
-            <button
-              onClick={() => setBackupList(null)}
-              disabled={busy}
-              className="rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
-            >
+            </Button>
+            <Button variant="outline" onClick={() => setBackupList(null)} disabled={busy} className="px-4 py-3 text-sm">
               Back
-            </button>
+            </Button>
           </div>
         ) : pendingImport && autoConfirm && importTarget ? (
           <div className="flex flex-col gap-3">
@@ -503,16 +492,12 @@ export function BackupModal({
             </button>
 
             <div className="flex gap-2">
-              <button onClick={resetImportState} disabled={busy} className="flex-1 rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
+              <Button variant="outline" onClick={resetImportState} disabled={busy} className="flex-1 px-4 py-3 text-sm">
                 Cancel
-              </button>
-              <button
-                onClick={confirmImportCsv}
-                disabled={busy || selectedRows.length === 0}
-                className="flex-1 rounded-[14px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
-              >
+              </Button>
+              <Button onClick={confirmImportCsv} disabled={busy || selectedRows.length === 0} className="flex-1 px-4 py-3 text-sm">
                 Import
-              </button>
+              </Button>
             </div>
           </div>
         ) : pendingImport ? (
@@ -556,13 +541,9 @@ export function BackupModal({
                       <button onClick={() => setManualEntry(false)} className="text-xs text-muted hover:text-ink underline transition-colors">
                         Back to list
                       </button>
-                      <button
-                        onClick={confirmManual}
-                        disabled={!manualName.trim() || !manualCode.trim()}
-                        className="rounded-[10px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
-                      >
+                      <Button onClick={confirmManual} disabled={!manualName.trim() || !manualCode.trim()} className="px-4 py-3 text-sm">
                         Use this language
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ) : (
@@ -591,7 +572,7 @@ export function BackupModal({
                     <button
                       key={lang.id}
                       onClick={() => setImportTarget({ kind: 'existing', language: lang })}
-                      className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-left transition-colors ${
+                      className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm text-left transition-colors ${
                         importTarget?.kind === 'existing' && importTarget.language.id === lang.id
                           ? 'bg-fabpink/10 text-fabpink font-medium'
                           : 'text-ink hover:bg-surfacehover'
@@ -603,7 +584,7 @@ export function BackupModal({
                   ))}
 
                   {importTarget?.kind === 'new' && (
-                    <div className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm bg-fabpink/10 text-fabpink font-medium">
+                    <div className="flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm bg-fabpink/10 text-fabpink font-medium">
                       <span aria-hidden="true">{getLanguageFlag(importTarget.option.code)}</span>
                       <span className="flex-1">
                         {importTarget.option.name} (new{detectedCode === importTarget.option.code ? ', detected' : ''})
@@ -613,7 +594,7 @@ export function BackupModal({
 
                   <button
                     onClick={() => setShowLanguagePicker(true)}
-                    className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm text-left text-fabpink font-medium hover:bg-surfacehover transition-colors"
+                    className="flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm text-left text-fabpink font-medium hover:bg-surfacehover transition-colors"
                   >
                     <Plus size={16} strokeWidth={2.5} />
                     {importTarget?.kind === 'new' ? 'Change new language' : 'Add a new language'}
@@ -623,34 +604,22 @@ export function BackupModal({
             </div>
 
             <div className="flex gap-2">
-              <button onClick={resetImportState} disabled={busy} className="flex-1 rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40">
+              <Button variant="outline" onClick={resetImportState} disabled={busy} className="flex-1 px-4 py-3 text-sm">
                 Cancel
-              </button>
-              <button
-                onClick={confirmImportCsv}
-                disabled={busy || !importTarget || selectedRows.length === 0}
-                className="flex-1 rounded-[14px] bg-fabpink px-4 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all disabled:opacity-40"
-              >
+              </Button>
+              <Button onClick={confirmImportCsv} disabled={busy || !importTarget || selectedRows.length === 0} className="flex-1 px-4 py-3 text-sm">
                 Import
-              </button>
+              </Button>
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <button
-              onClick={handleBackUpNow}
-              disabled={busy}
-              className="rounded-[14px] bg-fabpink px-4 py-3.5 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-[0.98] transition-all disabled:opacity-40"
-            >
+            <Button onClick={handleBackUpNow} disabled={busy} className="px-4 py-3.5 text-sm">
               Back up now
-            </button>
-            <button
-              onClick={handleRestoreClick}
-              disabled={busy}
-              className="rounded-[14px] border border-hairline text-ink px-4 py-3.5 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
-            >
+            </Button>
+            <Button variant="outline" onClick={handleRestoreClick} disabled={busy} className="px-4 py-3.5 text-sm">
               Restore backup
-            </button>
+            </Button>
 
             {languages.length > 0 && (
               <div className="mt-2 border-t border-hairline pt-3">
@@ -703,34 +672,26 @@ export function BackupModal({
                   placeholder="Paste a share code"
                   className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                 />
-                <button
-                  onClick={handleImportShareCode}
-                  disabled={busy || !shareCodeInput.trim()}
-                  className="shrink-0 rounded-[10px] border border-hairline text-ink px-4 py-3 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-95 transition-all disabled:opacity-40"
-                >
+                <Button variant="outline" onClick={handleImportShareCode} disabled={busy || !shareCodeInput.trim()} className="shrink-0 px-4 py-3 text-sm">
                   Import
-                </button>
+                </Button>
               </div>
 
-              <button
-                onClick={handleChooseCsv}
-                disabled={busy}
-                className="mt-3 w-full rounded-[14px] border border-hairline text-ink px-4 py-3 text-sm font-bold uppercase tracking-wide hover:bg-surfacehover active:scale-[0.98] transition-all disabled:opacity-40"
-              >
+              <Button variant="outline" onClick={handleChooseCsv} disabled={busy} className="mt-3 w-full px-4 py-3 text-sm">
                 Choose file
-              </button>
+              </Button>
               <p className="mt-1 text-xs text-muted">A CSV (English, Translation, optional Phonetic, Category) or a plain list of phrases, one per line.</p>
             </div>
           </div>
         )}
 
-        {status && <p className="mt-3 rounded-lg bg-fabpink/10 px-3 py-2 text-sm font-semibold text-fabpink">{status}</p>}
+        {status && <p className="mt-3 rounded-xl bg-fabpink/10 px-3 py-2 text-sm font-semibold text-fabpink">{status}</p>}
 
         {!pendingRestore && !pendingImport && !backupList && (
           <div className="flex justify-end mt-4">
-            <button onClick={onClose} className="rounded-[14px] border border-hairline px-4 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all">
+            <Button variant="outline" onClick={onClose} className="px-4 py-3 text-sm">
               Close
-            </button>
+            </Button>
           </div>
         )}
       </>

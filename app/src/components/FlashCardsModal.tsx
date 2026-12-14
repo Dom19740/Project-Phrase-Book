@@ -533,25 +533,22 @@ export function FlashCardsModal({
             You reviewed {deck.length} phrase{deck.length === 1 ? '' : 's'}.
           </p>
           <div className="flex flex-col gap-2 w-full max-w-xs mt-2">
-            <button
+            <Button
               onClick={() => {
                 setIndex(0)
                 setFlipped(false)
                 setStep('session')
               }}
-              className="rounded-[14px] bg-fabpink px-5 py-3 text-sm font-bold uppercase tracking-wide text-onaccent active:scale-95 transition-all"
+              className="px-5 py-3 text-sm"
             >
               Study again
-            </button>
-            <button
-              onClick={() => setStep('setup')}
-              className="rounded-[14px] border border-hairline px-5 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all"
-            >
+            </Button>
+            <Button variant="outline" onClick={() => setStep('setup')} className="px-5 py-3 text-sm">
               Change settings
-            </button>
-            <button onClick={onClose} className="rounded-[14px] border border-hairline px-5 py-3 text-sm font-bold uppercase tracking-wide text-ink hover:bg-surfacehover active:scale-95 transition-all">
+            </Button>
+            <Button variant="outline" onClick={onClose} className="px-5 py-3 text-sm">
               Close
-            </button>
+            </Button>
           </div>
         </div>
       )}

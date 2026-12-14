@@ -384,7 +384,7 @@ function Shell() {
                       setMenuOpen(false)
                     }}
                     disabled={languages.length === 0}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
                   >
                     <Layers size={16} strokeWidth={2} className="text-fabpink" />
                     Flash Cards
@@ -394,7 +394,7 @@ function Shell() {
                       setShowBackup(true)
                       setMenuOpen(false)
                     }}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
                   >
                     <Save size={16} strokeWidth={2} className="text-fabpink" />
                     Backup & Share
@@ -404,7 +404,7 @@ function Shell() {
                       setShowOnboarding(true)
                       setMenuOpen(false)
                     }}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
                   >
                     <BookOpen size={16} strokeWidth={2} className="text-fabpink" />
                     How to Use
@@ -414,7 +414,7 @@ function Shell() {
                       setShowWhatsNew(true)
                       setMenuOpen(false)
                     }}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
                   >
                     <Sparkles size={16} strokeWidth={2} className="text-fabpink" />
                     What's New
@@ -425,7 +425,7 @@ function Shell() {
                         setShowInstallPrompt(true)
                         setMenuOpen(false)
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-ink hover:bg-surfacehover transition-colors"
                     >
                       <Smartphone size={16} strokeWidth={2} className="text-fabpink" />
                       {installPlatform === 'ios' ? 'Add to Home Screen' : 'Get the app'}
@@ -476,7 +476,7 @@ function Shell() {
                       href="https://travelchatter.dpbcreative.com/privacy.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-muted hover:bg-surfacehover transition-colors"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-muted hover:bg-surfacehover transition-colors"
                     >
                       <Shield size={16} strokeWidth={2} className="text-muted" />
                       Privacy Policy
@@ -485,7 +485,7 @@ function Shell() {
                       href="https://travelchatter.dpbcreative.com/terms.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm text-left text-muted hover:bg-surfacehover transition-colors"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm text-left text-muted hover:bg-surfacehover transition-colors"
                     >
                       <FileText size={16} strokeWidth={2} className="text-muted" />
                       Terms & Conditions

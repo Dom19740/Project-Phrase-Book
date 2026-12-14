@@ -84,7 +84,7 @@ export function PopoutSelect<T extends string | number>({
                   onChange(opt.value)
                   setOpen(false)
                 }}
-                className={`flex w-full items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-left hover:bg-surfacehover transition-colors ${
+                className={`flex w-full items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm text-left hover:bg-surfacehover transition-colors ${
                   opt.value === value && !opt.neutral ? 'text-fabpink font-medium' : 'text-ink'
                 }`}
               >
