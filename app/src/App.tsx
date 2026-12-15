@@ -27,7 +27,7 @@ import { usePersistedState } from './lib/usePersistedState'
 import { syncStatusBarStyle } from './lib/systemBars'
 import { onMissingVoice, openVoiceInstallScreen } from './lib/tts'
 import { syncWidgetTheme, syncWidgetShowPhonetics } from './lib/widgetRefresh'
-import { onQuickAddRequested, onShareLinkOpened } from './lib/deepLink'
+import { onEditPhraseRequested, onQuickAddRequested, onShareLinkOpened, type EditPhraseRequest } from './lib/deepLink'
 import { fetchSharedCollection } from './lib/shareImport'
 import { WHATS_NEW } from './lib/whatsNew'
 import type { CsvPhraseRow } from './lib/csvImport'
@@ -158,6 +158,7 @@ function Shell() {
   } | null>(null)
   const [shareLinkError, setShareLinkError] = useState<string | null>(null)
   const [pendingQuickAddLanguageCode, setPendingQuickAddLanguageCode] = useState<string | null>(null)
+  const [pendingEditPhraseRequest, setPendingEditPhraseRequest] = useState<EditPhraseRequest | null>(null)
   const [showFlashCards, setShowFlashCards] = useState(false)
   const [showAddLanguage, setShowAddLanguage] = useState(false)
   // Prompt to add a language whenever there are none - first launch, or after removing the last one.
@@ -321,6 +322,9 @@ function Shell() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => onQuickAddRequested(setPendingQuickAddLanguageCode), [])
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onEditPhraseRequested(setPendingEditPhraseRequest), [])
+
   // Deferred until languages have finished loading (a cold start from the widget's + button can
   // fire this before the DB read resolves) so the language lookup below has something to match.
   useEffect(() => {
@@ -330,6 +334,25 @@ function Shell() {
     setShowAddPhrase(true)
     setPendingQuickAddLanguageCode(null)
   }, [pendingQuickAddLanguageCode, loading, languages, setActiveLanguageId])
+
+  // Same deferred-until-loaded guard as the quick-add effect above - a cold start from tapping a
+  // widget phrase row can fire this before the DB read resolves. The widget only knows the
+  // translation's language code and id (it reads the db directly, not through this context), so
+  // the matching PhraseListItem has to be fetched fresh rather than assumed already in `phrases`
+  // (which only ever holds the *active* language's list, and the tapped widget may be showing a
+  // different one than whatever tab was last open).
+  useEffect(() => {
+    if (!pendingEditPhraseRequest || loading) return
+    const { languageCode, translationId } = pendingEditPhraseRequest
+    const lang = languages.find((l) => l.code === languageCode)
+    setPendingEditPhraseRequest(null)
+    if (!lang) return
+    setActiveLanguageId(lang.id)
+    void getLanguagePhrases(lang.id).then((list) => {
+      const match = list.find((p) => p.translationId === translationId)
+      if (match) setEditingPhrase(match)
+    })
+  }, [pendingEditPhraseRequest, loading, languages, setActiveLanguageId, getLanguagePhrases])
 
   if (loading) {
     return <LoadingScreen />

@@ -5,8 +5,8 @@
     <string name="package_name">com.dpbcreative.travelchatter</string>
     <string name="custom_url_scheme">com.dpbcreative.travelchatter</string>
 
-    <string name="widget_label">Favorites &amp; Not Learnt</string>
-    <string name="widget_description">Shows your favorite or not-learnt phrases for a language, right on the home screen.</string>
+    <string name="widget_label">Phrase List</string>
+    <string name="widget_description">Your phrase list for a language, right on the home screen - browse by category, Not Learnt/Learnt or Favorites, same as in the app.</string>
     <string name="widget_no_language">Add a language</string>
     <string name="widget_filter_favorites">Favorites</string>
     <string name="widget_filter_unlearned">Not Learnt</string>
@@ -17,4 +17,13 @@
     <string name="widget_quick_add">Add phrase</string>
     <string name="widget_needs_translation">needs translation</string>
     <string name="widget_speak_phrase">Speak phrase</string>
+
+    <!-- Section header labels - mirror PhraseList.tsx's primaryLabel/secondaryLabel wording exactly
+         (not the filter-pill labels above, which use the widget's own long-standing "Learnt"
+         spelling). -->
+    <string name="widget_section_not_learned">Not learned</string>
+    <string name="widget_section_learned">Learned</string>
+    <string name="widget_section_favorites">Favorites</string>
+    <string name="widget_section_others">Others</string>
+    <string name="widget_section_all">All</string>
 </resources>

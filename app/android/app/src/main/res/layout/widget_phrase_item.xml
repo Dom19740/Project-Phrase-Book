@@ -5,29 +5,31 @@
     android:layout_height="wrap_content"
     android:layoutDirection="ltr"
     android:orientation="horizontal"
-    android:paddingStart="4dp"
-    android:paddingEnd="12dp"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp"
+    android:paddingStart="6dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
     android:gravity="center_vertical">
 
-    <!-- Only this button is a tap target (speaks the phrase and lights up while playing) - the
-         body below is static, not clickable. -->
+    <!-- Chunky square tap target: speaks the phrase and lights up (fills solid) while playing. -->
     <ImageView
         android:id="@+id/speaker_button"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:padding="7dp"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:padding="8dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_widget_speaking"
         android:contentDescription="@string/widget_speak_phrase" />
 
+    <!-- Tapping anywhere in the body (not the speaker button) opens this phrase in the app's own
+         edit panel - mirrors PhraseRow.tsx's press-and-hold action sheet's "Edit" entry, minus the
+         long-press step a RemoteViews row has no reliable way to offer. -->
     <LinearLayout
         android:id="@+id/item_body"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:paddingStart="4dp"
+        android:paddingStart="6dp"
         android:paddingTop="4dp"
         android:paddingBottom="4dp"
         android:orientation="vertical">
@@ -37,14 +39,6 @@
              No maxLines/ellipsize - wraps instead of truncating, so the whole phrase stays readable
              no matter how narrow the widget is resized. -->
         <TextView
-            android:id="@+id/english_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="11sp"
-            android:textDirection="ltr"
-            android:gravity="left" />
-
-        <TextView
             android:id="@+id/translation_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -52,13 +46,45 @@
             android:textStyle="bold"
             android:textDirection="ltr"
             android:gravity="left" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/favorite_icon"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_marginEnd="3dp"
+                android:visibility="gone"
+                android:src="@drawable/ic_widget_star"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/english_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="11sp"
+                android:textDirection="ltr"
+                android:gravity="left"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
     </LinearLayout>
 
+    <!-- Only shown for a learned phrase (mirrors PhraseRow.tsx's filled check badge) - a favorite
+         that isn't also learned shows via favorite_icon above instead, same as the app only
+         badging "learned" and inlining the favorite star next to the English line. -->
     <ImageView
-        android:id="@+id/status_icon"
-        android:layout_width="16dp"
-        android:layout_height="16dp"
+        android:id="@+id/learned_badge"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:layout_marginStart="4dp"
+        android:padding="4dp"
         android:visibility="gone"
+        android:src="@drawable/ic_widget_check"
         android:contentDescription="@null" />
 </LinearLayout>

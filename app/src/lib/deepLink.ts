@@ -62,3 +62,49 @@ export function onQuickAddRequested(callback: (languageCode: string) => void): (
     listenerPromise.then((listener) => listener.remove())
   }
 }
+
+export interface EditPhraseRequest {
+  languageCode: string
+  translationId: number
+}
+
+/** Pulls the target translation out of the widget's "edit phrase" link
+ * (phrasewidget://edit-phrase?languageCode=<code>&translationId=<id>), tapped on a phrase row. */
+function extractEditPhraseRequest(input: string): EditPhraseRequest | null {
+  try {
+    const url = new URL(input)
+    if (url.protocol !== 'phrasewidget:' || url.hostname !== 'edit-phrase') return null
+    const languageCode = url.searchParams.get('languageCode')
+    const translationId = Number(url.searchParams.get('translationId'))
+    if (!languageCode || !Number.isFinite(translationId)) return null
+    return { languageCode, translationId }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Registers the homescreen widget's "edit phrase" listener - tapping a phrase row opens the app
+ * straight into that phrase's edit panel, same cold-start/warm-start coverage as
+ * onQuickAddRequested above.
+ */
+export function onEditPhraseRequested(callback: (request: EditPhraseRequest) => void): () => void {
+  if (Capacitor.getPlatform() === 'web') return () => {}
+
+  App.getLaunchUrl().then((result) => {
+    const request = result?.url ? extractEditPhraseRequest(result.url) : null
+    if (request) callback(request)
+  })
+
+  let removed = false
+  const listenerPromise = App.addListener('appUrlOpen', ({ url }) => {
+    const request = extractEditPhraseRequest(url)
+    if (request) callback(request)
+  })
+
+  return () => {
+    if (removed) return
+    removed = true
+    listenerPromise.then((listener) => listener.remove())
+  }
+}

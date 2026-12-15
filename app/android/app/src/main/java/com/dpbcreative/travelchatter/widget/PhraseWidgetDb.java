@@ -106,17 +106,19 @@ final class PhraseWidgetDb {
         return result;
     }
 
-    /** Raw rows for the active language/filter, in no particular order - PhraseRemoteViewsFactory
-     * does the actual grouping/sorting in Java (mirroring PhraseList.tsx's groupByCategory/sortItems)
-     * since it also needs the live favorites-on-top and group-by-category toggles, not just a fixed
-     * SQL ORDER BY. */
-    static List<PhraseRow> getPhrases(Context context, int languageId, String filter) {
+    /** Raw rows for the active language, in no particular order - every phrase regardless of the
+     * widget's filter setting, since PhraseRemoteViewsFactory now needs the full set to split it
+     * into primary/secondary buckets the same way PhraseList.tsx's useMemo does (e.g. "Not
+     * learned" above a collapsed "Learned" section), not just the single bucket a SQL WHERE would
+     * leave it with. It also does the actual grouping/sorting in Java (mirroring
+     * PhraseList.tsx's groupByCategory/sortItems) since it needs the live favorites-on-top and
+     * group-by-category toggles too, not just a fixed SQL ORDER BY. */
+    static List<PhraseRow> getPhrases(Context context, int languageId) {
         List<PhraseRow> result = new ArrayList<>();
-        String condition = conditionForFilter(filter);
         String sql = "SELECT t.id, pc.id, pc.english, t.text, t.phonetic, t.favorite, t.learned, t.sort_order, c.name FROM translations t "
                 + "JOIN phrase_concepts pc ON pc.id = t.phrase_concept_id "
                 + "LEFT JOIN categories c ON c.id = pc.category_id "
-                + "WHERE t.language_id = ? AND " + condition + " "
+                + "WHERE t.language_id = ? "
                 + "ORDER BY t.id";
         try (SQLiteDatabase db = openReadOnly(context);
              Cursor c = db.query(sql, new Object[] { languageId })) {
@@ -126,17 +128,9 @@ final class PhraseWidgetDb {
                         c.getInt(5) != 0, c.getInt(6) != 0, c.getInt(7), c.getString(8)));
             }
         } catch (Throwable e) {
-            Log.e(TAG, "getPhrases(" + languageId + ", " + filter + ") failed", e);
+            Log.e(TAG, "getPhrases(" + languageId + ") failed", e);
         }
         return result;
-    }
-
-    /** Mirrors PhraseList.tsx#VIEW_FILTER_ORDER's four view filters. */
-    private static String conditionForFilter(String filter) {
-        if (PhraseWidgetPrefs.FILTER_FAVORITES.equals(filter)) return "t.favorite = 1";
-        if (PhraseWidgetPrefs.FILTER_LEARNED.equals(filter)) return "t.learned = 1";
-        if (PhraseWidgetPrefs.FILTER_ALL.equals(filter)) return "1 = 1";
-        return "t.learned = 0"; // unlearned - also the fallback for any unrecognized/legacy value.
     }
 
     /** Category names in the app's own order (sort_order, then name) - mirrors the order

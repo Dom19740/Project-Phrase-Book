@@ -14,20 +14,32 @@ import com.dpbcreative.travelchatter.R;
 import java.util.List;
 
 /**
- * Homescreen widget: shows one language's favorite or not-learnt phrases, with buttons on the
- * widget itself to cycle the language, flip the favorites/not-learnt filter, and speak a phrase
- * aloud - no need to open the app. State for each placed widget (which language, which filter)
- * lives in PhraseWidgetPrefs, keyed by appWidgetId so multiple widgets can each show something
- * different.
+ * Homescreen widget: shows one language's phrase list, grouped by category and split into the
+ * same Not Learnt/Learnt/Favorites/All sections as the app's own PhraseList, each independently
+ * collapsible. Buttons on the widget itself cycle the language, cycle that filter, and speak a
+ * phrase aloud; tapping a phrase row opens it in the app's own edit panel. State for each placed
+ * widget (which language, which filter) lives in PhraseWidgetPrefs, and each section/category's
+ * collapsed state in PhraseWidgetCollapsePrefs, both keyed by appWidgetId so multiple widgets can
+ * each show something different.
  */
 public class PhraseWidgetProvider extends AppWidgetProvider {
 
     private static final String ACTION_CYCLE_LANGUAGE = "com.dpbcreative.travelchatter.widget.CYCLE_LANGUAGE";
     private static final String ACTION_TOGGLE_FILTER = "com.dpbcreative.travelchatter.widget.TOGGLE_FILTER";
-    static final String ACTION_SPEAK_PHRASE = "com.dpbcreative.travelchatter.widget.SPEAK_PHRASE";
+    /** Single broadcast action behind every tap inside the phrase list - a RemoteViews collection
+     * only ever gets one setPendingIntentTemplate, shared by every clickable view in every row, so
+     * speaking a phrase, opening one for editing, and collapsing a section/category header are all
+     * told apart here by which extras are actually present on the row's fillInIntent. */
+    static final String ACTION_LIST_ITEM_CLICK = "com.dpbcreative.travelchatter.widget.LIST_ITEM_CLICK";
     static final String EXTRA_TRANSLATION_ID = "translation_id";
     static final String EXTRA_TEXT = "text";
     static final String EXTRA_LANGUAGE_CODE = "language_code";
+    /** Tapping a phrase row's body (not its speaker button) opens it in the app's edit panel. */
+    static final String EXTRA_EDIT_TRANSLATION_ID = "edit_translation_id";
+    /** PhraseWidgetCollapsePrefs.SECTION_PRIMARY or SECTION_SECONDARY. */
+    static final String EXTRA_TOGGLE_SECTION = "toggle_section";
+    static final String EXTRA_TOGGLE_CATEGORY_SECTION = "toggle_category_section";
+    static final String EXTRA_TOGGLE_CATEGORY_NAME = "toggle_category_name";
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -40,6 +52,7 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
     public void onDeleted(Context context, int[] appWidgetIds) {
         for (int appWidgetId : appWidgetIds) {
             PhraseWidgetPrefs.clear(context, appWidgetId);
+            PhraseWidgetCollapsePrefs.clear(context, appWidgetId);
         }
     }
 
@@ -50,13 +63,8 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
         int appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
         if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) return;
 
-        if (ACTION_SPEAK_PHRASE.equals(action)) {
-            long translationId = intent.getLongExtra(EXTRA_TRANSLATION_ID, -1);
-            String text = intent.getStringExtra(EXTRA_TEXT);
-            String languageCode = intent.getStringExtra(EXTRA_LANGUAGE_CODE);
-            if (translationId != -1 && text != null) {
-                PhraseWidgetTts.get(context).speak(translationId, text, languageCode, appWidgetId);
-            }
+        if (ACTION_LIST_ITEM_CLICK.equals(action)) {
+            handleListItemClick(context, intent, appWidgetId);
             return;
         }
 
@@ -68,6 +76,53 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
             PhraseWidgetPrefs.toggleFilter(context, appWidgetId);
         }
         updateWidget(context, AppWidgetManager.getInstance(context), appWidgetId);
+    }
+
+    private static void handleListItemClick(Context context, Intent intent, int appWidgetId) {
+        if (intent.hasExtra(EXTRA_EDIT_TRANSLATION_ID)) {
+            long translationId = intent.getLongExtra(EXTRA_EDIT_TRANSLATION_ID, -1);
+            String languageCode = intent.getStringExtra(EXTRA_LANGUAGE_CODE);
+            if (translationId != -1 && languageCode != null) {
+                context.startActivity(editPhraseIntent(context, languageCode, translationId));
+            }
+            return;
+        }
+
+        if (intent.hasExtra(EXTRA_TRANSLATION_ID)) {
+            long translationId = intent.getLongExtra(EXTRA_TRANSLATION_ID, -1);
+            String text = intent.getStringExtra(EXTRA_TEXT);
+            String languageCode = intent.getStringExtra(EXTRA_LANGUAGE_CODE);
+            if (translationId != -1 && text != null) {
+                PhraseWidgetTts.get(context).speak(translationId, text, languageCode, appWidgetId);
+            }
+            return;
+        }
+
+        if (intent.hasExtra(EXTRA_TOGGLE_SECTION)) {
+            String section = intent.getStringExtra(EXTRA_TOGGLE_SECTION);
+            PhraseWidgetCollapsePrefs.toggleSection(context, appWidgetId, section);
+            AppWidgetManager.getInstance(context).notifyAppWidgetViewDataChanged(appWidgetId, R.id.phrase_list_view);
+            return;
+        }
+
+        if (intent.hasExtra(EXTRA_TOGGLE_CATEGORY_NAME)) {
+            String section = intent.getStringExtra(EXTRA_TOGGLE_CATEGORY_SECTION);
+            String categoryName = intent.getStringExtra(EXTRA_TOGGLE_CATEGORY_NAME);
+            PhraseWidgetCollapsePrefs.toggleCategory(context, appWidgetId, section, categoryName);
+            AppWidgetManager.getInstance(context).notifyAppWidgetViewDataChanged(appWidgetId, R.id.phrase_list_view);
+        }
+    }
+
+    /** Opens the app straight into a specific phrase's edit panel - same explicit-component
+     * approach as quickAddPendingIntent below (see its own comment for why that sidesteps needing
+     * a manifest intent-filter for this custom scheme). */
+    private static Intent editPhraseIntent(Context context, String languageCode, long translationId) {
+        Intent intent = new Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("phrasewidget://edit-phrase?languageCode=" + Uri.encode(languageCode) + "&translationId=" + translationId));
+        intent.setClass(context, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return intent;
     }
 
     private static void cycleLanguage(Context context, int appWidgetId) {
@@ -122,7 +177,7 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
             listIntent.setData(Uri.parse("phrasewidget://widget/" + appWidgetId));
             views.setRemoteAdapter(R.id.phrase_list_view, listIntent);
             views.setEmptyView(R.id.phrase_list_view, R.id.empty_view);
-            views.setPendingIntentTemplate(R.id.phrase_list_view, speakPendingIntentTemplate(context, appWidgetId));
+            views.setPendingIntentTemplate(R.id.phrase_list_view, listItemPendingIntentTemplate(context, appWidgetId));
         }
 
         Intent openAppIntent = new Intent(context, MainActivity.class);
@@ -190,10 +245,11 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
                 context, appWidgetId * 10 + 1, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** Template for the phrase list's row clicks - each row supplies the phrase-specific extras via its fillInIntent. */
-    private static PendingIntent speakPendingIntentTemplate(Context context, int appWidgetId) {
+    /** Template for every clickable view inside the phrase list's rows and headers - each one
+     * supplies its own extras via its fillInIntent (see handleListItemClick above). */
+    private static PendingIntent listItemPendingIntentTemplate(Context context, int appWidgetId) {
         Intent intent = new Intent(context, PhraseWidgetProvider.class);
-        intent.setAction(ACTION_SPEAK_PHRASE);
+        intent.setAction(ACTION_LIST_ITEM_CLICK);
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
         return PendingIntent.getBroadcast(
                 context, appWidgetId * 10 + 2, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);

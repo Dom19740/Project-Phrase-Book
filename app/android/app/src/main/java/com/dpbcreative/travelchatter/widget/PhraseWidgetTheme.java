@@ -35,8 +35,24 @@ final class PhraseWidgetTheme {
     final int languageChipRes;
     final int pillRes;
     final int fabRes;
+    /** Chunky-square speaker button backgrounds, mirroring PhraseRow.tsx's filled (default) vs
+     * outline (actively speaking) states. */
+    final int speakerFillRes;
+    final int speakerOutlineRes;
+    /** The small "learned" badge behind the check icon (PhraseRow.tsx's filled check pill). */
+    final int badgeRes;
 
-    private PhraseWidgetTheme(boolean dark, int accent, int backgroundRes, int itemBackgroundRes, int languageChipRes, int pillRes, int fabRes) {
+    private PhraseWidgetTheme(
+            boolean dark,
+            int accent,
+            int backgroundRes,
+            int itemBackgroundRes,
+            int languageChipRes,
+            int pillRes,
+            int fabRes,
+            int speakerFillRes,
+            int speakerOutlineRes,
+            int badgeRes) {
         this.dark = dark;
         this.accent = accent;
         this.onAccent = readableTextOn(accent);
@@ -45,6 +61,9 @@ final class PhraseWidgetTheme {
         this.languageChipRes = languageChipRes;
         this.pillRes = pillRes;
         this.fabRes = fabRes;
+        this.speakerFillRes = speakerFillRes;
+        this.speakerOutlineRes = speakerOutlineRes;
+        this.badgeRes = badgeRes;
         if (dark) {
             surface = Color.parseColor("#1E1E1E");
             surfaceHover = Color.parseColor("#292929");
@@ -68,27 +87,40 @@ final class PhraseWidgetTheme {
         int chipRes;
         int pillRes;
         int fabRes;
+        int speakerFillRes;
+        int speakerOutlineRes;
+        int badgeRes;
         if (TEAL_HEX.equalsIgnoreCase(rawAccentHex)) {
             accent = Color.parseColor(TEAL_HEX);
             chipRes = dark ? R.drawable.widget_language_chip_dark_teal : R.drawable.widget_language_chip_light_teal;
             pillRes = chipRes;
             fabRes = R.drawable.widget_fab_teal;
+            speakerFillRes = R.drawable.widget_speaker_fill_teal;
+            speakerOutlineRes = R.drawable.widget_speaker_outline_teal;
+            badgeRes = R.drawable.widget_badge_teal;
         } else if (LEMON_HEX.equalsIgnoreCase(rawAccentHex)) {
             accent = dark ? Color.parseColor(LEMON_HEX) : OLIVE;
             chipRes = dark ? R.drawable.widget_language_chip_dark_lemon : R.drawable.widget_language_chip_light_olive;
             pillRes = chipRes;
             fabRes = dark ? R.drawable.widget_fab_lemon : R.drawable.widget_fab_olive;
+            speakerFillRes = dark ? R.drawable.widget_speaker_fill_lemon : R.drawable.widget_speaker_fill_olive;
+            speakerOutlineRes = dark ? R.drawable.widget_speaker_outline_lemon : R.drawable.widget_speaker_outline_olive;
+            badgeRes = dark ? R.drawable.widget_badge_lemon : R.drawable.widget_badge_olive;
         } else {
             accent = DEFAULT_ACCENT;
             chipRes = dark ? R.drawable.widget_language_chip_dark_pink : R.drawable.widget_language_chip_light_pink;
             pillRes = chipRes;
             fabRes = R.drawable.widget_fab_pink;
+            speakerFillRes = R.drawable.widget_speaker_fill_pink;
+            speakerOutlineRes = R.drawable.widget_speaker_outline_pink;
+            badgeRes = R.drawable.widget_badge_pink;
         }
 
         int backgroundRes = dark ? R.drawable.widget_background_dark : R.drawable.widget_background_light;
         int itemBackgroundRes = dark ? R.drawable.widget_item_background_dark : R.drawable.widget_item_background_light;
 
-        return new PhraseWidgetTheme(dark, accent, backgroundRes, itemBackgroundRes, chipRes, pillRes, fabRes);
+        return new PhraseWidgetTheme(
+                dark, accent, backgroundRes, itemBackgroundRes, chipRes, pillRes, fabRes, speakerFillRes, speakerOutlineRes, badgeRes);
     }
 
     private static boolean resolveDark(Context context) {
