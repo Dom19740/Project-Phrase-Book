@@ -48,7 +48,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
           <div className="flex flex-col gap-0.5">
             {['My name is...', 'Nice to meet you.', 'Thank you everyone.'].map((phrase) => (
               <div key={phrase} className="flex items-center gap-2 rounded-xl px-2 py-1 text-xs text-ink">
-                <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[4px] border-2 border-fabpink" />
+                <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[5px] border-2 border-fabpink" />
                 <span className="min-w-0 flex-1 truncate">{phrase}</span>
               </div>
             ))}
@@ -108,7 +108,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
             <Mic size={16} strokeWidth={2} className="shrink-0 text-muted" />
           </div>
           <div className="flex justify-end">
-            <span className="rounded-[14px] bg-fabpink px-4 py-2 text-sm font-bold text-onaccent">
+            <span className="rounded-[14px] bg-fabpink px-4 py-2 text-sm font-semibold uppercase tracking-wide text-onaccent">
               Auto translate
             </span>
           </div>
@@ -117,26 +117,30 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
     ),
   },
   {
-    title: 'Filter, sort, and bulk actions',
-    body: 'Cycle through All, Favorites, Not learned, or Learned phrases. Sort your phrases by English, Translation, Date, or Custom. Manage categories, and Bulk edit several phrases at once.',
+    title: 'View, sort, and bulk actions',
+    body: 'Tap View to cycle through All, Favorites, Not learned, and Learned. Tap Sort to pick a field, flip its direction, or drag phrases into a custom order. Tap Category to filter or manage categories. Tap Bulk to select several phrases and act on them at once.',
     illustration: (
-      <div className="mx-auto grid w-full max-w-xs grid-cols-2 gap-2">
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-[14px] border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
-          <GraduationCap size={13} strokeWidth={2.5} />
-          Not learned
-        </span>
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-[14px] border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
-          <ListFilter size={13} strokeWidth={2.5} />
-          Sort
-        </span>
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-[14px] border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
-          <Tag size={13} strokeWidth={2.5} />
-          Category
-        </span>
-        <span className="flex h-8 items-center justify-center gap-1.5 rounded-[14px] border-2 border-fabpink bg-transparent px-2.5 text-[11px] font-bold uppercase tracking-wider text-fabpink">
-          <ListChecks size={13} strokeWidth={2.5} />
-          Bulk
-        </span>
+      <div className="mx-auto flex w-full max-w-xs flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <span className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[14px] border-2 border-hairline bg-surface px-2.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+            <GraduationCap size={14} strokeWidth={2} />
+            Not learned
+          </span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[14px] border-2 border-hairline bg-surface px-2.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+            <ListFilter size={14} strokeWidth={2} />
+            Sort
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[14px] border-2 border-hairline bg-surface px-2.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+            <Tag size={14} strokeWidth={2} />
+            Category
+          </span>
+          <span className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[14px] border-2 border-fabpink bg-fabpink px-2.5 text-[11px] font-bold uppercase tracking-wider text-onaccent">
+            <ListChecks size={14} strokeWidth={2} />
+            Bulk
+          </span>
+        </div>
       </div>
     ),
   },
@@ -146,28 +150,31 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
           "Tap the speaker icon to hear a phrase read aloud. Tap it again right after to hear it again, slower.",],
     illustration: (
       <div className="flex w-full flex-col items-center gap-3">
-        <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border-2 border-fabpink bg-surface px-4 py-3.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surfacehover text-fabpink">
-            <Volume2 size={20} strokeWidth={2} />
+        <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border-2 border-fabpink bg-surface px-3 py-2.5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-fabpink bg-fabpink text-onaccent">
+            <Volume2 size={18} strokeWidth={2} />
           </span>
-          <span className="flex-1 text-lg leading-tight">
-            <span className="text-muted">Hello </span>
-            <span className="font-bold text-ink">Bonjour</span>
+          <div className="min-w-0 flex-1 text-left">
+            <p className="truncate text-base font-semibold text-ink">Bonjour</p>
+            <p className="truncate text-sm text-muted">Hello</p>
+          </div>
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-[10px] bg-fabpink text-onaccent">
+            <Check size={15} strokeWidth={2.5} />
           </span>
         </div>
         <ArrowDown size={18} strokeWidth={2.5} className="text-muted" />
-        <div className="flex w-44 flex-col gap-1 rounded-2xl border-2 border-hairline bg-surface p-1.5 shadow-md">
-          <div className="flex items-center gap-2 rounded-[14px] px-2.5 py-2 text-sm text-ink">
-            <Check size={16} strokeWidth={2.5} className="text-fabpink" />
-            Learned
+        <div className="flex w-full max-w-xs flex-col gap-1.5 rounded-2xl border-2 border-fabpink bg-surface p-2">
+          <div className="flex h-[42px] w-full items-center gap-2.5 rounded-xl bg-surfacehover px-2.5 text-sm font-semibold text-ink">
+            <Check size={16} strokeWidth={2.5} className="text-accink" />
+            Mark as learned
           </div>
-          <div className="flex items-center gap-2 rounded-[14px] px-2.5 py-2 text-sm text-ink">
-            <Star size={16} strokeWidth={2.5} className="text-fabpink" />
-            Favorite
+          <div className="flex h-[42px] w-full items-center gap-2.5 rounded-xl bg-surfacehover px-2.5 text-sm font-semibold text-ink">
+            <Star size={16} strokeWidth={2.5} className="text-accink" />
+            Add to favorites
           </div>
-          <div className="flex items-center gap-2 rounded-[14px] px-2.5 py-2 text-sm text-ink">
-            <Pencil size={16} strokeWidth={2.5} className="text-muted" />
-            Edit
+          <div className="flex h-[42px] w-full items-center gap-2.5 rounded-xl bg-surfacehover px-2.5 text-sm font-semibold text-ink">
+            <Pencil size={16} strokeWidth={2.5} className="text-ink" />
+            Edit phrase
           </div>
         </div>
       </div>
