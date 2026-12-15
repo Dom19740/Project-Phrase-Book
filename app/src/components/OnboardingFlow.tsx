@@ -146,7 +146,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
   },
   {
     title: 'Learned, favorite, or edit',
-    body: ['Press and hold a phrase to mark it learned, favorite it, or edit it.',
+    body: ['Swipe a phrase left to mark it as Learned, right as Favorite. Press and hold to open the edit menu.',
           "Tap the speaker icon to hear a phrase read aloud. Tap it again right after to hear it again, slower.",],
     illustration: (
       <div className="flex w-full flex-col items-center gap-3">
