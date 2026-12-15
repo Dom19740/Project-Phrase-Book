@@ -33,7 +33,6 @@ final class PhraseWidgetTheme {
     final int backgroundRes;
     final int itemBackgroundRes;
     final int languageChipRes;
-    final int pillRes;
     final int fabRes;
     /** Chunky-square speaker button backgrounds, mirroring PhraseRow.tsx's filled (default) vs
      * outline (actively speaking) states. */
@@ -41,6 +40,14 @@ final class PhraseWidgetTheme {
     final int speakerOutlineRes;
     /** The small "learned" badge behind the check icon (PhraseRow.tsx's filled check pill). */
     final int badgeRes;
+    /** Mirrors PhraseList.tsx#triggerPillClass's two states for the filter pill: 'idle' (the "All"
+     * filter - border-hairline/bg-surface/text-ink, theme-only) and 'toggleOn' (any other filter -
+     * border-fabpink/bg-acctint/text-accink, accent-only - the app never re-themes fabpink/acctint
+     * for light vs dark, so unlike languageChipRes/fabRes these don't need a per-theme variant). */
+    final int filterIdleRes;
+    final int filterActiveRes;
+    final int filterIdleInk;
+    final int filterActiveInk;
 
     private PhraseWidgetTheme(
             boolean dark,
@@ -48,22 +55,26 @@ final class PhraseWidgetTheme {
             int backgroundRes,
             int itemBackgroundRes,
             int languageChipRes,
-            int pillRes,
             int fabRes,
             int speakerFillRes,
             int speakerOutlineRes,
-            int badgeRes) {
+            int badgeRes,
+            int filterIdleRes,
+            int filterActiveRes,
+            int filterActiveInk) {
         this.dark = dark;
         this.accent = accent;
         this.onAccent = readableTextOn(accent);
         this.backgroundRes = backgroundRes;
         this.itemBackgroundRes = itemBackgroundRes;
         this.languageChipRes = languageChipRes;
-        this.pillRes = pillRes;
         this.fabRes = fabRes;
         this.speakerFillRes = speakerFillRes;
         this.speakerOutlineRes = speakerOutlineRes;
         this.badgeRes = badgeRes;
+        this.filterIdleRes = filterIdleRes;
+        this.filterActiveRes = filterActiveRes;
+        this.filterActiveInk = filterActiveInk;
         if (dark) {
             surface = Color.parseColor("#1E1E1E");
             surfaceHover = Color.parseColor("#292929");
@@ -77,6 +88,7 @@ final class PhraseWidgetTheme {
             ink = Color.parseColor("#18181B");
             muted = Color.parseColor("#6B7280");
         }
+        this.filterIdleInk = ink;
     }
 
     static PhraseWidgetTheme resolve(Context context) {
@@ -85,42 +97,52 @@ final class PhraseWidgetTheme {
 
         int accent;
         int chipRes;
-        int pillRes;
         int fabRes;
         int speakerFillRes;
         int speakerOutlineRes;
         int badgeRes;
+        int filterActiveRes;
+        int filterActiveInk;
         if (TEAL_HEX.equalsIgnoreCase(rawAccentHex)) {
             accent = Color.parseColor(TEAL_HEX);
             chipRes = dark ? R.drawable.widget_language_chip_dark_teal : R.drawable.widget_language_chip_light_teal;
-            pillRes = chipRes;
             fabRes = R.drawable.widget_fab_teal;
             speakerFillRes = R.drawable.widget_speaker_fill_teal;
             speakerOutlineRes = R.drawable.widget_speaker_outline_teal;
             badgeRes = R.drawable.widget_badge_teal;
+            filterActiveRes = R.drawable.widget_filter_pill_active_teal;
+            // Java port of App.tsx#ACCENT_TOKENS['#71e3ca'].accInkLight/accInkDark.
+            filterActiveInk = dark ? Color.parseColor("#71E3CA") : Color.parseColor("#13766A");
         } else if (LEMON_HEX.equalsIgnoreCase(rawAccentHex)) {
             accent = dark ? Color.parseColor(LEMON_HEX) : OLIVE;
             chipRes = dark ? R.drawable.widget_language_chip_dark_lemon : R.drawable.widget_language_chip_light_olive;
-            pillRes = chipRes;
             fabRes = dark ? R.drawable.widget_fab_lemon : R.drawable.widget_fab_olive;
             speakerFillRes = dark ? R.drawable.widget_speaker_fill_lemon : R.drawable.widget_speaker_fill_olive;
             speakerOutlineRes = dark ? R.drawable.widget_speaker_outline_lemon : R.drawable.widget_speaker_outline_olive;
             badgeRes = dark ? R.drawable.widget_badge_lemon : R.drawable.widget_badge_olive;
+            filterActiveRes = R.drawable.widget_filter_pill_active_lemon;
+            // Java port of App.tsx#ACCENT_TOKENS['#c6ff3d'].accInkLight/accInkDark - note this is
+            // its own hand-picked green, not the same hex as the OLIVE used for solid fills above.
+            filterActiveInk = dark ? Color.parseColor("#C6FF3D") : Color.parseColor("#3D7A12");
         } else {
             accent = DEFAULT_ACCENT;
             chipRes = dark ? R.drawable.widget_language_chip_dark_pink : R.drawable.widget_language_chip_light_pink;
-            pillRes = chipRes;
             fabRes = R.drawable.widget_fab_pink;
             speakerFillRes = R.drawable.widget_speaker_fill_pink;
             speakerOutlineRes = R.drawable.widget_speaker_outline_pink;
             badgeRes = R.drawable.widget_badge_pink;
+            filterActiveRes = R.drawable.widget_filter_pill_active_pink;
+            // Java port of App.tsx#ACCENT_TOKENS['#EC1D8B'].accInkLight/accInkDark.
+            filterActiveInk = dark ? Color.parseColor("#EC1D8B") : Color.parseColor("#C0106F");
         }
 
         int backgroundRes = dark ? R.drawable.widget_background_dark : R.drawable.widget_background_light;
         int itemBackgroundRes = dark ? R.drawable.widget_item_background_dark : R.drawable.widget_item_background_light;
+        int filterIdleRes = dark ? R.drawable.widget_filter_pill_idle_dark : R.drawable.widget_filter_pill_idle_light;
 
         return new PhraseWidgetTheme(
-                dark, accent, backgroundRes, itemBackgroundRes, chipRes, pillRes, fabRes, speakerFillRes, speakerOutlineRes, badgeRes);
+                dark, accent, backgroundRes, itemBackgroundRes, chipRes, fabRes, speakerFillRes, speakerOutlineRes,
+                badgeRes, filterIdleRes, filterActiveRes, filterActiveInk);
     }
 
     private static boolean resolveDark(Context context) {

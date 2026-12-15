@@ -165,8 +165,9 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
             views.setOnClickPendingIntent(R.id.quick_add_button, quickAddPendingIntent(context, appWidgetId, activeLanguage.code));
 
             String filter = PhraseWidgetPrefs.getFilter(context, appWidgetId);
-            views.setTextViewText(R.id.filter_pill, context.getString(filterLabelRes(filter)));
+            views.setTextViewText(R.id.filter_pill_text, context.getString(filterLabelRes(filter)));
             views.setOnClickPendingIntent(R.id.filter_pill, togglePendingIntent(context, appWidgetId));
+            applyFilterPillTheme(views, theme, filter);
 
             Intent listIntent = new Intent(context, PhraseWidgetService.class);
             listIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
@@ -192,11 +193,21 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
     private static void applyTheme(RemoteViews views, PhraseWidgetTheme theme) {
         views.setInt(R.id.widget_root, "setBackgroundResource", theme.backgroundRes);
         views.setInt(R.id.language_chip, "setBackgroundResource", theme.languageChipRes);
-        views.setInt(R.id.filter_pill, "setBackgroundResource", theme.pillRes);
-        views.setTextColor(R.id.filter_pill, theme.accent);
         views.setTextColor(R.id.empty_view, theme.muted);
         views.setInt(R.id.quick_add_button, "setBackgroundResource", theme.fabRes);
         views.setInt(R.id.quick_add_button, "setColorFilter", theme.onAccent);
+    }
+
+    /** Mirrors PhraseList.tsx#triggerPillClass(learnedFilter === 'all' ? 'idle' : 'toggleOn') and
+     * its LearnedFilterIcon - "All" gets the neutral bordered look, every other filter gets the
+     * accent-tinted "on" look, each with its own icon. */
+    private static void applyFilterPillTheme(RemoteViews views, PhraseWidgetTheme theme, String filter) {
+        boolean active = !PhraseWidgetPrefs.FILTER_ALL.equals(filter);
+        int ink = active ? theme.filterActiveInk : theme.filterIdleInk;
+        views.setInt(R.id.filter_pill, "setBackgroundResource", active ? theme.filterActiveRes : theme.filterIdleRes);
+        views.setTextColor(R.id.filter_pill_text, ink);
+        views.setImageViewResource(R.id.filter_pill_icon, filterIconRes(filter));
+        views.setInt(R.id.filter_pill_icon, "setColorFilter", ink);
     }
 
     /** Mirrors PhraseList.tsx#LEARNED_FILTER_LABEL's four labels. */
@@ -205,6 +216,14 @@ public class PhraseWidgetProvider extends AppWidgetProvider {
         if (PhraseWidgetPrefs.FILTER_LEARNED.equals(filter)) return R.string.widget_filter_learned;
         if (PhraseWidgetPrefs.FILTER_ALL.equals(filter)) return R.string.widget_filter_all;
         return R.string.widget_filter_unlearned;
+    }
+
+    /** Mirrors PhraseList.tsx#LearnedFilterIcon's four icons (GraduationCap/Check/Star/Eye). */
+    private static int filterIconRes(String filter) {
+        if (PhraseWidgetPrefs.FILTER_FAVORITES.equals(filter)) return R.drawable.ic_widget_star;
+        if (PhraseWidgetPrefs.FILTER_LEARNED.equals(filter)) return R.drawable.ic_widget_check;
+        if (PhraseWidgetPrefs.FILTER_ALL.equals(filter)) return R.drawable.ic_widget_filter_eye;
+        return R.drawable.ic_widget_filter_cap;
     }
 
     private static PhraseWidgetDb.LanguageRow resolveActiveLanguage(Context context, int appWidgetId, List<PhraseWidgetDb.LanguageRow> languages) {

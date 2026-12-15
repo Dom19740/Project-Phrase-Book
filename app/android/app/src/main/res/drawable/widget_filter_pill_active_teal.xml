@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mirrors PhraseList.tsx#triggerPillClass's 'toggleOn' state (border-fabpink bg-acctint),
+     tint alpha taken from App.tsx#ACCENT_TOKENS accTint. Theme-independent, like the app's own
+     color-fabpink/acc-tint custom properties, which don't branch on light/dark. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#2E71E3CA" />
+    <corners android:radius="8dp" />
+    <stroke android:width="2dp" android:color="#71E3CA" />
+</shape>

@@ -16,6 +16,6 @@ export default defineConfig({
     // The sql.js/@capacitor-community/sqlite bundle is inherently over Vite's
     // default 500 kB limit; code-splitting it further adds complexity without
     // reducing what the browser has to load on first paint.
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 1000,
   },
 })

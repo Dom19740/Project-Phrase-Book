@@ -274,8 +274,11 @@ function Shell() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    syncStatusBarStyle(theme)
   }, [theme])
+
+  useEffect(() => {
+    syncStatusBarStyle(headerIsDark)
+  }, [headerIsDark])
 
   useEffect(() => {
     document.documentElement.style.setProperty('--color-fabpink', appliedAccent)
@@ -375,10 +378,11 @@ function Shell() {
   const editingLanguageName = editingLanguage?.name ?? ''
 
   return (
-    <div
-      className="flex h-full flex-col bg-appbg text-ink"
-      style={{ paddingTop: 'var(--safe-area-inset-top, 0px)' }}
-    >
+    <div className="flex h-full flex-col bg-appbg text-ink">
+      {/* Fills the status bar's reserved area with the header's own color - Android 15+ forces
+          edge-to-edge (the OS won't paint the bar itself), so this is what makes the status bar
+          read as matching the header instead of the app background behind it. */}
+      <div className="shrink-0" style={{ height: 'var(--safe-area-inset-top, 0px)', backgroundColor: headerBg }} />
       <LanguageTabs
         menu={
           <div className="relative shrink-0">
