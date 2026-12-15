@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { ChevronDown, Mic, RefreshCw, Star, X } from 'lucide-react'
+import { ChevronDown, Mic, RefreshCw, Star, Volume2, X } from 'lucide-react'
 import type { Category, Language } from '../db/types'
 import { getLanguageFlag, getSpeechLocale } from '../lib/languageFlags'
 import { pillClass } from '../lib/pillStyles'
+import { speak } from '../lib/tts'
 import { translateAlternatives, translatePhrase } from '../lib/translateApi'
+import { useSpeakRate } from '../lib/useSpeakRate'
 import { useSpeechToText } from '../lib/useSpeechToText'
 import { PopoutSelect } from './PopoutSelect'
 import { Button } from './ui/Button'
@@ -42,8 +44,10 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
   const [alternatives, setAlternatives] = useState<Record<number, string[]>>({})
   const [loadingAlternatives, setLoadingAlternatives] = useState<Record<number, boolean>>({})
   const [alternativesError, setAlternativesError] = useState<Record<number, string>>({})
+  const [speakingLangId, setSpeakingLangId] = useState<number | null>(null)
 
   const speech = useSpeechToText()
+  const nextSpeakRate = useSpeakRate()
 
   const canSubmit =
     english.trim().length > 0 && (categoryChoice !== NEW_CATEGORY || newCategory.trim().length > 0) && selectedLanguageIds.size > 0
@@ -95,6 +99,17 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
       setAlternativesError((prev) => ({ ...prev, [lang.id]: err instanceof Error ? err.message : 'Translation failed' }))
     } finally {
       setLoadingAlternatives((prev) => ({ ...prev, [lang.id]: false }))
+    }
+  }
+
+  async function handleSpeak(lang: Language) {
+    const text = (translationText[lang.id] ?? '').trim()
+    if (!text) return
+    setSpeakingLangId(lang.id)
+    try {
+      await speak(text, lang.code, nextSpeakRate(lang.id))
+    } finally {
+      setSpeakingLangId(null)
     }
   }
 
@@ -279,11 +294,25 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
                       value={translationText[lang.id] ?? ''}
                       onChange={(e) => setTranslationText((prev) => ({ ...prev, [lang.id]: e.target.value }))}
                       className={`w-full rounded-[14px] px-3 py-3 text-base ${fieldClass} ${
-                        translationText[lang.id] && speech.supported ? 'pr-16' : translationText[lang.id] || speech.supported ? 'pr-9' : ''
+                        translationText[lang.id] ? (speech.supported ? 'pr-24' : 'pr-16') : speech.supported ? 'pr-9' : ''
                       }`}
                       placeholder={speech.activeId === micId ? 'Listening…' : 'Type or record translation'}
                     />
                     <div className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
+                      {translationText[lang.id] && (
+                        <button
+                          type="button"
+                          onClick={() => handleSpeak(lang)}
+                          disabled={speakingLangId === lang.id}
+                          aria-label={`Speak ${lang.name} translation`}
+                          title="Speak"
+                          className={`rounded-[10px] p-1.5 transition-all active:scale-90 ${
+                            speakingLangId === lang.id ? 'text-fabpink' : 'text-muted hover:bg-surfacehover'
+                          }`}
+                        >
+                          <Volume2 size={14} strokeWidth={2} />
+                        </button>
+                      )}
                       {translationText[lang.id] && (
                         <button
                           type="button"

@@ -118,7 +118,7 @@ const ALL_HOWTO_PAGES: HowToPage[] = [
   },
   {
     title: 'View, sort, and bulk actions',
-    body: 'Tap View to cycle through All, Favorites, Not learned, and Learned. Tap Sort to pick a field, flip its direction, or drag phrases into a custom order. Tap Category to filter or manage categories. Tap Bulk to select several phrases and act on them at once.',
+    body: 'Cycle through All, Favorites, Not learned, and Learned phrases. Sort phrases by English, Translation or Most Recent, or drag phrases into a custom order. Filter or manage categories. Bulk select phrases and act on them at once.',
     illustration: (
       <div className="mx-auto flex w-full max-w-xs flex-col gap-2">
         <div className="flex items-center gap-2">

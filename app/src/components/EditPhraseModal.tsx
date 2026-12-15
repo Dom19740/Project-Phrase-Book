@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { Check, Copy, Mic, RefreshCw, Save, Trash2 } from 'lucide-react'
+import { Check, Copy, Mic, RefreshCw, Save, Trash2, Volume2 } from 'lucide-react'
 import type { Category, Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag, getSpeechLocale } from '../lib/languageFlags'
 import { pillClass } from '../lib/pillStyles'
+import { speak } from '../lib/tts'
 import { translateAlternatives } from '../lib/translateApi'
+import { useSpeakRate } from '../lib/useSpeakRate'
 import { useSpeechToText } from '../lib/useSpeechToText'
 import { PopoutSelect } from './PopoutSelect'
 import { Button } from './ui/Button'
@@ -57,7 +59,9 @@ export function EditPhraseModal({
   const [copyPanelOpen, setCopyPanelOpen] = useState(false)
   const [copyTargetIds, setCopyTargetIds] = useState<Set<number>>(new Set())
   const [copying, setCopying] = useState(false)
+  const [speakingTranslation, setSpeakingTranslation] = useState(false)
   const speech = useSpeechToText()
+  const nextSpeakRate = useSpeakRate()
 
   const otherLanguages = languages.filter((l) => l.id !== phrase.languageId)
 
@@ -89,6 +93,16 @@ export function EditPhraseModal({
       setTimeout(() => setCopiedField((f) => (f === field ? null : f)), 1500)
     } catch (err) {
       console.error('Copy failed', err)
+    }
+  }
+
+  async function handleSpeakTranslation() {
+    if (!text.trim()) return
+    setSpeakingTranslation(true)
+    try {
+      await speak(text.trim(), languageCode, nextSpeakRate(phrase.translationId))
+    } finally {
+      setSpeakingTranslation(false)
     }
   }
 
@@ -198,7 +212,9 @@ export function EditPhraseModal({
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                className={`w-full rounded-[14px] pl-3 py-3 text-base ${fieldClass} ${speech.supported ? 'pr-16' : 'pr-10'}`}
+                className={`w-full rounded-[14px] pl-3 py-3 text-base ${fieldClass} ${
+                  speech.supported && text ? 'pr-24' : speech.supported || text ? 'pr-16' : 'pr-10'
+                }`}
                 placeholder={speech.activeId === 'text' ? 'Listening…' : 'Leave blank if not translated yet'}
               />
               {speech.supported && (
@@ -207,11 +223,25 @@ export function EditPhraseModal({
                   onClick={() => (speech.activeId === 'text' ? speech.stop() : speech.start('text', getSpeechLocale(languageCode), setText))}
                   aria-label={speech.activeId === 'text' ? 'Stop recording' : `Record ${languageName} translation`}
                   title={speech.activeId === 'text' ? 'Stop recording' : 'Record'}
-                  className={`absolute right-9 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 transition-all active:scale-90 ${
+                  className={`absolute ${text ? 'right-16' : 'right-9'} top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 transition-all active:scale-90 ${
                     speech.activeId === 'text' ? 'text-red-500 animate-pulse' : 'text-muted hover:bg-surfacehover'
                   }`}
                 >
                   <Mic size={16} strokeWidth={2} />
+                </button>
+              )}
+              {text && (
+                <button
+                  type="button"
+                  onClick={handleSpeakTranslation}
+                  disabled={speakingTranslation}
+                  aria-label={`Speak ${languageName} translation`}
+                  title="Speak"
+                  className={`absolute right-9 top-1/2 -translate-y-1/2 rounded-[10px] p-1.5 transition-all active:scale-90 ${
+                    speakingTranslation ? 'text-fabpink' : 'text-muted hover:bg-surfacehover'
+                  }`}
+                >
+                  <Volume2 size={16} strokeWidth={2} />
                 </button>
               )}
               <button
