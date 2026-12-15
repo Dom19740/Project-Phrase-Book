@@ -440,7 +440,7 @@ export function AddLanguageModal({ languages, activeLanguageId, getLanguagePhras
                 onChange={(e) => setShareCodeInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
                 placeholder="Or paste a share code"
-                className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
+                className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-appbg text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
               />
               <Button
                 variant="outline"

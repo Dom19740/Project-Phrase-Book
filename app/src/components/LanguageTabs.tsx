@@ -150,7 +150,7 @@ export function LanguageTabs({
 
         <div
           className={`absolute inset-y-0 right-0 z-10 flex h-11 items-center overflow-hidden rounded-xl transition-[width,background-color] duration-300 ease-out ${
-            searchExpanded ? 'w-full bg-surface' : 'w-11 bg-ctlbg'
+            searchExpanded ? 'w-full bg-appbg' : 'w-11 bg-ctlbg'
           }`}
         >
           <button

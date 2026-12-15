@@ -34,7 +34,7 @@ export function LanguageSearchList({ disabledCodes, onChoose, highlightCode, dis
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search languages"
-          className="w-full rounded-[14px] border-2 border-hairline bg-transparent text-ink pl-10 pr-10 py-3 text-base outline-none focus:border-fabpink transition-all"
+          className="w-full rounded-[14px] border-2 border-hairline bg-appbg text-ink pl-10 pr-10 py-3 text-base outline-none focus:border-fabpink transition-all"
         />
         {search && (
           <button

@@ -93,7 +93,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && saveEdit()}
-                    className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
+                    className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-appbg text-ink px-3 py-2 text-sm outline-none focus:border-fabpink transition-all"
                   />
                   <button
                     onClick={saveEdit}
@@ -148,7 +148,7 @@ export function ManageCategoriesPanel({ categories, onClose, onCreate, onRename,
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
-            className="h-11 flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 text-base outline-none focus:border-fabpink transition-all"
+            className="h-11 flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-appbg text-ink px-3 text-base outline-none focus:border-fabpink transition-all"
             placeholder="e.g. Emergencies"
           />
           <button

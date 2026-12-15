@@ -2,20 +2,14 @@ import { useState } from 'react'
 import { Check, Copy, Star, StarOff, Tag, Trash2, XCircle } from 'lucide-react'
 import type { Category, Language } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
+import { pillClass as sharedPillClass } from '../lib/pillStyles'
 import { PopoutSelect } from './PopoutSelect'
 import { Button } from './ui/Button'
 
 const NEW_CATEGORY = '__new__'
 
-const PILL_BASE =
-  'flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:active:scale-100'
-
 function pillClass(active: boolean) {
-  return `${PILL_BASE} ${
-    active
-      ? 'border-fabpink bg-fabpink text-onaccent'
-      : 'border-hairline text-muted hover:bg-surfacehover disabled:hover:bg-transparent'
-  }`
+  return `flex items-center gap-1 active:scale-95 disabled:opacity-40 disabled:active:scale-100 ${sharedPillClass(active, 'accent')}`
 }
 
 interface Props {
@@ -130,7 +124,7 @@ export function BulkActionBar({
             disabled={selectedCount === 0}
             aria-label="Delete"
             title="Delete"
-            className={panel === 'delete' ? pillClass(true) : `${PILL_BASE} border-hairline text-muted hover:bg-surfacehover`}
+            className={pillClass(panel === 'delete')}
           >
             <Trash2 size={16} strokeWidth={2} />
           </button>
@@ -192,7 +186,7 @@ export function BulkActionBar({
                       value={newCategory}
                       onChange={(e) => setNewCategory(e.target.value)}
                       placeholder="New category name"
-                      className="w-full mb-2 rounded-xl border-2 border-hairline bg-transparent text-ink px-3 py-2.5 text-sm outline-none focus:border-fabpink transition-all"
+                      className="w-full mb-2 rounded-xl border-2 border-hairline bg-appbg text-ink px-3 py-2.5 text-sm outline-none focus:border-fabpink transition-all"
                     />
                   )}
                   <Button onClick={applyCategory} disabled={busy || (categoryChoice === NEW_CATEGORY && !newCategory.trim())} className="w-full px-3.5 py-2.5 text-sm font-medium">
@@ -221,10 +215,8 @@ export function BulkActionBar({
                           >
                             <span
                               aria-hidden="true"
-                              className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
-                            >
-                              {checked && <Check size={12} strokeWidth={3} className="text-onaccent" />}
-                            </span>
+                              className={`size-[18px] shrink-0 rounded-full border-2 border-fabpink transition-colors ${checked ? 'bg-fabpink' : ''}`}
+                            />
                             <span aria-hidden="true">{getLanguageFlag(lang.code)}</span>
                             {lang.name}
                           </button>

@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react'
 import type { Category, Language, PhraseListItem } from '../db/types'
+import { pillClass } from '../lib/pillStyles'
 import { usePersistedState } from '../lib/usePersistedState'
 import { syncWidgetFavoritesOnTop, syncWidgetGroupByCategory, syncWidgetSortMode } from '../lib/widgetRefresh'
 import { BulkActionBar } from './BulkActionBar'
@@ -105,7 +106,13 @@ function SortIcon({ mode }: { mode: SortMode }) {
 function SortDirectionIcon({ mode }: { mode: SortMode }) {
   if (mode === 'custom') return null
   const asc = mode.endsWith('asc')
-  return <span className={SORT_ICON_BOX}>{asc ? <ArrowUp size={16} strokeWidth={2} /> : <ArrowDown size={16} strokeWidth={2} />}</span>
+  // Date keeps the literal-direction reading (oldest->newest points up, newest->oldest points
+  // down - "newest added" sorts down since newer items were added later/further down in time).
+  // English/translation A-Z vs Z-A read the opposite way round: A>Z points down (the list reads
+  // top-to-bottom in that order), Z>A points up.
+  const isDate = mode.startsWith('date')
+  const pointsUp = isDate ? asc : !asc
+  return <span className={SORT_ICON_BOX}>{pointsUp ? <ArrowUp size={16} strokeWidth={2} /> : <ArrowDown size={16} strokeWidth={2} />}</span>
 }
 
 type SortField = 'english' | 'translation' | 'date'
@@ -441,16 +448,14 @@ export function PhraseList({
           e.stopPropagation()
           toggleSelectGroup(items)
         }}
-        className="shrink-0 flex items-center justify-center size-6"
+        className="shrink-0 flex items-center justify-center size-8"
       >
         <span
           aria-hidden="true"
-          className={`flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-fabpink transition-colors ${
+          className={`size-6 shrink-0 rounded-full border-[2.5px] border-fabpink transition-colors ${
             state === 'all' ? 'bg-fabpink' : state === 'some' ? 'bg-fabpink/40' : ''
           }`}
-        >
-          {state === 'all' && <Check size={12} strokeWidth={3} className="text-onaccent" />}
-        </span>
+        />
       </span>
     )
   }
@@ -464,10 +469,16 @@ export function PhraseList({
   }
 
   // Tapping a sort field pill a second time flips its direction instead of needing a separate
-  // asc/desc pill per field - switching to a different field always starts it ascending.
+  // asc/desc pill per field - switching to a different field starts it at whichever direction
+  // reads as a down arrow (see SortDirectionIcon), so every pill points down by default: "asc" for
+  // English/translation (A>Z), "desc" for date (newest added).
+  function defaultDirectionFor(field: SortField): 'asc' | 'desc' {
+    return field === 'date' ? 'desc' : 'asc'
+  }
+
   function toggleSortField(field: SortField) {
     const isActive = sortFieldOf(sortMode) === field
-    const direction = isActive && sortMode.endsWith('asc') ? 'desc' : 'asc'
+    const direction = isActive ? (sortMode.endsWith('asc') ? 'desc' : 'asc') : defaultDirectionFor(field)
     setSortMode(`${field}-${direction}` as SortMode)
   }
 
@@ -541,12 +552,12 @@ export function PhraseList({
                 >
                   <span>{group.categoryName}</span>
                   <span className="flex items-center gap-1.5">
-                    {selectionMode && renderGroupCheckbox(group.items)}
                     {isCollapsed ? (
                       <ChevronRight size={16} strokeWidth={2} className="text-muted" />
                     ) : (
                       <ChevronDown size={16} strokeWidth={2} className="text-muted" />
                     )}
+                    {selectionMode && renderGroupCheckbox(group.items)}
                   </span>
                 </button>
               )}
@@ -650,16 +661,14 @@ export function PhraseList({
                       <div className="flex flex-wrap gap-1.5">
                         {SORT_FIELDS.map(({ field, label }) => {
                           const active = sortFieldOf(sortMode) === field
-                          const directionMode = (active ? sortMode : `${field}-asc`) as SortMode
+                          const directionMode = (active ? sortMode : `${field}-${defaultDirectionFor(field)}`) as SortMode
                           return (
                             <button
                               key={field}
                               type="button"
                               onClick={() => toggleSortField(field)}
                               aria-pressed={active}
-                              className={`flex items-center gap-0.5 rounded-xl border-2 border-fabpink px-2 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
-                                active ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink'
-                              }`}
+                              className={`flex items-center gap-0.5 ${pillClass(active, 'accent')}`}
                             >
                               <SortIcon mode={directionMode} />
                               <SortDirectionIcon mode={directionMode} />
@@ -678,9 +687,7 @@ export function PhraseList({
                               type="button"
                               onClick={() => setSortMode(option.value)}
                               aria-pressed={selected}
-                              className={`flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
-                                selected ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink'
-                              }`}
+                              className={`flex shrink-0 items-center gap-1.5 ${pillClass(selected, 'accent')}`}
                             >
                               {option.shortLabel}
                               <span className="sr-only">{option.label}</span>
@@ -808,19 +815,19 @@ export function PhraseList({
               <div>
                 <button
                   onClick={() => setPrimaryExpanded((v) => !v)}
-                  className="flex w-full items-center justify-between pb-2 pt-[22px] px-1 text-left text-sm font-bold uppercase tracking-[0.08em] text-ink"
+                  className="flex w-full items-center justify-between pb-2 pt-[22px] pl-1 text-left text-sm font-bold uppercase tracking-[0.08em] text-ink"
                 >
                   <span className="flex items-baseline gap-1.5">
                     <span>{primaryLabel}</span>
                     <span className="text-accink">{primaryItems.length}</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    {selectionMode && renderGroupCheckbox(primaryItems)}
                     {primaryExpanded ? (
                       <ChevronDown size={16} strokeWidth={2} className="text-accink" />
                     ) : (
                       <ChevronRight size={16} strokeWidth={2} className="text-accink" />
                     )}
+                    {selectionMode && renderGroupCheckbox(primaryItems)}
                   </span>
                 </button>
                 <div className="menu-panel-reveal" data-open={primaryExpanded} aria-hidden={!primaryExpanded}>
@@ -833,19 +840,19 @@ export function PhraseList({
             <div className="pt-3">
               <button
                 onClick={() => setSecondaryExpanded((v) => !v)}
-                className="flex w-full items-center justify-between pb-2 pt-[22px] px-1 text-left text-sm font-bold uppercase tracking-[0.08em] text-ink"
+                className="flex w-full items-center justify-between pb-2 pt-[22px] pl-1 text-left text-sm font-bold uppercase tracking-[0.08em] text-ink"
               >
                 <span className="flex items-baseline gap-1.5">
                   <span>{secondaryLabel}</span>
                   <span className="text-accink">{secondaryItems.length}</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  {selectionMode && renderGroupCheckbox(secondaryItems)}
                   {secondaryExpanded ? (
                     <ChevronDown size={16} strokeWidth={2} className="text-accink" />
                   ) : (
                     <ChevronRight size={16} strokeWidth={2} className="text-accink" />
                   )}
+                  {selectionMode && renderGroupCheckbox(secondaryItems)}
                 </span>
               </button>
               <div className="menu-panel-reveal" data-open={secondaryExpanded} aria-hidden={!secondaryExpanded}>

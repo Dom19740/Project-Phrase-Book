@@ -106,117 +106,123 @@ export function PhraseRow({
   }
 
   return (
-    <motion.div
-      ref={rowRef}
-      whileTap={{ scale: 0.99 }}
-      transition={motionSafeSpring(spatialFast, reducedMotion)}
-      className={`relative overflow-hidden rounded-2xl select-none transition-colors ${
-        selectionMode && selected ? 'bg-acctint' : dragging ? 'bg-surfacehover' : 'bg-surface'
-      }`}
-    >
-      <div
-        className="relative flex cursor-pointer items-center gap-3 pl-[10px] pr-[12px] py-[10px] [-webkit-touch-callout:none]"
-        onClick={handleClick}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-        onContextMenu={(e) => e.preventDefault()}
-        title={selectionMode ? 'Tap to select' : 'Press and hold for options'}
+    <div className="flex items-center gap-1.5">
+      <motion.div
+        ref={rowRef}
+        whileTap={{ scale: 0.99 }}
+        transition={motionSafeSpring(spatialFast, reducedMotion)}
+        className={`relative min-w-0 flex-1 overflow-hidden rounded-2xl select-none transition-colors ${
+          selectionMode && selected ? 'bg-acctint' : dragging ? 'bg-surfacehover' : 'bg-surface'
+        }`}
       >
-        <button
-          type="button"
-          onClick={async (e) => {
-            e.stopPropagation()
-            setSpeaking(true)
-            try {
-              await speak(phrase.text, languageCode, nextSpeakRate(phrase.translationId))
-            } finally {
-              setSpeaking(false)
-            }
-          }}
-          disabled={!phrase.text}
-          className={`flex shrink-0 size-11 items-center justify-center rounded-xl text-onaccent disabled:opacity-25 transition-colors ${
-            speaking ? 'bg-accdeep' : 'bg-fabpink'
-          }`}
-          aria-label="Speak phrase"
-          title="Speak"
+        <div
+          className="relative flex cursor-pointer items-center gap-3 pl-[10px] pr-[12px] py-[10px] [-webkit-touch-callout:none]"
+          onClick={handleClick}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          onContextMenu={(e) => e.preventDefault()}
+          title={selectionMode ? 'Tap to select' : 'Press and hold for options'}
         >
-          <Volume2 size={21} strokeWidth={2} />
-        </button>
-
-        <div className="min-w-0 flex-1 py-0.5">
-          <div className="sm:truncate text-base leading-6">
-            {displayedTranslation ? (
-              <span className="font-semibold text-ink">{displayedTranslation}</span>
-            ) : translating ? (
-              <span className="inline-flex items-center gap-1 italic text-muted">
-                <LoadingIndicator size={12} className="text-fabpink" />
-                Translating&hellip;
-              </span>
-            ) : (
-              <span className="italic text-muted">needs translation</span>
-            )}
-          </div>
-          <div className="sm:truncate flex items-center gap-1 text-sm leading-5 text-muted">
-            {phrase.favorite && <Star size={13} strokeWidth={2} fill="currentColor" className="shrink-0 text-fabpink" aria-label="Favorite" />}
-            <span className="truncate">{phrase.english}</span>
-          </div>
-        </div>
-
-        <div className="shrink-0 flex items-center justify-end gap-0.5">
-          {phrase.learned && (
-            <span
-              aria-label="Learned"
-              className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-fabpink text-onaccent"
-            >
-              <Check size={18} strokeWidth={2.5} />
-            </span>
-          )}
-          {selectionMode && (
-            <div className="shrink-0 flex items-center justify-center size-8" role="checkbox" aria-checked={selected}>
-              <span
-                className={`flex size-7 shrink-0 items-center justify-center rounded-full border-[2.5px] border-fabpink transition-colors ${
-                  selected ? 'bg-fabpink' : ''
-                }`}
-              >
-                {selected && <Check size={16} strokeWidth={3} className="text-onaccent" />}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {dragHandleProps && !selectionMode && (
           <button
             type="button"
-            onPointerDown={(e) => {
+            onClick={async (e) => {
               e.stopPropagation()
-              dragHandleProps.onPointerDown(e)
+              setSpeaking(true)
+              try {
+                await speak(phrase.text, languageCode, nextSpeakRate(phrase.translationId))
+              } finally {
+                setSpeaking(false)
+              }
             }}
-            onClick={(e) => e.stopPropagation()}
-            className="shrink-0 touch-none rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:cursor-grabbing cursor-grab"
-            aria-label="Drag to reorder"
-            title="Drag to reorder"
+            disabled={!phrase.text}
+            className={`flex shrink-0 size-11 items-center justify-center rounded-xl border-2 disabled:opacity-25 transition-colors ${
+              speaking ? 'border-fabpink bg-transparent text-fabpink' : 'border-fabpink bg-fabpink text-onaccent'
+            }`}
+            aria-label="Speak phrase"
+            title="Speak"
           >
-            <GripVertical size={16} strokeWidth={2} />
+            <Volume2 size={21} strokeWidth={2} />
           </button>
-        )}
-      </div>
 
-      {actionSheetOpen && (
-        <PhraseActionSheet
-          phrase={phrase}
-          otherLanguages={otherLanguages}
-          onToggleLearned={() => onToggleLearned(phrase.translationId, !phrase.learned)}
-          onToggleFavorite={() => onToggleFavorite(phrase.translationId, !phrase.favorite)}
-          onEdit={() => onEdit(phrase)}
-          onDeleteOneLanguage={onDeleteOneLanguage}
-          onDeleteAllLanguages={onDeleteAllLanguages}
-          onCopyToLanguages={onCopyToLanguages}
-          onClose={() => setActionSheetOpen(false)}
-        />
+          <div className="min-w-0 flex-1 py-0.5">
+            <div className="sm:truncate text-base leading-6">
+              {displayedTranslation ? (
+                <span className="font-semibold text-ink">{displayedTranslation}</span>
+              ) : translating ? (
+                <span className="inline-flex items-center gap-1 italic text-muted">
+                  <LoadingIndicator size={12} className="text-fabpink" />
+                  Translating&hellip;
+                </span>
+              ) : (
+                <span className="italic text-muted">needs translation</span>
+              )}
+            </div>
+            <div className="sm:truncate flex items-center gap-1 text-sm leading-5 text-muted">
+              {phrase.favorite && <Star size={13} strokeWidth={2} fill="currentColor" className="shrink-0 text-fabpink" aria-label="Favorite" />}
+              <span className="truncate">{phrase.english}</span>
+            </div>
+          </div>
+
+          <div className="shrink-0 flex items-center justify-end gap-0.5">
+            {phrase.learned && (
+              <span
+                aria-label="Learned"
+                className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-fabpink text-onaccent"
+              >
+                <Check size={18} strokeWidth={2.5} />
+              </span>
+            )}
+          </div>
+
+          {dragHandleProps && !selectionMode && (
+            <button
+              type="button"
+              onPointerDown={(e) => {
+                e.stopPropagation()
+                dragHandleProps.onPointerDown(e)
+              }}
+              onClick={(e) => e.stopPropagation()}
+              className="shrink-0 touch-none rounded-[10px] p-1.5 text-muted hover:bg-surfacehover active:cursor-grabbing cursor-grab"
+              aria-label="Drag to reorder"
+              title="Drag to reorder"
+            >
+              <GripVertical size={16} strokeWidth={2} />
+            </button>
+          )}
+        </div>
+
+        {actionSheetOpen && (
+          <PhraseActionSheet
+            phrase={phrase}
+            otherLanguages={otherLanguages}
+            onToggleLearned={() => onToggleLearned(phrase.translationId, !phrase.learned)}
+            onToggleFavorite={() => onToggleFavorite(phrase.translationId, !phrase.favorite)}
+            onEdit={() => onEdit(phrase)}
+            onDeleteOneLanguage={onDeleteOneLanguage}
+            onDeleteAllLanguages={onDeleteAllLanguages}
+            onCopyToLanguages={onCopyToLanguages}
+            onClose={() => setActionSheetOpen(false)}
+          />
+        )}
+      </motion.div>
+
+      {selectionMode && (
+        <div
+          className="shrink-0 flex items-center justify-center size-8"
+          role="checkbox"
+          aria-checked={selected}
+          onClick={() => onToggleSelect?.(phrase.translationId)}
+        >
+          <span
+            className={`size-6 shrink-0 rounded-full border-[2.5px] border-fabpink transition-colors ${
+              selected ? 'bg-fabpink' : ''
+            }`}
+          />
+        </div>
       )}
-    </motion.div>
+    </div>
   )
 }

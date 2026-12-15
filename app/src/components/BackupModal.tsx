@@ -528,13 +528,13 @@ export function BackupModal({
                         value={manualName}
                         onChange={(e) => setManualName(e.target.value)}
                         placeholder="Name, e.g. Vietnamese"
-                        className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
+                        className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-appbg text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                       />
                       <input
                         value={manualCode}
                         onChange={(e) => setManualCode(e.target.value)}
                         placeholder="Code, e.g. vi"
-                        className="w-24 shrink-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
+                        className="w-24 shrink-0 rounded-[14px] border-2 border-hairline bg-appbg text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                       />
                     </div>
                     <div className="flex items-center justify-between gap-2">
@@ -614,12 +614,14 @@ export function BackupModal({
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <Button onClick={handleBackUpNow} disabled={busy} className="px-4 py-3.5 text-sm">
-              Back up now
-            </Button>
-            <Button variant="outline" onClick={handleRestoreClick} disabled={busy} className="px-4 py-3.5 text-sm">
-              Restore backup
-            </Button>
+            <div className="flex gap-2">
+              <Button onClick={handleBackUpNow} disabled={busy} className="flex-1 px-4 py-3.5 text-sm">
+                Backup
+              </Button>
+              <Button variant="outline" onClick={handleRestoreClick} disabled={busy} className="flex-1 px-4 py-3.5 text-sm">
+                Restore
+              </Button>
+            </div>
 
             {languages.length > 0 && (
               <div className="mt-2 border-t border-hairline pt-3">
@@ -670,7 +672,7 @@ export function BackupModal({
                   onChange={(e) => setShareCodeInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleImportShareCode()}
                   placeholder="Paste a share code"
-                  className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-transparent text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
+                  className="flex-1 min-w-0 rounded-[14px] border-2 border-hairline bg-appbg text-ink placeholder:text-ink px-3 py-3 text-base outline-none focus:border-fabpink transition-all"
                 />
                 <Button variant="outline" onClick={handleImportShareCode} disabled={busy || !shareCodeInput.trim()} className="shrink-0 px-4 py-3 text-sm">
                   Import

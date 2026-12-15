@@ -11,8 +11,8 @@ import { Sheet } from './ui/Sheet'
 
 const NEW_CATEGORY = '__new__'
 
-/** Soft grey at rest, thicker accent border when focused - same treatment as every other field in the app. */
-const fieldClass = 'border-2 border-hairline bg-transparent text-ink outline-none focus:border-fabpink transition-all'
+/** Black field background, thicker accent border when focused - same treatment as every other field in the app. */
+const fieldClass = 'border-2 border-hairline bg-appbg text-ink outline-none focus:border-fabpink transition-all'
 
 interface Props {
   categories: Category[]
@@ -334,7 +334,15 @@ export function AddPhraseModal({ categories, languages, activeLanguageId, onClos
         </div>
 
         <label className="block text-[11px] font-bold uppercase tracking-wider text-accink mb-1">Category</label>
-        <PopoutSelect className="mb-3 w-full" align="left" value={categoryChoice} onChange={setCategoryChoice} options={categoryOptions} />
+        <PopoutSelect
+          className="mb-3 w-full"
+          align="left"
+          dropDirection="up"
+          panelWidthClassName="w-full"
+          value={categoryChoice}
+          onChange={setCategoryChoice}
+          options={categoryOptions}
+        />
 
         {categoryChoice === NEW_CATEGORY && (
           <input

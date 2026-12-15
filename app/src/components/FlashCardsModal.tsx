@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, Check, ChevronLeft, ChevronRight, Languages, Layers, Shuffle, Star, Volume2, X } from 'lucide-react'
+import { ArrowLeftRight, Check, ChevronLeft, ChevronRight, Languages, Layers, Shuffle, Star, StarOff, Volume2, X, XCircle } from 'lucide-react'
 import type { Category, Language, PhraseListItem } from '../db/types'
 import { getLanguageFlag } from '../lib/languageFlags'
-import { pillClass as sharedPillClass } from '../lib/pillStyles'
 import { speak } from '../lib/tts'
 import { usePersistedState } from '../lib/usePersistedState'
 import { useSpeakRate } from '../lib/useSpeakRate'
@@ -57,12 +56,17 @@ function shuffled<T>(items: T[]): T[] {
   return result
 }
 
+// This modal's surfaces are always the dark header/body (never a plain white popout), so a
+// pink-outline unselected chip stays legible here - unlike the shared pillStyles.ts 'accent'
+// variant (used by the Category/Sort/Bulk menus), which was changed to a dark-grey unselected
+// look because that colored-border-on-transparent style disappears on their white surfaces.
 function pillClass(active: boolean) {
-  return `${sharedPillClass(active, 'accent')} active:scale-95`
+  const base = 'rounded-xl border-2 border-fabpink px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95'
+  return active ? `${base} bg-fabpink text-onaccent` : `${base} bg-transparent text-fabpink hover:bg-fabpink/10`
 }
 
 function cardFaceClass(isTranslation: boolean): string {
-  return isTranslation ? 'bg-fabpink text-onaccent' : 'border-2 border-hairline bg-surface text-ink'
+  return isTranslation ? 'bg-fabpink text-onaccent' : 'border-[3px] border-hairline bg-surface text-ink'
 }
 
 export function FlashCardsModal({
@@ -445,7 +449,7 @@ export function FlashCardsModal({
               title="Swap guess direction"
             >
               <ArrowLeftRight size={16} strokeWidth={2.5} className="text-fabpink" />
-              Guess via {promptIsTranslation ? (activeLanguage?.name ?? 'Translation') : 'English'}
+              Guess via {promptIsTranslation ? 'English' : (activeLanguage?.name ?? 'Translation')}
             </Button>
           </div>
 
@@ -457,7 +461,7 @@ export function FlashCardsModal({
               onPointerMove={handleCardPointerMove}
               onPointerUp={handleCardPointerUp}
               onPointerCancel={handleCardPointerCancel}
-              className="animate-slide-in w-full max-w-sm h-64 shrink-0 select-none active:scale-[0.99] transition-transform touch-pan-y"
+              className="animate-slide-in w-full max-w-sm aspect-square shrink-0 select-none active:scale-[0.99] transition-transform touch-pan-y"
               style={{ '--slide-from': cardDirection === 'forward' ? '24px' : '-24px', perspective: '1200px' } as React.CSSProperties}
               title="Tap to flip, long-press to edit"
             >
@@ -466,14 +470,14 @@ export function FlashCardsModal({
                 style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
               >
                 <div
-                  className={`absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-3xl px-6 py-10 text-center ${cardFaceClass(frontIsTranslation)}`}
+                  className={`absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-2xl px-6 py-10 text-center ${cardFaceClass(frontIsTranslation)}`}
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as React.CSSProperties}
                 >
                   <span className={`text-[11px] font-bold uppercase tracking-wider ${frontIsTranslation ? 'text-onaccent/80' : 'text-muted'}`}>Tap to reveal</span>
                   <span className="text-2xl font-bold leading-snug break-words">{frontText || <span className="italic opacity-60">&mdash;</span>}</span>
                 </div>
                 <div
-                  className={`absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-3xl px-6 py-10 text-center ${cardFaceClass(!frontIsTranslation)}`}
+                  className={`absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto rounded-2xl px-6 py-10 text-center ${cardFaceClass(!frontIsTranslation)}`}
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' } as React.CSSProperties}
                 >
                   <span className={`text-[11px] font-bold uppercase tracking-wider ${!frontIsTranslation ? 'text-onaccent/80' : 'text-muted'}`}>
@@ -494,8 +498,8 @@ export function FlashCardsModal({
             </div>
 
             <div className="flex items-center justify-center gap-3 shrink-0">
-              <Button
-                variant="outline"
+              <button
+                type="button"
                 onClick={async () => {
                   if (!shownIsTranslation) return
                   setSpeaking(true)
@@ -506,19 +510,31 @@ export function FlashCardsModal({
                   }
                 }}
                 disabled={!shownIsTranslation}
-                className={`p-2.5 ${speaking ? 'text-fabpink' : 'text-muted'}`}
+                className={`flex shrink-0 size-11 items-center justify-center rounded-xl border-2 disabled:opacity-25 transition-colors ${
+                  speaking ? 'border-fabpink bg-transparent text-fabpink' : 'border-fabpink bg-fabpink text-onaccent'
+                }`}
                 aria-label="Speak"
                 title="Speak"
               >
-                <Volume2 size={18} strokeWidth={2} />
-              </Button>
-              <button onClick={() => updateCard({ favorite: !card.favorite })} className={pillClass(card.favorite) + ' flex items-center gap-1.5'}>
-                <Star size={15} strokeWidth={2.5} fill={card.favorite ? 'currentColor' : 'none'} />
-                Favorite
+                <Volume2 size={21} strokeWidth={2} />
               </button>
-              <button onClick={() => updateCard({ learned: !card.learned })} className={pillClass(card.learned) + ' flex items-center gap-1.5'}>
-                <Check size={15} strokeWidth={2.5} />
-                Learned
+              <button
+                onClick={() => updateCard({ favorite: !card.favorite })}
+                className={`flex h-11 w-32 shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-fabpink text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 ${
+                  card.favorite ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink hover:bg-fabpink/10'
+                }`}
+              >
+                {card.favorite ? <StarOff size={15} strokeWidth={2.5} /> : <Star size={15} strokeWidth={2.5} />}
+                {card.favorite ? 'Unfavorite' : 'Favorite'}
+              </button>
+              <button
+                onClick={() => updateCard({ learned: !card.learned })}
+                className={`flex h-11 w-32 shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-fabpink text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 ${
+                  card.learned ? 'bg-fabpink text-onaccent' : 'bg-transparent text-fabpink hover:bg-fabpink/10'
+                }`}
+              >
+                {card.learned ? <XCircle size={15} strokeWidth={2.5} /> : <Check size={15} strokeWidth={2.5} />}
+                {card.learned ? 'Unlearn' : 'Learned'}
               </button>
             </div>
           </div>

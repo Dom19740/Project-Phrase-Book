@@ -13,7 +13,7 @@ import { LoadingIndicator } from './ui/LoadingIndicator'
 const NEW_CATEGORY = '__new__'
 
 /** Same accent-border, doubles-in-thickness treatment as every other field/menu - see pillStyles.ts. */
-const fieldClass = 'border-2 border-hairline bg-transparent text-ink outline-none focus:border-fabpink transition-all'
+const fieldClass = 'border-2 border-hairline bg-appbg text-ink outline-none focus:border-fabpink transition-all'
 
 interface Props {
   phrase: PhraseListItem
